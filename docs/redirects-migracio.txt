@@ -1,0 +1,73 @@
+# ESBORRANY — NO ACTIU
+#
+# Aquest fitxer no es desplega. És el `_redirects` que caldrà activar el dia
+# que es faci el canvi de DNS de cursadelfau.org (WordPress -> v2).
+#
+# Per activar-lo: copiar-lo a `public/_redirects` i desplegar. Mentre sigui
+# a `docs/`, no afecta ni la web vella ni test.cursadelfau.org.
+#
+# Abans d'activar-lo:
+#   1. Comprovar que cada destí existeix al build (si no, 404).
+#   2. Revisar el bloc PENDENT i decidir 301/302 definitiu.
+#   3. Fer un rastreig complet (Screaming Frog o lychee) després del canvi.
+
+# Redirects de la web antiga (WordPress, /index.php/...) cap a la web nova.
+# Format Cloudflare Pages: origen  destí  codi
+#
+# 301 = definitiu (el navegador i Google el cachegen).
+# 302 = temporal, per a destins encara no decidits. Canviar a 301 quan la
+#       pàgina final existeixi. Vegeu el bloc "PENDENT" al final.
+#
+# Abans de tocar res: cada destí ha d'existir al build. Si no, el redirect
+# porta a un 404 i és pitjor que no fer-ne.
+
+# --- Reglament i programa ---------------------------------------------------
+/index.php/reglament-2019/          /reglament                  301
+/index.php/reglament-2020/          /reglament                  301
+/index.php/programa-2021/           /programa                   301
+
+# --- Pàgines ----------------------------------------------------------------
+/index.php/ermita-del-fau/          /pagina/el-fau              301
+/index.php/macanet-de-cabrenys/     /pagina/macanet-de-cabrenys 301
+/index.php/localitzacions/          /pagina/localitzacions      301
+/index.php/contact/                 /pagina/contacte            301
+/index.php/inscripcions/            /pagina/inscripcions        301
+
+# --- Resultats i imatges ----------------------------------------------------
+# Quan `/resultats` i `/imatges` tinguin `id` per edició, canviar aquests
+# destins per `/resultats#edicio-2023`, `/imatges#imatges-2024`, etc.
+/index.php/classificacions/         /resultats                  301
+/index.php/classificacions-2020/    /resultats                  301
+/index.php/resultats-2023/          /resultats                  301
+/index.php/resultats-2024/          /resultats                  301
+/index.php/resultats-2025/          /resultats                  301
+/index.php/resultats-2026/          /resultats                  301
+/index.php/imatges-2024/            /imatges                    301
+/index.php/imatges-2025/            /imatges                    301
+/index.php/imatges-2026/            /imatges                    301
+/index.php/media/                   /imatges                    301
+/index.php/media-2/                 /imatges                    301
+/index.php/media-3/                 /imatges                    301
+
+# --- Recorreguts antics -----------------------------------------------------
+/index.php/puja-i-baixa-per-fontfreda-18km/  /recorregut/puja-i-baixa-18-km  301
+/index.php/volta-a-larnera/                  /recorregut/cursa-del-fau-24-km 301
+/index.php/cronoescalda-al-fau/              /resultats                      301
+
+# --- WordPress --------------------------------------------------------------
+/sitemap.xml        /sitemap-index.xml  301
+/feed/              /                   301
+/comments/feed/     /                   301
+/xmlrpc.php         /                   301
+/wp-admin/*         /                   301
+/wp-json/*          /                   301
+
+# --- PENDENT de decisió de producte ----------------------------------------
+# Aquestes tres pàgines de la web antiga encara no existeixen a la v2 i no
+# està decidit si s'hi faran. Mentre no hi hagi decisió, 302 cap a la pàgina
+# més propera: es conserva l'usuari i part del valor dels enllaços, i no es
+# queda cachejat com un 301 equivocat.
+# Si es creen les pàgines: canviar el destí i el codi a 301.
+/index.php/inscrits/                /pagina/inscripcions  302
+/index.php/samarreta-2026/          /pagina/inscripcions  302
+/index.php/declaracio-responsable/  /reglament            302
