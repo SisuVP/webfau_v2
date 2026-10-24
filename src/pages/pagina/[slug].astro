@@ -27,6 +27,25 @@ if (!pagina) {
 
 const esContacte = slug === 'contacte';
 
+// Descripció pròpia per pàgina: evita que totes comparteixin la de la home.
+const descripcions: Record<string, string> = {
+  contacte:
+    "Contacta amb l'organització de la Cursa del Fau: correu, xarxes socials i seu del Club Excursionista Maçanetenc.",
+  'el-fau':
+    "L'ermita del Fau i els corriols de Maçanet de Cabrenys: el territori on es corre la Cursa del Fau.",
+  inscripcions:
+    'Inscripcions a la Cursa del Fau 2026: preus, terminis, què inclou la inscripció i formulari oficial a CronoCheck.',
+  localitzacions:
+    'Com arribar a la Cursa del Fau: camp de futbol de Maçanet de Cabrenys, aparcaments i punts de referència.',
+  'macanet-de-cabrenys':
+    "Maçanet de Cabrenys, a l'Alt Empordà: el poble i la muntanya que acullen la Cursa del Fau.",
+  palmares:
+    'Palmarès de la Cursa del Fau: guanyadors i temps de les edicions disputades, any per any.',
+};
+const descripcio =
+  descripcions[slug ?? ''] ??
+  `${pagina.titol}: informació de la Cursa del Fau a Maçanet de Cabrenys.`;
+
 const canals = [
   {
     nom: 'Correu electrònic',
@@ -48,7 +67,7 @@ const canals = [
   },
 ];
 ---
-<Layout title={`${pagina.titol} — Cursa del Fau`}>
+<Layout title={`${pagina.titol} — Cursa del Fau`} description={descripcio}>
   <Header />
   <div class="bg-stone-100 pt-24 text-stone-900">
   <main class="mx-auto max-w-3xl px-4 py-10">

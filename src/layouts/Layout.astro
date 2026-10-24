@@ -3,6 +3,9 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Mides reals de la imatge OG (per defecte 1200×630) */
+  imageWidth?: number;
+  imageHeight?: number;
   jsonLd?: Record<string, unknown>;
   /** Pàgines internes: fora d'índexs de cerca */
   noindex?: boolean;
@@ -26,9 +29,18 @@ const {
   title = 'Cursa del Fau — Més que una cursa de muntanya',
   description = 'Cursa de muntanya a Maçanet de Cabrenys. 24km, 18km i 9km. 9 d’agost de 2026.',
   image,
+  imageWidth = 1200,
+  imageHeight = 630,
   jsonLd,
   noindex = false,
 } = Astro.props;
+
+// Canònica absoluta a partir de `site` (astro.config.mjs). Normalitzem amb
+// barra final perquè coincideixi amb el sitemap i amb la URL que serveix
+// Cloudflare Pages. Les pàgines `noindex` no en porten: no han de competir
+// amb cap URL indexable.
+const ruta = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(ruta, Astro.site).href;
 ---
 <!doctype html>
 <html lang="ca">
@@ -39,27 +51,43 @@ const {
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
+    <meta name="theme-color" content="#0b100e" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:site_name" content="Cursa del Fau" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ca_ES" />
-    {image && (
+    {!noindex && <meta property="og:url" content={canonical} />}
+    {image ? (
       <>
         <meta property="og:image" content={image} />
+        <meta property="og:image:width" content={String(imageWidth)} />
+        <meta property="og:image:height" content={String(imageHeight)} />
+        <meta property="og:image:alt" content={title} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={image} />
       </>
+    ) : (
+      <meta name="twitter:card" content="summary" />
     )}
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <link rel="preload" href={oswald700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />
     {jsonLd && (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+      />
     )}
     {import.meta.env.PUBLIC_CF_BEACON_TOKEN && (
       <script

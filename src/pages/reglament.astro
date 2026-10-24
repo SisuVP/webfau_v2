@@ -7,7 +7,10 @@ import { sanity, queries, type Blocs } from '../lib/sanity';
 
 const edicio = await sanity.fetch<{ any?: number; reglament?: Blocs }>(queries.edicioActual);
 ---
-<Layout title={`Reglament ${edicio?.any ?? ''} — Cursa del Fau`}>
+<Layout
+  title={`Reglament ${edicio?.any ?? ''} — Cursa del Fau`}
+  description={`Reglament ${edicio?.any ?? ''} de la Cursa del Fau: categories, material obligatori, talls horaris, avituallaments i normativa de les curses.`}
+>
   <Header />
   <div class="bg-stone-100 pt-24 text-stone-900">
     <main class="mx-auto max-w-3xl px-4 py-10">

@@ -9,3 +9,9 @@
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Assets amb hash de contingut (Astro canvia el nom a cada build): es poden
+# cachejar per sempre. MAI aplicar-ho a l'HTML: si no, els canvis de contingut
+# no arribarien als visitants.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -11,7 +11,10 @@ const edicions = await sanity.fetch<{ any: number; galeries?: Galeria[] }[]>(
 );
 const ambGaleries = edicions.filter((e) => e.galeries?.length);
 ---
-<Layout title="Imatges — Cursa del Fau">
+<Layout
+  title="Imatges — Cursa del Fau"
+  description="Galeries de fotos de la Cursa del Fau, edició per edició: sortides, carenes, avituallaments i arribades a Maçanet de Cabrenys."
+>
   <Header />
   <div class="bg-stone-100 pt-24 text-stone-900">
   <main class="mx-auto max-w-6xl px-4 py-10">
