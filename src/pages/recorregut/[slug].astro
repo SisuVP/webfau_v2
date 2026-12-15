@@ -57,6 +57,20 @@ const perfilSvg =
     ? generaSvgPerfil(puntsPerfil, { nom: r.nom, marcadors: marcadorsPerfil })
     : null;
 
+// Enllaç de descàrrega del GPX: el CDN de Sanity accepta `?dl=` per forçar
+// el nom de fitxer net i el `download` cobreix navegadors que ho respecten.
+const nomFitxerGpx = `${slug ?? 'recorregut'}.gpx`;
+let urlGpx: string | null = null;
+if (r.trackGpxUrl) {
+  try {
+    const u = new URL(r.trackGpxUrl);
+    u.searchParams.set('dl', nomFitxerGpx);
+    urlGpx = u.toString();
+  } catch {
+    urlGpx = r.trackGpxUrl;
+  }
+}
+
 const fitxa: [string, string][] = [
   ['Distància', r.distanciaKm != null ? `${r.distanciaKm} km` : '—'],
   ['Desnivell +', r.desnivell != null ? `${r.desnivell} m` : '—'],
@@ -225,6 +239,22 @@ const jsonLdRec = {
             Avituallament
           </p>
         )}
+      </section>
+    )}
+
+    {urlGpx && (
+      <section class="mt-6 rounded-lg border border-stone-200 bg-white p-6">
+        <h2 class="font-display text-xl font-bold uppercase tracking-wide">Track GPX</h2>
+        <p class="mt-1 text-sm text-stone-600">
+          Fitxer GPX del recorregut, compatible amb rellotges i aplicacions de muntanya.
+        </p>
+        <a
+          href={urlGpx}
+          download={nomFitxerGpx}
+          class="font-display mt-4 inline-flex items-center gap-2 rounded-full border border-night-950 px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-night-950 transition hover:bg-night-950 hover:text-white"
+        >
+          <Icona nom="descarrega" class="h-4 w-4" /> Descarrega el track (GPX)
+        </a>
       </section>
     )}
 
