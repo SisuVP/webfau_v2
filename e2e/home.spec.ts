@@ -7,10 +7,10 @@ test('home amb recorreguts i navegació', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /més que una cursa de muntanya/i })).toBeVisible();
 
   // 3 recorreguts des de Sanity (hero + targetes)
-  const links24 = page.locator('a[href="/recorregut/cursa-del-fau-24-km"]');
+  const links24 = page.locator('a[href="/recorregut/cursa-del-fau-24-km/"]');
   await expect(links24.first()).toBeVisible();
-  await expect(page.locator('a[href="/recorregut/puja-i-baixa-18-km"]').first()).toBeVisible();
-  await expect(page.locator('a[href="/recorregut/entre-aiguees-9-km"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/recorregut/puja-i-baixa-18-km/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/recorregut/entre-aiguees-9-km/"]').first()).toBeVisible();
 
   // Cap marcador de contingut pendent
   await expect(page.getByText(/pendent d'omplir/i)).toHaveCount(0);

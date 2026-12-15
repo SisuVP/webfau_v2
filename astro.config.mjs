@@ -8,6 +8,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://cursadelfau.org',
   output: 'static',
+  // Totes les rutes públiques porten barra final, igual que el canonical i el sitemap.
+  trailingSlash: 'always',
   image: {
     domains: ['cdn.sanity.io'],
   },

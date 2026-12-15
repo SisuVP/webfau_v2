@@ -112,7 +112,7 @@ const jsonLdRec = {
     },
   },
   organizer: { '@type': 'SportsOrganization', name: 'Club Excursionista Maçanetenc', url: SITE },
-  url: `${SITE}/recorregut/${slug}`,
+  url: `${SITE}/recorregut/${slug}/`,
   ...(r.imatgeUrl ? { image: [`${r.imatgeUrl}?w=1200&auto=format`] } : {}),
   ...(r.preu != null
     ? {
@@ -120,7 +120,7 @@ const jsonLdRec = {
           '@type': 'Offer',
           price: r.preu,
           priceCurrency: 'EUR',
-          url: `${SITE}/pagina/inscripcions`,
+          url: `${SITE}/pagina/inscripcions/`,
           availability: passat
             ? 'https://schema.org/SoldOut'
             : 'https://schema.org/InStock',
@@ -229,7 +229,7 @@ const jsonLdRec = {
     )}
 
     <a
-      href="/pagina/inscripcions"
+      href="/pagina/inscripcions/"
       class="font-display mt-8 inline-block rounded-full bg-fau-500 px-8 py-3 text-lg font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400"
     >
       Inscriu-t'hi

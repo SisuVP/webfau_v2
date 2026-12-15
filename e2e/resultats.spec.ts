@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 // Resultats API: menú de distàncies, taula amb pestanyes, cerca i paginació.
 // Depèn de les dades reals del Sanity (events 2025/2026 informats).
 test('resultats amb menú de distàncies i paginació', async ({ page }) => {
-  await page.goto('/resultats');
+  await page.goto('/resultats/');
   await expect(page.getByRole('heading', { name: /^resultats$/i })).toBeVisible();
 
   const edicio = page.locator('[data-edicio="2025"]');
