@@ -7,6 +7,7 @@ import Icona from '../../components/Icona.astro';
 import Imatge from '../../components/Imatge.astro';
 import { sanity, queries, type Blocs } from '../../lib/sanity';
 import { carregaPerfil, generaSvgPerfil } from '../../lib/perfil';
+import { SANDBOX_IFRAME, urlExternaSegura, urlIframePermesa } from '../../lib/seguretat';
 
 export async function getStaticPaths() {
   try {
@@ -60,16 +61,18 @@ const perfilSvg =
 // Enllaç de descàrrega del GPX: el CDN de Sanity accepta `?dl=` per forçar
 // el nom de fitxer net i el `download` cobreix navegadors que ho respecten.
 const nomFitxerGpx = `${slug ?? 'recorregut'}.gpx`;
+const gpxSegur = urlExternaSegura(r.trackGpxUrl, `GPX ${r.nom}`);
 let urlGpx: string | null = null;
-if (r.trackGpxUrl) {
+if (gpxSegur) {
   try {
-    const u = new URL(r.trackGpxUrl);
+    const u = new URL(gpxSegur);
     u.searchParams.set('dl', nomFitxerGpx);
     urlGpx = u.toString();
   } catch {
-    urlGpx = r.trackGpxUrl;
+    urlGpx = null;
   }
 }
+const mapaSegur = urlIframePermesa(r.mapaEmbedUrl, `mapa ${r.nom}`);
 
 const fitxa: [string, string][] = [
   ['Distància', r.distanciaKm != null ? `${r.distanciaKm} km` : '—'],
@@ -204,13 +207,22 @@ const jsonLdRec = {
       </section>
     )}
 
-    {r.mapaEmbedUrl && (
+    {mapaSegur && (
       <section class="mt-6">
         <h2 class="font-display text-xl font-bold uppercase tracking-wide">Recorregut</h2>
         <div class="mt-4 overflow-hidden rounded-lg border border-stone-200">
-          <iframe src={r.mapaEmbedUrl} width="100%" height="480" style="border:0" loading="lazy" title={`Mapa ${r.nom}`} />
+          <iframe
+            src={mapaSegur}
+            width="100%"
+            height="480"
+            style="border:0"
+            loading="lazy"
+            sandbox={SANDBOX_IFRAME}
+            referrerpolicy="strict-origin-when-cross-origin"
+            title={`Mapa ${r.nom}`}
+          />
         </div>
-        <p class="mt-1 text-right text-xs text-stone-500">Powered by Wikiloc</p>
+        <p class="mt-1 text-right text-xs text-stone-600">Powered by Wikiloc</p>
       </section>
     )}
 

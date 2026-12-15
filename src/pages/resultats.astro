@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Icona from '../components/Icona.astro';
 import { sanity, queries } from '../lib/sanity';
 import { obteClassificacio, normNom, type Classificacio } from '../lib/resultats';
+import { SANDBOX_IFRAME, urlExternaSegura, urlIframePermesa } from '../lib/seguretat';
 
 type EventRes = { nom?: string; eventId?: string };
 type SnapRes = { nom?: string; actualitzat?: string; dadesUrl?: string };
@@ -18,6 +19,9 @@ type Edicio = {
   resultatsEvents?: EventRes[];
   resultatsSnapshots?: SnapRes[];
   resultatsLinks?: { titol?: string; url?: string }[];
+  /** Camps derivats amb URLs ja validades (no provenen de Sanity). */
+  embedSegur?: string;
+  linksSegurs?: { titol?: string; url: string }[];
 };
 
 type FontResultats = 'json' | 'api';
@@ -40,7 +44,16 @@ const passades = edicions.filter((e) => {
   if (!e.data) return true;
   return Date.now() >= new Date(`${e.data}T12:00:00`).getTime();
 });
-const teDades = (e: Edicio) => !!e.resultatsEmbed || (e.resultatsLinks?.length ?? 0) > 0;
+for (const e of edicions) {
+  e.embedSegur = urlIframePermesa(e.resultatsEmbed, `resultats ${e.any}`) ?? undefined;
+  e.linksSegurs = (e.resultatsLinks ?? [])
+    .map((l): { titol?: string; url: string } => ({
+      titol: l.titol,
+      url: urlExternaSegura(l.url, `resultats ${e.any}`) ?? '',
+    }))
+    .filter((l) => l.url !== '');
+}
+const teDades = (e: Edicio) => !!e.embedSegur || (e.linksSegurs?.length ?? 0) > 0;
 const dataSnapshot = new Date().toLocaleDateString('ca-ES', {day: 'numeric', month: 'numeric', year: 'numeric'});
 
 
@@ -119,7 +132,7 @@ for (const e of edicions) {
       llista.push({
         nom: d.nom || 'General',
         eventId: d.ev?.eventId ?? '',
-        enllac: e.resultatsEmbed ?? '',
+        enllac: e.embedSegur ?? '',
         cls,
         mapaGenere,
         font,
@@ -297,7 +310,7 @@ const CATEGORIES = [
                           {t.enllac && (
                             <>
                               {' '}·{' '}
-                              <a href={t.enllac} target="_blank" rel="noopener" class="font-semibold text-fau-600 underline">
+                              <a href={t.enllac} target="_blank" rel="noopener noreferrer" class="font-semibold text-fau-600 underline">
                                 Classificació completa
                               </a>
                             </>
@@ -308,11 +321,11 @@ const CATEGORIES = [
                   </div>
                 );
               })()}
-              {(e.resultatsLinks?.length ?? 0) > 0 && (
+              {(e.linksSegurs?.length ?? 0) > 0 && (
                 <ul class="mt-6 grid gap-3 sm:grid-cols-3">
-                  {(e.resultatsLinks ?? []).map((l) => (
+                  {(e.linksSegurs ?? []).map((l) => (
                     <li>
-                      <a href={l.url} target="_blank" rel="noopener" class="block rounded-lg border border-stone-200 bg-stone-50 px-5 py-4 shadow-sm transition hover:border-fau-500 hover:shadow">
+                      <a href={l.url} target="_blank" rel="noopener noreferrer" class="block rounded-lg border border-stone-200 bg-stone-50 px-5 py-4 shadow-sm transition hover:border-fau-500 hover:shadow">
                         <span class="font-display block text-lg font-bold">{l.titol}</span>
                         <span class="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-fau-600">
                           <Icona nom="descarrega" class="h-4 w-4" /> Descarrega el PDF
@@ -325,11 +338,11 @@ const CATEGORIES = [
             </>
           ) : teDades(e) ? (
             <>
-              {(e.resultatsLinks?.length ?? 0) > 0 && (
+              {(e.linksSegurs?.length ?? 0) > 0 && (
                 <ul class="mt-6 grid gap-3 sm:grid-cols-3">
-                  {(e.resultatsLinks ?? []).map((l) => (
+                  {(e.linksSegurs ?? []).map((l) => (
                     <li>
-                      <a href={l.url} target="_blank" rel="noopener" class="block rounded-lg border border-stone-200 bg-stone-50 px-5 py-4 shadow-sm transition hover:border-fau-500 hover:shadow">
+                      <a href={l.url} target="_blank" rel="noopener noreferrer" class="block rounded-lg border border-stone-200 bg-stone-50 px-5 py-4 shadow-sm transition hover:border-fau-500 hover:shadow">
                         <span class="font-display block text-lg font-bold">{l.titol}</span>
                         <span class="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-fau-600">
                           <Icona nom="descarrega" class="h-4 w-4" /> Descarrega el PDF
@@ -339,9 +352,18 @@ const CATEGORIES = [
                   ))}
                 </ul>
               )}
-              {e.resultatsEmbed && (
+              {e.embedSegur && (
                 <div class="mt-4 overflow-hidden rounded-lg border border-stone-200 bg-white">
-                  <iframe src={e.resultatsEmbed} width="100%" height="800" style="border:0" loading="lazy" title={`Resultats ${e.any}`} />
+                  <iframe
+                    src={e.embedSegur}
+                    width="100%"
+                    height="800"
+                    style="border:0"
+                    loading="lazy"
+                    sandbox={SANDBOX_IFRAME}
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    title={`Resultats ${e.any}`}
+                  />
                 </div>
               )}
             </>

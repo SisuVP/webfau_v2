@@ -17,7 +17,7 @@ Tot text o atribut provinent de Sanity (inclòs `alt`, títols, noms i text Port
 
 ### Requirement: Validació d'URLs externes
 
-Les URLs provinents de Sanity que s'usen en enllaços o iframes SHALL validar-se abans de renderitzar-se: només s'acceptaran URLs `https://` i, per als iframes, dominis inclosos en una llista permesa configurable. Una URL invàlida o d'un domini no permès no SHALL arribar a l'HTML i SHALL deixar un avís al build.
+Les URLs provinents de Sanity que s'usen en enllaços o iframes SHALL validar-se abans de renderitzar-se: els enllaços externs només admetran `https://` o `http://` (rebutjant `javascript:`, `data:` i altres esquemes) i, per als iframes, només `https://` i dominis inclosos en una llista permesa configurable. Una URL invàlida o d'un domini no permès no SHALL arribar a l'HTML i SHALL deixar un avís al build.
 
 #### Scenario: URL d'iframe amb domini no permès
 

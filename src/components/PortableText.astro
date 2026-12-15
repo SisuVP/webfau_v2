@@ -1,6 +1,7 @@
 ---
 import { toHTML } from '@portabletext/to-html';
 import { urlFor, type Blocs } from '../lib/sanity';
+import { escapaAtribut } from '../lib/seguretat';
 
 interface Props {
   value?: Blocs;
@@ -19,8 +20,8 @@ const html = toHTML(value, {
       image: ({ value }: { value?: ImatgeBlok }) => {
         if (!value?.asset) return '';
         const url = urlFor(value).width(1200).auto('format').url();
-        const alt = value.alt ?? '';
-        return `<img src="${url}" alt="${alt}" loading="lazy" style="border-radius:1rem;margin:1rem 0;" />`;
+        const alt = escapaAtribut(value.alt ?? '');
+        return `<img src="${escapaAtribut(url)}" alt="${alt}" loading="lazy" decoding="async" style="border-radius:1rem;margin:1rem 0;" />`;
       },
     },
   },

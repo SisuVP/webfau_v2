@@ -4,12 +4,21 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Imatge from '../components/Imatge.astro';
 import { sanity, queries } from '../lib/sanity';
+import { urlExternaSegura } from '../lib/seguretat';
 
 type Galeria = { titol?: string; url?: string; portadaUrl?: string };
+type GaleriaSegura = Galeria & { url: string };
 const edicions = await sanity.fetch<{ any: number; galeries?: Galeria[] }[]>(
   queries.edicionsGaleries,
 );
-const ambGaleries = edicions.filter((e) => e.galeries?.length);
+const ambGaleries = edicions
+  .map((e) => ({
+    ...e,
+    galeries: (e.galeries ?? [])
+      .map((g) => ({ ...g, url: urlExternaSegura(g.url, `galeria ${e.any} ${g.titol ?? ''}`) ?? '' }))
+      .filter((g): g is GaleriaSegura => g.url !== ''),
+  }))
+  .filter((e) => e.galeries.length > 0);
 ---
 <Layout
   title="Imatges — Cursa del Fau"
@@ -27,12 +36,12 @@ const ambGaleries = edicions.filter((e) => e.galeries?.length);
       <section class="mt-10">
         <h2 class="font-display text-2xl font-bold">Edició {e.any}</h2>
         <ul class="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-          {(e.galeries ?? []).map((g, gIdx) => (
+          {e.galeries.map((g, gIdx) => (
             <li class="overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm">
               <a
                 href={g.url}
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 title={`${g.titol} — Edició ${e.any}`}
                 aria-label={`${g.titol} — Edició ${e.any}`}
               >
