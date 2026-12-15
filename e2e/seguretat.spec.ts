@@ -1,0 +1,19 @@
+import { test, expect } from '@playwright/test';
+import { escapaAtribut, urlExternaSegura, urlIframePermesa } from '../src/lib/seguretat';
+
+test('escapament d’atributs i validació d’URLs', () => {
+  expect(escapaAtribut('Un "títol" <b>& \'x\'')).toBe('Un &quot;títol&quot; &lt;b&gt;&amp; &#39;x&#39;');
+
+  expect(urlExternaSegura('https://example.com/ca')).toBe('https://example.com/ca');
+  expect(urlExternaSegura('http://example.com/')).toBe('http://example.com/');
+  expect(urlExternaSegura('javascript:alert(1)')).toBeNull();
+  expect(urlExternaSegura('data:text/html,hola')).toBeNull();
+  expect(urlExternaSegura('/ruta-relativa')).toBeNull();
+
+  expect(urlIframePermesa('https://es.wikiloc.com/wikiloc/spatialArtifacts.do?id=1')).toContain('wikiloc.com');
+  expect(urlIframePermesa('https://www.google.com/maps/d/u/0/embed?mid=1')).toContain('google.com');
+  expect(urlIframePermesa('https://cronocheck.com/fau2026/form')).toContain('cronocheck.com');
+  expect(urlIframePermesa('http://es.wikiloc.com/wikiloc/spatialArtifacts.do?id=1')).toBeNull();
+  expect(urlIframePermesa('https://example.com/embed')).toBeNull();
+  expect(urlIframePermesa('javascript:alert(1)')).toBeNull();
+});

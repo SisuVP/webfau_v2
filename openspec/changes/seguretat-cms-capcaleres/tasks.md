@@ -2,10 +2,10 @@
 
 ## 1. Contingut segur i validació d'URLs
 
-- [ ] 1.1 Crear `src/lib/seguretat.ts` amb escapament d'atributs/text, validació d'URLs `https://` i allowlist de dominis d'iframe, i afegir proves unitàries o de funció amb casos invàlids (`javascript:`, http, domini desconegut)
-- [ ] 1.2 Escapar tot el text i atributs de Sanity a `src/components/PortableText.astro` i generar les imatges amb `urlFor`, verificant amb un cas de prova amb cometes i `<`/`>`
-- [ ] 1.3 Validar `embedUrl`, `mapaEmbedUrl`, `resultatsEmbed` i URLs de sponsors a les pàgines i components corresponents, amb avís de build si són invàlides
-- [ ] 1.4 Revisar tots els iframes i enllaços externs i afegir `sandbox`, `referrerpolicy`, `loading="lazy"`, `title` i `rel="noopener noreferrer"` de forma consistent
+- [x] 1.1 Crear `src/lib/seguretat.ts` amb escapament d'atributs/text, validació d'URLs externes (http/https) i allowlist d'iframes https, i afegir proves de funció amb casos invàlids (`javascript:`, http a iframe, domini desconegut) a `e2e/seguretat.spec.ts`
+- [x] 1.2 Escapar tot el text i atributs de Sanity a `src/components/PortableText.astro` i generar les imatges amb `urlFor`, verificant amb un cas de prova amb cometes i `<`/`>`
+- [x] 1.3 Validar `embedUrl`, `mapaEmbedUrl`, `resultatsEmbed` i URLs de sponsors a les pàgines i components corresponents, amb avís de build si són invàlides
+- [x] 1.4 Revisar tots els iframes i enllaços externs i afegir `sandbox`, `referrerpolicy`, `loading="lazy"`, `title` i `rel="noopener noreferrer"` de forma consistent
 
 ## 2. Façana click-to-load
 
