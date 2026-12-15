@@ -11,6 +11,7 @@ interface Props {
   noindex?: boolean;
 }
 import '../styles/global.css';
+import { siteBase } from '../lib/site';
 import '@fontsource/oswald/500.css';
 import '@fontsource/oswald/600.css';
 import '@fontsource/oswald/700.css';
@@ -39,14 +40,18 @@ const {
 // barra final perquè coincideixi amb el sitemap i amb la URL que serveix
 // Cloudflare Pages. Les pàgines `noindex` no en porten: no han de competir
 // amb cap URL indexable.
+const site = siteBase(Astro.site);
 const ruta = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const canonical = new URL(ruta, Astro.site).href;
+const canonical = new URL(ruta, site).href;
+// Imatge OG: la de la pàgina o la de marca per defecte (sempre URL absoluta).
+const imatgeOg = new URL(image ?? '/og-default.jpg', site).href;
 ---
 <!doctype html>
 <html lang="ca">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -65,20 +70,14 @@ const canonical = new URL(ruta, Astro.site).href;
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ca_ES" />
     {!noindex && <meta property="og:url" content={canonical} />}
-    {image ? (
-      <>
-        <meta property="og:image" content={image} />
-        <meta property="og:image:width" content={String(imageWidth)} />
-        <meta property="og:image:height" content={String(imageHeight)} />
-        <meta property="og:image:alt" content={title} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={image} />
-      </>
-    ) : (
-      <meta name="twitter:card" content="summary" />
-    )}
+    <meta property="og:image" content={imatgeOg} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imatgeOg} />
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <link rel="preload" href={oswald700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />

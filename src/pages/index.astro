@@ -6,6 +6,7 @@ import PortableText from '../components/PortableText.astro';
 import SponsorLogo from '../components/SponsorLogo.astro';
 import Imatge from '../components/Imatge.astro';
 import { sanity, queries, type Blocs } from '../lib/sanity';
+import { siteUrl } from '../lib/site';
 
 type Recorregut = {
   nom: string;
@@ -76,7 +77,7 @@ const llindarCursa = edicio?.data ? new Date(`${edicio.data}T12:00:00`) : null;
 const cursaPassadaBuild = llindarCursa ? Date.now() >= llindarCursa.getTime() : false;
 const ogImage = edicio?.cartellUrl ?? heroFons;
 
-const SITE = import.meta.env.SITE_URL ?? 'https://cursadelfau.org';
+const SITE = siteUrl(Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SportsEvent',
@@ -92,7 +93,7 @@ const jsonLd = {
   },
   organizer: { '@type': 'SportsOrganization', name: 'Club Excursionista Maçanetenc', url: SITE },
   url: SITE,
-  ...(ogImage ? { image: [`${ogImage}?w=1200&auto=format`] } : {}),
+  image: [ogImage ? `${ogImage}?w=1200&auto=format` : `${SITE}/og-default.jpg`],
   subEvent: recorreguts
     .filter((r) => r.slug && r.distanciaKm != null)
     .map((r) => ({

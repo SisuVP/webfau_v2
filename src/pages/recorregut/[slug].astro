@@ -8,6 +8,7 @@ import Imatge from '../../components/Imatge.astro';
 import { sanity, queries, type Blocs } from '../../lib/sanity';
 import { carregaPerfil, generaSvgPerfil } from '../../lib/perfil';
 import { SANDBOX_IFRAME, urlExternaSegura, urlIframePermesa } from '../../lib/seguretat';
+import { siteUrl } from '../../lib/site';
 
 export async function getStaticPaths() {
   try {
@@ -83,7 +84,7 @@ const fitxa: [string, string][] = [
   ['Preu', r.preu != null ? `${r.preu}€` : '—'],
 ];
 
-const SITE = import.meta.env.SITE_URL ?? 'https://cursadelfau.org';
+const SITE = siteUrl(Astro.site);
 
 // Data de l'edició per al startDate (obligatori a Rich Results)
 const ed = await sanity.fetch<{ data?: string; any?: number }>(`{
@@ -130,7 +131,7 @@ const jsonLdRec = {
   },
   organizer: { '@type': 'SportsOrganization', name: 'Club Excursionista Maçanetenc', url: SITE },
   url: `${SITE}/recorregut/${slug}/`,
-  ...(r.imatgeUrl ? { image: [`${r.imatgeUrl}?w=1200&auto=format`] } : {}),
+  image: [r.imatgeUrl ? `${r.imatgeUrl}?w=1200&auto=format` : `${SITE}/og-default.jpg`],
   ...(r.preu != null
     ? {
         offers: {
