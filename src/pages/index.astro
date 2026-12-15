@@ -27,16 +27,9 @@ type Sponsor = {
   colorHex?: string;
 };
 
-const mocks: Recorregut[] = [
-  { nom: 'Cursa del Fau 24 km', distanciaKm: 24, desnivell: 1200, preu: 24 },
-  { nom: 'Puja i baixa 18 km', distanciaKm: 18, desnivell: 950, preu: 22 },
-  { nom: 'Entre Aigües 9 km', distanciaKm: 9, desnivell: 400, preu: 19 },
-];
-
 let edicio: { any?: number; data?: string; programa?: Blocs; reglament?: Blocs; cartellUrl?: string; heroFonsUrl?: string } | null = null;
-let recorreguts: Recorregut[] = mocks;
+let recorreguts: Recorregut[] = [];
 let sponsors: Sponsor[] = [];
-let fromSanity = false;
 
 try {
   const [ed, recs, spons] = await Promise.all([
@@ -45,13 +38,12 @@ try {
     sanity.fetch<Sponsor[]>(queries.sponsors),
   ]);
   if (ed) edicio = ed;
-  if (recs?.length) {
-    recorreguts = recs;
-    fromSanity = true;
-  }
+  if (recs?.length) recorreguts = recs;
   if (spons?.length) sponsors = spons;
-} catch {
-  // Sense connexió: mostrem mocks
+} catch (err) {
+  // No mostrem dades de mostra ni missatges de desenvolupament al públic:
+  // registrem l'incident al build i deixem els blocs buits amb estats amables.
+  console.warn('[home] No s\'han pogut carregar les dades de Sanity:', err instanceof Error ? err.message : err);
 }
 
 function teaser(blocks: Blocs = [], maxChars = 300) {
@@ -197,21 +189,23 @@ const jsonLd = {
             wrap.querySelector('[data-cta-post]')?.classList.toggle('hidden', !passat);
           }
         </script>
-        <div class="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-2 md:mt-12 md:gap-3">
-          {recorreguts.map((r) => (
-            r.slug ? (
-              <a href={`/recorregut/${r.slug}/`} title={r.nom} class="rounded-lg border border-white/10 bg-white/5 px-2 py-3 backdrop-blur transition hover:border-fau-400/60 hover:bg-white/10 md:py-4">
-                <p class="font-display text-2xl font-bold text-white sm:text-3xl md:text-4xl">{r.distanciaKm}<span class="text-fau-400">K</span></p>
-                <p class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[11px] md:text-xs">{r.desnivell} m +</p>
-              </a>
-            ) : (
-              <div class="rounded-lg border border-white/10 bg-white/5 px-2 py-3 backdrop-blur md:py-4">
-                <p class="font-display text-2xl font-bold text-white sm:text-3xl md:text-4xl">{r.distanciaKm}<span class="text-fau-400">K</span></p>
-                <p class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[11px] md:text-xs">{r.desnivell} m +</p>
-              </div>
-            )
-          ))}
-        </div>
+        {recorreguts.length > 0 && (
+          <div class="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-2 md:mt-12 md:gap-3">
+            {recorreguts.map((r) => (
+              r.slug ? (
+                <a href={`/recorregut/${r.slug}/`} title={r.nom} class="rounded-lg border border-white/10 bg-white/5 px-2 py-3 backdrop-blur transition hover:border-fau-400/60 hover:bg-white/10 md:py-4">
+                  <p class="font-display text-2xl font-bold text-white sm:text-3xl md:text-4xl">{r.distanciaKm}<span class="text-fau-400">K</span></p>
+                  <p class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[11px] md:text-xs">{r.desnivell} m +</p>
+                </a>
+              ) : (
+                <div class="rounded-lg border border-white/10 bg-white/5 px-2 py-3 backdrop-blur md:py-4">
+                  <p class="font-display text-2xl font-bold text-white sm:text-3xl md:text-4xl">{r.distanciaKm}<span class="text-fau-400">K</span></p>
+                  <p class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[11px] md:text-xs">{r.desnivell} m +</p>
+                </div>
+              )
+            ))}
+          </div>
+        )}
       </div>
     </section>
 
@@ -221,8 +215,8 @@ const jsonLd = {
       <h2 class="font-display mt-1 text-4xl font-bold md:text-5xl">
         Recorreguts {edicio?.any ? <span class="text-stone-500">· {edicio.any}</span> : null}
       </h2>
-      {!fromSanity && (
-        <p class="mt-1 text-xs text-amber-600">Mostrant dades de mostra (Sanity no disponible en build).</p>
+      {recorreguts.length === 0 && (
+        <p class="mt-4 text-stone-600">Encara no hi ha recorreguts publicats per a aquesta edició.</p>
       )}
       <div class="mt-8 grid gap-5 md:grid-cols-3">
         {recorreguts.map((r) => (
@@ -275,7 +269,7 @@ const jsonLd = {
           </>
         ) : (
           <p class="mt-2 text-sm text-stone-400">
-            Pendent d'omplir: edita l'Edició a l'Studio i afegeix el <strong>Programa</strong>.
+            El programa d'aquesta edició es publicarà properament.
           </p>
         )}
       </div>
@@ -340,7 +334,7 @@ const jsonLd = {
         </>
       ) : (
         <p class="mt-2 text-sm text-stone-600">
-          Pendent d'omplir: crea documents <strong>Sponsor</strong> a l'Studio (nom, logo, url, categoria, ordre).
+          Els patrocinadors i col·laboradors d'aquesta edició es publicaran properament.
         </p>
       )}
     </section>
