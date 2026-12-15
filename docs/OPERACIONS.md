@@ -17,10 +17,9 @@ Variables d'entorn (Production + Preview):
 
 - `PUBLIC_SANITY_PROJECT_ID=e497m7tn`
 - `PUBLIC_SANITY_DATASET=production`
-- `SITE_URL=https://cursadelfau.org`
 - `PUBLIC_CF_BEACON_TOKEN` (opcional, analytics de Cloudflare)
 
-Els push a `master` despleguen a producció. Els pull requests generen previews.
+El domini canònic es defineix a `astro.config.mjs` (`site`), que és la font única per a canonical, sitemap i JSON-LD. Els push a `master` despleguen a producció. Els pull requests generen previews.
 
 ### Studio de Sanity
 

@@ -31,7 +31,7 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
   - Solució recomanada: una pàgina per edició (`/resultats/[any]`) + índex a `/resultats`, o carregar només la categoria visible i la resta sota demanda des de JSON.
   - Afegir `id="edicio-2026"` a cada secció i aprofitar-ho per als redirects de la web antiga.
 
-- [ ] **2. Unificar la barra final de les URLs**
+- [x] **2. Unificar la barra final de les URLs** — `trailingSlash: 'always'` i enllaços interns normalitzats.
   - El canonical i el sitemap generen `/resultats/`, `/recorregut/.../`, però els enllaços interns (Header, Footer, home, targetes…) són `/resultats`, `/imatges`, `/pagina/...`.
   - Cloudflare Pages respon `308 Permanent Redirect` a cada navegació interna (comprovat a `test.cursadelfau.org/resultats`).
   - Decidir `trailingSlash: 'always'` (o `'never'`) a `astro.config.mjs` i alinear enllaços, canonical, sitemap i redirects.
@@ -42,15 +42,15 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
   - En el moment de la revisió, `https://cursadelfau.org` retorna **500** (segueix sent el WordPress antic).
   - Cal activar el pla de migració: `docs/redirects-migracio.txt` com a `public/_redirects`, redirigir `www`/`http`, crear o redirigir `Inscrits`, `Samarreta` i `Documents`, i enviar el sitemap a Search Console.
 
-- [ ] **4. Treure els missatges de desenvolupador de la web pública**
+- [x] **4. Treure els missatges de desenvolupador de la web pública** — estats buits amables i avís només al log del build.
   - A `src/pages/index.astro`: “Mostrant dades de mostra (Sanity no disponible en build)” i “Pendent d'omplir: edita l'Studio…”.
   - Cal un estat buit amable o amagar-ho (i registrar-ho al build).
 
-- [ ] **5. Oferir la descàrrega del track GPX**
+- [x] **5. Oferir la descàrrega del track GPX** — botó «Descarrega el track (GPX)» a la fitxa del recorregut.
   - Els 3 recorreguts tenen `trackGpx` pujat a Sanity i `recorregut/[slug].astro` ja el consulta (`trackGpxUrl`), però només s'usa per generar el perfil SVG. A la pàgina desplegada hi ha **0 enllaços `.gpx`**.
   - Afegir un botó “Descarrega el track (GPX)” amb `download` i nom de fitxer net (p. ex. `cursa-del-fau-24-km.gpx`), indicant format i potser pes. També a la futura pàgina de Documents.
 
-- [ ] **6. Endurir la seguretat del contingut provinent de Sanity**
+- [x] **6. Endurir la seguretat del contingut provinent de Sanity** — escapat, validació d'URLs, allowlist d'iframes i `rel` segur; les façanes i la CSP es tracten a #16 i #18.
   - `src/components/PortableText.astro` interpola `value.alt` directament dins l'atribut HTML (`alt="${alt}"`) sense escapar; també cal revisar les URLs d'imatge.
   - `embedUrl`, `mapaEmbedUrl`, `resultatsEmbed` i `s.url` de patrocinadors s'usen directament en `iframe src` / `href`. Cal validar protocol (només `https://`) i, si és possible, llista de dominis permesos.
   - Afegir `referrerpolicy` i `sandbox` als iframes, i `rel="noopener noreferrer"` de forma consistent.
@@ -76,16 +76,16 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
   - `endDate` fix a `13:00` pot no coincidir amb els talls reals.
   - Afegir `sport` a l'esdeveniment principal, `sameAs` (Facebook/Instagram) a l'organitzador i `BreadcrumbList` a pàgines internes.
 
-- [ ] **10. Imatge OG per defecte**
+- [x] **10. Imatge OG per defecte** — `public/og-default.jpg` i fallback al `Layout`.
   - Les pàgines sense `image` (`programa`, `reglament`, `resultats`, `imatges`, `pagina/*`) no tenen `og:image` ni `twitter:image`.
   - Crear una imatge de marca 1200×630 a `public/` i fer-la servir com a fallback al `Layout`.
 
-- [ ] **11. Unificar la font de `SITE`**
+- [x] **11. Unificar la font de `SITE`** — `Astro.site` + helper `src/lib/site.ts`.
   - `index.astro` i `recorregut/[slug].astro` fan servir `import.meta.env.SITE_URL ?? 'https://cursadelfau.org'`, mentre el canonical usa `Astro.site`.
   - Cal una sola font de veritat per evitar divergències entre canonical, JSON-LD i sitemap.
 
 - [ ] **12. Detalls petits de SEO/HTML**
-  - Falta `favicon.ico` (els navegadors el demanen i dona 404).
+  - [x] `favicon.ico` afegit (i enllaçat al `Layout`).
   - No hi ha `site.webmanifest`.
   - Sitemap sense `lastmod` (opcional).
   - Descripcions de `pagina/[slug].astro` hardcoded i amb “2026”; millor un camp `descripcioSeo` a Sanity amb fallback.

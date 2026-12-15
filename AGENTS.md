@@ -110,7 +110,7 @@ No inventar canvis de comportament fora dels specs sense actualitzar el change c
 - Imatges: passar sempre per `Imatge.astro` o generar `srcset` des de Sanity; no fer servir `<img>` amb URL de Sanity a pèl en codi nou.
 - Contingut: no hardcodejar dades d'edició, recorreguts o resultats si existeixen a Sanity.
 - Queries GROQ: centralitzades a `src/lib/sanity.ts`.
-- URL canònica: `Astro.site` / `SITE_URL`; no duplicar el domini amb valors diferents.
+- URL canònica: `Astro.site` (definit a `astro.config.mjs`; helper `src/lib/site.ts`); no duplicar el domini amb valors diferents.
 - Estils: Tailwind; evitar CSS inline nou.
 - No afegir dependències sense justificar-ho.
 - Respectar l'estructura i l'estil dels fitxers del voltant.

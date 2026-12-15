@@ -43,10 +43,9 @@ Projecte Pages connectat al repo `SisuVP/webfau_v2`:
 - **Env vars (Production + Preview):**
   - `PUBLIC_SANITY_PROJECT_ID=e497m7tn`
   - `PUBLIC_SANITY_DATASET=production`
-  - `SITE_URL=https://cursadelfau.org`
   - `PUBLIC_CF_BEACON_TOKEN` (opcional, analytics de Cloudflare)
 
-Producció: `https://cursadelfau.org`. Entorn de test: `https://test.cursadelfau.org`.
+El domini canònic es defineix a `astro.config.mjs` (`site`). Producció: `https://cursadelfau.org`. Entorn de test: `https://test.cursadelfau.org`.
 
 ## Studio Sanity
 

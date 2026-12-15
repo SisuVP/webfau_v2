@@ -81,8 +81,10 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 
 ## SEO i capçaleres
 
-- `Layout.astro` concentra `<title>`, `description`, canonical, Open Graph, Twitter, JSON-LD i beacon de Cloudflare (`PUBLIC_CF_BEACON_TOKEN`, opcional).
-- `astro.config.mjs` defineix `site: 'https://cursadelfau.org'` i la integració `@astrojs/sitemap`.
+- `Layout.astro` concentra `<title>`, `description`, canonical, Open Graph, Twitter, JSON-LD i beacon de Cloudflare (`PUBLIC_CF_BEACON_TOKEN`, opcional). Si una pàgina no indica `image`, fa servir `/og-default.jpg`.
+- `astro.config.mjs` defineix `site: 'https://cursadelfau.org'`, `trailingSlash: 'always'` (totes les rutes públiques amb barra final) i la integració `@astrojs/sitemap`.
+- `src/lib/site.ts` és la font única per construir URLs absolutes a partir d'`Astro.site`.
+- `src/lib/seguretat.ts` valida URLs de Sanity (enllaços `http(s)` i iframes `https` amb allowlist de dominis) i escapa atributs com l'`alt` de Portable Text.
 - `public/robots.txt` apunta al sitemap de producció.
 - `public/_headers` defineix capçaleres de seguretat bàsiques i cache immutable per a `/_astro/*`. La CSP s'exclou deliberadament fins a provar-la a test.
 - `docs/redirects-migracio.txt` és l'esborrany de redirects de la web antiga; **no està actiu** fins que es copiï a `public/_redirects`.
@@ -97,7 +99,6 @@ Variables d'entorn:
 
 - `PUBLIC_SANITY_PROJECT_ID`
 - `PUBLIC_SANITY_DATASET`
-- `SITE_URL`
 - `PUBLIC_CF_BEACON_TOKEN` (opcional, analytics de Cloudflare)
 - `SANITY_WRITE_TOKEN` (només per a `scripts/snapshot-resultats.mjs`)
 
