@@ -1,0 +1,53 @@
+# Spec Delta
+
+## Purpose
+
+Garanteix que tot el contingut provinent del CMS o de tercers es renderitzi de forma segura, escapant text i atributs, validant URLs i aïllant els iframes mitjançant sandbox i càrrega diferida.
+
+## ADDED Requirements
+
+### Requirement: Escapament del contingut de Sanity
+
+Tot text o atribut provinent de Sanity (inclòs `alt`, títols, noms i text Portable Text) SHALL escapar-se abans d'inserir-se a l'HTML. Les URLs d'imatge SHALL generar-se amb el builder d'imatges de Sanity, no per concatenació de cadenes.
+
+#### Scenario: Text amb caràcters HTML al camp alt o títol
+
+- **WHEN** un editor desa a Sanity un text que conté `"`, `<`, `>` o `&`
+- **THEN** el HTML resultant els escapa i no s'executa cap script ni es trenca l'atribut
+
+### Requirement: Validació d'URLs externes
+
+Les URLs provinents de Sanity que s'usen en enllaços o iframes SHALL validar-se abans de renderitzar-se: només s'acceptaran URLs `https://` i, per als iframes, dominis inclosos en una llista permesa configurable. Una URL invàlida o d'un domini no permès no SHALL arribar a l'HTML i SHALL deixar un avís al build.
+
+#### Scenario: URL d'iframe amb domini no permès
+
+- **WHEN** un document de Sanity conté `embedUrl` o `mapaEmbedUrl` amb un domini fora de la llista permesa o amb esquema `javascript:`
+- **THEN** la pàgina no renderitza l'iframe i el build registra un avís
+
+#### Scenario: URL vàlida de Wikiloc o Google Maps
+
+- **WHEN** la URL és `https://` i pertany a la llista permesa
+- **THEN** l'embed es renderitza amb la façana corresponent
+
+### Requirement: Iframes i enllaços externs segurs
+
+Els iframes SHALL incloure `sandbox` amb els permisos mínims necessaris, `referrerpolicy`, `loading="lazy"` i `title`. Els enllaços externs que s'obren en pestanya nova SHALL portar `rel="noopener noreferrer"`.
+
+#### Scenario: Iframe renderitzat
+
+- **WHEN** una pàgina inclou un iframe permès
+- **THEN** l'element té `sandbox`, `referrerpolicy`, `loading="lazy"` i un `title` descriptiu
+
+#### Scenario: Enllaç extern a pestanya nova
+
+- **WHEN** un enllaç de sponsor o xarxa social s'obre en una pestanya nova
+- **THEN** inclou `rel="noopener noreferrer"`
+
+### Requirement: Façana click-to-load per a iframes de tercers
+
+Els iframes de tercers (Wikiloc, Google Maps, Sportmaniacs, CronoCheck) SHALL carregar-se només després d'una acció explícita de l'usuari, mostrant prèviament una façana amb la informació i el botó per carregar-lo.
+
+#### Scenario: Càrrega inicial d'una pàgina amb mapa
+
+- **WHEN** un usuari obre una fitxa de recorregut o una pàgina amb embed
+- **THEN** el document no conté l'iframe de tercers fins que l'usuari prem el botó per mostrar-lo

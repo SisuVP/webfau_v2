@@ -1,0 +1,122 @@
+# Model de contingut (Sanity)
+
+Projecte `e497m7tn`, dataset `production`, API version `2026-01-01`.
+
+**Font de veritat dels schemas:** `studio/schemas/`.
+`sanity/schemas/index.ts` és una còpia antiga (contracte inicial) que **no s'usa** ni té tots els camps actuals; no editar-la pensant que canvia l'Studio.
+
+Quatre tipus de document:
+
+1. `edicio`
+2. `recorregut`
+3. `pagina`
+4. `sponsor`
+
+---
+
+## `edicio` — `studio/schemas/edicio.ts`
+
+Any de la cursa. La web agafa l'edició amb `estat == "actual"` per a home, programa, reglament i JSON-LD; totes les edicions (ordenades per `any desc`) alimenten resultats i galeries.
+
+| Camp | Tipus | Ús a la web |
+| :-- | :-- | :-- |
+| `any` | number (obligatori, min 2007) | Títol de secció, claus d'edició, preview |
+| `data` | date (obligatori) | Data de la cursa a home, JSON-LD, targeta |
+| `estat` | `propera` \| `actual` \| `historica` | Selecciona l'edició actual; filtra visibilitat de resultats |
+| `cartell` | image (hotspot) | Cartell de la home |
+| `heroFons` | image (hotspot) | Fons del hero; si és buit, fallback a la portada d'un recorregut |
+| `recorreguts` | array de referències a `recorregut` | Recorreguts de l'edició a la home |
+| `programa` | array de `block` | Pàgina `/programa` |
+| `reglament` | array de `block` | Pàgina `/reglament` |
+| `resultatsEmbed` | url | Iframe legacy de resultats |
+| `resultatsLinks` | array `{ titol, url }` | Enllaços externs / PDFs de classificacions |
+| `resultatsEvents` | array `{ nom, eventId }` | Events de l'API Sportmaniacs; `eventId` és l'UUID de l'event |
+| `resultatsSnapshots` | array `{ nom, dades (file JSON), actualitzat }` | Snapshot immutable de classificacions; aparellat per `nom` normalitzat |
+| `resultatsFontNom` | string | Nom del proveïdor mostrat (per defecte Sportmaniacs) |
+| `resultatsMode` | `auto` \| `json` \| `api` \| `iframe` | Força la font de resultats |
+| `galeries` | array `{ titol, url, portada }` | Pàgina `/imatges`, targetes per edició |
+
+Notes:
+
+- `nom` de `resultatsEvents` i `resultatsSnapshots` s'ha de correspondre amb la distància (`24 km`, `18 km`, `9 km`) perquè l'aparellament amb `recorreguts` funcioni.
+- `estat` s'ha de gestionar amb un protocol clar (vegeu `docs/OPERACIONS.md`): només una edició hauria de ser `actual`.
+
+---
+
+## `recorregut` — `studio/schemas/recorregut.ts`
+
+Distància/recorregut de la cursa.
+
+| Camp | Tipus | Ús a la web |
+| :-- | :-- | :-- |
+| `nom` | string (obligatori) | Títol de fitxa i targetes |
+| `slug` | slug (source: nom) | URL `/recorregut/[slug]/` |
+| `distanciaKm` | number | Fitxa, targetes, descripcions |
+| `desnivell` | number (m positius) | Fitxa, targetes |
+| `preu` | number (€) | Fitxa i home |
+| `perA` | string | Fitxa tècnica |
+| `horaSortida` | string | Fitxa; pendent d'usar al JSON-LD `subEvent` |
+| `tempsMaxim` | string | Fitxa |
+| `alcadaMin` / `alcadaMax` | number (m) | Fitxa |
+| `avituallaments` | array `{ punt, km }` | Marcadors del perfil SVG i taula de fitxa |
+| `talls` | array `{ punt, horaLimit }` | Fitxa |
+| `mapaEmbedUrl` | url | Iframe de Wikiloc |
+| `perfil` | image | Fallback si no es pot generar el perfil SVG del GPX |
+| `puntSortida` | string | Fitxa |
+| `trackGpx` | file (`.gpx`) | Genera el perfil SVG en build; **encara no s'ofereix com a descàrrega** |
+| `imatge` | image (hotspot) | Portada de targeta/fitxa i fallback del hero |
+| `descripcio` | array `block` \| `image` | Cos de la fitxa (Portable Text) |
+
+---
+
+## `pagina` — `studio/schemas/pagina.ts`
+
+Pàgines lliures (El Fau, Maçanet de Cabrenys, Localitzacions, Contacte, Palmarès…).
+
+| Camp | Tipus | Ús a la web |
+| :-- | :-- | :-- |
+| `titol` | string (obligatori) | Títol i capçalera |
+| `slug` | slug (source: titol) | URL `/pagina/[slug]/` |
+| `cos` | array `block` \| `image` | Contingut Portable Text |
+| `embedUrl` | url | Iframe opcional (Google Maps, vídeo…) |
+| `mostraAlMenu` | boolean (initial: true) | Si true, apareix al menú/footer (`paginesMenu`) |
+| `ordre` | number | Ordre al menú |
+
+---
+
+## `sponsor` — `studio/schemas/sponsor.ts`
+
+| Camp | Tipus | Ús a la web |
+| :-- | :-- | :-- |
+| `nom` | string (obligatori) | Nom accessible del logo |
+| `logo` | image | Logo mostrat |
+| `url` | url | Enllaç extern |
+| `categoria` | `principal` \| `colaborador` \| `institucional` | Agrupació a la home |
+| `ordre` | number | Ordre |
+| `colorFons` | `blanc` \| `negre` \| `taronja` \| `gris` | Fons de targeta |
+| `colorHex` | string `#rrggbb` o `#rgb` | Fons personalitzat; té prioritat sobre el preset |
+
+---
+
+## Queries GROQ
+
+Totes les consultes són a `src/lib/sanity.ts` (`queries`):
+
+- `edicioActual` — edició `actual` + recorreguts referenciats.
+- `recorreguts` — tots els recorreguts (targetes).
+- `recorregutSlugs` — slugs per a `getStaticPaths`.
+- `recorregutBySlug` — detall complet d'un recorregut (inclòs `trackGpxUrl`).
+- `sponsors` — sponsors ordenats.
+- `edicionsResultats` — edicions amb configuració de resultats.
+- `edicionsGaleries` — edicions amb galeries.
+- `paginaSlugs` — slugs de pàgines.
+- `paginaBySlug` — detall d'una pàgina.
+- `paginesMenu` — pàgines marcades per al menú/footer.
+
+## Camps candidats (no existeixen encara)
+
+Proposats a `docs/REVISIO-2026-12.md`:
+
+- `edicio`: `descripcioSeo`, `ogImage`, `inscripcionsUrl`, `inscripcionsInici`, `inscripcionsFi`, `faq`, `infoPractica`, `documents`.
+- `pagina`: `descripcioSeo`.
+- Validacions: slug únic/obligatori, `any` únic, només una edició `actual`, `alt` obligatori a imatges de Portable Text.

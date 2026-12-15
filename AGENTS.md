@@ -1,22 +1,141 @@
-## Development
+# Cursa del Fau — guia per a agents
 
-When starting the dev server, use background mode:
+Web de la Cursa del Fau (Maçanet de Cabrenys).
 
+## Stack
+
+- **Web:** Astro 7 amb `output: 'static'` + Tailwind v4 via `@tailwindcss/vite`.
+- **Continguts:** Sanity (projecte `e497m7tn`, dataset `production`, API `2026-01-01`).
+- **Hosting:** Cloudflare Pages.
+  - Producció: `https://cursadelfau.org`
+  - Test: `https://test.cursadelfau.org`
+- **Tests:** Playwright (Chromium).
+- **Node:** `>=22.12.0`.
+
+## Comandes
+
+Des de l'arrel del repo:
+
+| Comanda | Què fa |
+| :-- | :-- |
+| `npm install` | Instal·la dependències |
+| `npx astro dev --background` | Dev server a `http://localhost:4321` en segon pla |
+| `npx astro dev status` / `logs` / `stop` | Gestiona el dev server en segon pla |
+| `npm run check` | `astro check` (tipus i diagnòstics) |
+| `npm run build` | Build estàtic a `dist/` |
+| `npm run preview` | Previsualitza `dist/` (port 4321 per defecte) |
+| `npm run test:e2e` | Playwright; cal servidor a `http://localhost:4321` o `PLAYWRIGHT_BASE_URL` |
+| `npm run snapshot:resultats` | Actualitza snapshots de classificacions a Sanity (escriu al dataset!) |
+
+Studio de Sanity (segon terminal):
+
+```powershell
+cd studio
+npm install
+npm run dev      # http://localhost:3333
+npm run deploy   # publica l'Studio a cursadelfau.sanity.studio
 ```
-astro dev --background
-```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` → `studio/.env`.
 
-## Documentation
+## Mapa del repo
 
-Full documentation: https://docs.astro.build
+- `src/layouts/Layout.astro` — `<head>`, SEO/OG/canonical, JSON-LD, fonts, beacon de Cloudflare.
+- `src/components/`
+  - `Header.astro` — navegació, menú mòbil, filtre de pàgines del menú.
+  - `Footer.astro` — enllaços i dades de contacte (consulta Sanity).
+  - `Imatge.astro` — component d'imatge optimitzada.
+  - `PortableText.astro` — render de blocs Portable Text de Sanity.
+  - `SponsorLogo.astro` — logo de patrocinador.
+  - `Icona.astro` — icones SVG.
+- `src/pages/`
+  - `index.astro` — home: edició actual, recorreguts, sponsors, JSON-LD.
+  - `recorregut/[slug].astro` — fitxa de recorregut, perfil SVG des del GPX, mapa Wikiloc.
+  - `pagina/[slug].astro` — pàgines lliures de Sanity (portable text + embed opcional).
+  - `resultats.astro` — resultats per edició (snapshots JSON → API Sportmaniacs → iframe).
+  - `imatges.astro` — galeries per edició.
+  - `programa.astro`, `reglament.astro` — contingut de l'edició actual.
+  - `404.astro` — pàgina no trobada (`noindex`).
+- `src/lib/`
+  - `sanity.ts` — client Sanity, `urlFor` i totes les queries GROQ.
+  - `resultats.ts` — descàrrega i normalització de classificacions de Sportmaniacs (en build).
+  - `perfil.ts` — parser del GPX i generació del perfil d'elevació SVG (en build).
+- `src/styles/global.css` — estils globals i tokens Tailwind.
+- `studio/` — Studio de Sanity i **schemas actius** (`studio/schemas/`).
+- `sanity/schemas/index.ts` — còpia antiga del model; **no és la font de veritat**.
+- `scripts/snapshot-resultats.mjs` — actualitza `resultatsSnapshots` a Sanity.
+- `public/` — `_headers`, `robots.txt`, icones i fitxers estàtics.
+- `e2e/` — tests de fum Playwright.
+- `docs/` — revisions, operacions i documentació de treball.
+- `.github/workflows/ci.yml` — CI (check + build + e2e).
 
-Consult these guides before working on related tasks:
+Documentació de suport:
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- `docs/ARQUITECTURA.md`
+- `docs/MODEL-CONTINGUT.md`
+- `docs/OPERACIONS.md`
+- `docs/TREBALL-AMB-IA.md`
+- `docs/REVISIO-2026-12.md` (llista de millores pendents)
+- `openspec/` — canvis planificats i specs (vegeu més avall)
+
+## OpenSpec
+
+El projecte usa OpenSpec (schema `spec-driven`, artífexs en català) per als canvis grans. Els canvis actius són a `openspec/changes/`:
+
+- `migracio-domini-redirects` — barra final, redirects de llegat, `noindex` a test i domini.
+- `resultats-per-edicio` — separar `/resultats/` per edició, rendiment i accessibilitat.
+- `inscripcions-estat` — camps d'inscripcions a Sanity, estat i CTA segons el cicle de l'edició.
+- `seguretat-cms-capcaleres` — escapat/validació de contingut Sanity, façanes, capçaleres/CSP i pàgines legals.
+
+Abans d'implementar un canvi gran:
+
+1. Llegir `proposal.md`, `specs/`, `design.md` i `tasks.md` del change.
+2. Implementar en una branca/worktree i marcar les tasques completades a `tasks.md`.
+3. Validar amb `openspec validate --all --strict`.
+4. Quan el canvi estigui desplegat i verificat, arxivar-lo (`openspec archive <nom> --yes`).
+
+Comandes útils (a Windows, si PowerShell bloqueja `npm.ps1`, fer servir `openspec.cmd`, `npm.cmd` o `npx.cmd`):
+
+- `openspec list` — canvis actius.
+- `openspec show <change>` — detall d'un canvi.
+- `openspec validate --all --strict` — validació estructural.
+- `openspec status --change <change>` — progrés dels artífexs.
+- `openspec instructions apply --change <change> --json` — instruccions d'implementació.
+
+No inventar canvis de comportament fora dels specs sense actualitzar el change corresponent.
+
+## Convencions
+
+- Idioma de la web i dels textos: **català**.
+- Imatges: passar sempre per `Imatge.astro` o generar `srcset` des de Sanity; no fer servir `<img>` amb URL de Sanity a pèl en codi nou.
+- Contingut: no hardcodejar dades d'edició, recorreguts o resultats si existeixen a Sanity.
+- Queries GROQ: centralitzades a `src/lib/sanity.ts`.
+- URL canònica: `Astro.site` / `SITE_URL`; no duplicar el domini amb valors diferents.
+- Estils: Tailwind; evitar CSS inline nou.
+- No afegir dependències sense justificar-ho.
+- Respectar l'estructura i l'estil dels fitxers del voltant.
+
+## Punts febles coneguts
+
+- **Dades en build:** resultats, estat de l'esdeveniment, visibilitat d'edicions i perfil GPX es resolen en temps de build. Un canvi només de client no és equivalent; cal pensar en rebuilds.
+- **Barres finals:** canonical i sitemap usen barra final, però molts enllaços interns no; Cloudflare Pages fa `308`. Qualsevol canvi de rutes ha de revisar les dues bandes i els redirects.
+- **Tests dependents de xarxa:** el build i els E2E depenen de Sanity de producció i de l'API de Sportmaniacs. Si falla la xarxa, no confondre-ho amb un bug del canvi; no relaxar tests sense justificar-ho.
+- **Contingut de Sanity:** no interpolar text/URLs directament a HTML; validar protocols i escapar.
+- **Còpia antiga:** `sanity/schemas/` no s'usa; els schemas actius són `studio/schemas/`.
+- **No deixar missatges de debug** ni fallbacks de mostra visibles a l'usuari.
+
+## Regles de seguretat
+
+- No executar res contra Sanity de producció que escrigui o esborri (inclòs `snapshot:resultats`) sense confirmació explícita i exportació prèvia del dataset.
+- No desplegar ni canviar configuració de Cloudflare/DNS sense confirmació.
+- Secrets i tokens fora del repo (`.env` està ignorat).
+- Abans de tocar schemas de Sanity: exportar el dataset i revisar `studio/`.
+- Els canvis a l'Studio desplegat requereixen `npm run deploy` dins de `studio/` i confirmació.
+
+## Definició de fet (DoD)
+
+- `npm run check` i `npm run build` passen.
+- `npm run test:e2e` passa (o s'explica per què no es pot executar).
+- Comprovació manual al preview o a `test.cursadelfau.org` de la pàgina afectada.
+- Actualitzar docs i el change d'OpenSpec si aplica.
+- Cap missatge de debug visible a la web pública.
