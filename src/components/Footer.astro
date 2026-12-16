@@ -1,14 +1,8 @@
 ---
-import { sanity, queries } from '../lib/sanity';
+import { carregaPaginesMenu } from '../lib/navegacio';
 import { enllacosEdicioActual } from '../lib/enllacos';
 
-let pagines: { titol: string; slug: string }[] = [];
-try {
-  pagines = await sanity.fetch(queries.paginesMenu);
-} catch {
-  // Sense connexió: footer sense pàgines
-}
-
+const pagines = await carregaPaginesMenu();
 const enllacos = await enllacosEdicioActual();
 const info = [
   { href: '/programa/', label: 'Programa' },

@@ -1,32 +1,85 @@
 ---
 import { enllacosEdicioActual } from '../lib/enllacos';
+import { carregaPaginesMenu, carregaRecorregutsMenu } from '../lib/navegacio';
 
 // El menú porta directament a la darrera edició amb resultats i amb fotos;
 // els índexs d'edicions segueixen sent accessibles des de les pàgines d'edició.
 const enllacos = await enllacosEdicioActual();
+const [pagines, recorreguts] = await Promise.all([carregaPaginesMenu(), carregaRecorregutsMenu()]);
+// Les pàgines del territori surten del menú (mostraAlMenu); Contacte ja té
+// el seu enllaç propi a la barra.
+const territori = pagines.filter((p) => p.slug !== 'contacte');
+
 const links = [
-  { href: '/#curses', label: 'La Cursa' },
   { href: '/pagina/inscripcions/', label: 'Inscripcions' },
   { href: enllacos.resultats, label: 'Resultats' },
   { href: enllacos.imatges, label: 'Imatges' },
-  { href: '/pagina/contacte/', label: 'Contacte' },
 ];
+const contacte = { href: '/pagina/contacte/', label: 'Contacte' };
+const linkClasse = 'transition hover:text-fau-400 focus-visible:text-fau-400';
+const desplegableBoto = 'inline-flex items-center gap-1 uppercase transition hover:text-fau-400 focus-visible:text-fau-400';
+const desplegablePanell = 'invisible pointer-events-none absolute top-full z-50 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100';
+const desplegableLlista = 'min-w-60 rounded-xl border border-stone-200 bg-white p-2 text-sm font-medium normal-case tracking-normal text-stone-700 shadow-xl';
+const chevron = '<svg class="h-3 w-3 transition group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 ---
+
 <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-night-950/85 backdrop-blur">
   <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3" aria-label="Principal">
     <a href="/" aria-label="Cursa del Fau — inici">
       <img src="/logo-fau-blanc.png" alt="Cursa del Fau" width="276" height="60" class="h-9 w-auto" />
     </a>
-    <ul class="hidden gap-6 text-[13px] font-semibold uppercase tracking-wider text-stone-300 md:flex">
+
+    <ul class="hidden items-center gap-5 text-[13px] font-semibold uppercase tracking-wider text-stone-300 lg:flex">
+      <li class="group relative" data-dropdown>
+        <button type="button" class={desplegableBoto} aria-haspopup="true" aria-expanded="false">
+          Recorreguts <Fragment set:html={chevron} />
+        </button>
+        <div class={`${desplegablePanell} left-0`} data-panel>
+          <ul class={desplegableLlista}>
+            {recorreguts.map((r) => (
+              <li>
+                <a href={`/recorregut/${r.slug}/`} class="block rounded-lg px-3 py-2 transition hover:bg-stone-100 hover:text-night-950">
+                  {r.nom}
+                </a>
+              </li>
+            ))}
+            <li class="mt-1 border-t border-stone-200 pt-1">
+              <a href="/#curses" class="block rounded-lg px-3 py-2 font-semibold text-fau-600 transition hover:bg-stone-100">
+                Veure tots els recorreguts
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
       {links.map((l) => (
-        <li><a href={l.href} class="transition hover:text-fau-400">{l.label}</a></li>
+        <li><a href={l.href} class={linkClasse}>{l.label}</a></li>
       ))}
+      {territori.length > 0 && (
+        <li class="group relative" data-dropdown>
+          <button type="button" class={desplegableBoto} aria-haspopup="true" aria-expanded="false">
+            Territori <Fragment set:html={chevron} />
+          </button>
+          <div class={`${desplegablePanell} right-0`} data-panel>
+            <ul class={desplegableLlista}>
+              {territori.map((p) => (
+                <li>
+                  <a href={`/pagina/${p.slug}/`} class="block rounded-lg px-3 py-2 transition hover:bg-stone-100 hover:text-night-950">
+                    {p.titol}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      )}
+      <li><a href={contacte.href} class={linkClasse}>{contacte.label}</a></li>
     </ul>
+
     <div class="flex items-center gap-2">
       <button
         id="menu-btn"
         type="button"
-        class="rounded-lg p-2 text-white transition hover:bg-white/10 md:hidden"
+        class="rounded-lg p-2 text-white transition hover:bg-white/10 lg:hidden"
         aria-expanded="false"
         aria-controls="menu-mobil"
         aria-label="Obrir menú"
@@ -36,9 +89,28 @@ const links = [
       </button>
     </div>
   </nav>
-  <nav id="menu-mobil" class="hidden px-4 pb-6 pt-2 md:hidden" aria-label="Mòbil">
-    <ul class="space-y-1">
-      {links.map((l) => (
+
+  <nav id="menu-mobil" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 pb-6 pt-2 lg:hidden" aria-label="Mòbil">
+    {recorreguts.length > 0 && (
+      <div class="pt-2">
+        <p class="px-3 pb-1 font-display text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">Recorreguts</p>
+        <ul class="space-y-0.5">
+          {recorreguts.map((r) => (
+            <li>
+              <a href={`/recorregut/${r.slug}/`} class="block rounded-lg px-3 py-2.5 font-display text-lg font-semibold uppercase tracking-wide text-stone-200 transition hover:bg-white/5 hover:text-fau-400">
+                {r.nom}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="/#curses" class="mt-1 inline-block px-3 py-1 text-sm font-semibold text-fau-400 underline underline-offset-4">
+          Veure tots els recorreguts
+        </a>
+      </div>
+    )}
+
+    <ul class="mt-4 space-y-1 border-t border-white/10 pt-4">
+      {[...links, contacte].map((l) => (
         <li>
           <a href={l.href} class="font-display block rounded-lg px-3 py-3 text-xl font-semibold uppercase tracking-wide text-white transition hover:bg-white/5 hover:text-fau-400">
             {l.label}
@@ -46,6 +118,21 @@ const links = [
         </li>
       ))}
     </ul>
+
+    {territori.length > 0 && (
+      <div class="mt-4 border-t border-white/10 pt-4">
+        <p class="px-3 pb-1 font-display text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">Territori</p>
+        <ul class="space-y-0.5">
+          {territori.map((p) => (
+            <li>
+              <a href={`/pagina/${p.slug}/`} class="block rounded-lg px-3 py-2.5 font-display text-base font-semibold uppercase tracking-wide text-stone-200 transition hover:bg-white/5 hover:text-fau-400">
+                {p.titol}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
   </nav>
 </header>
 <script>
@@ -64,8 +151,23 @@ const links = [
     a.addEventListener('click', () => {
       menu.classList.add('hidden');
       btn?.setAttribute('aria-expanded', 'false');
+      btn?.setAttribute('aria-label', 'Obrir menú');
       iconOpen?.classList.remove('hidden');
       iconClose?.classList.add('hidden');
+    });
+  });
+
+  // Estat aria-expanded dels desplegables d'escriptori (la visibilitat la
+  // controlen hover i focus-within; això només ho anuncia als lectors).
+  document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((grup) => {
+    const boto = grup.querySelector<HTMLButtonElement>('button');
+    if (!boto) return;
+    const marca = (obert: boolean) => boto.setAttribute('aria-expanded', String(obert));
+    grup.addEventListener('mouseenter', () => marca(true));
+    grup.addEventListener('mouseleave', () => marca(false));
+    grup.addEventListener('focusin', () => marca(true));
+    grup.addEventListener('focusout', (e) => {
+      if (!grup.contains(e.relatedTarget as Node | null)) marca(false);
     });
   });
 </script>

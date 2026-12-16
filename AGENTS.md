@@ -42,7 +42,7 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
 
 - `src/layouts/Layout.astro` — `<head>`, SEO/OG/canonical, JSON-LD, fonts, beacon de Cloudflare.
 - `src/components/`
-  - `Header.astro` — navegació, menú mòbil, filtre de pàgines del menú.
+  - `Header.astro` — navegació amb desplegables (Recorreguts i Territori), menú mòbil i filtre de pàgines del menú.
   - `Footer.astro` — enllaços i dades de contacte (consulta Sanity).
   - `Imatge.astro` — component d'imatge optimitzada.
   - `PortableText.astro` — render de blocs Portable Text de Sanity.
@@ -72,6 +72,7 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `localitzacions.ts` — punts del Google My Maps de Localitzacions via KML (en build).
   - `imatges.ts` — edicions amb galeries de fotos i validació d'URLs (en build).
   - `enllacos.ts` — enllaços a la darrera edició amb resultats i amb fotos (memòria cau per build).
+  - `navegacio.ts` — pàgines del menú i recorreguts del desplegable (memòria cau per build).
   - `icones.ts` — traços SVG compartits per `Icona.astro` i els marcadors del mapa.
 - `src/styles/global.css` — estils globals i tokens Tailwind.
 - `studio/` — Studio de Sanity i **schemas actius** (`studio/schemas/`).

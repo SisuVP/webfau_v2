@@ -58,6 +58,12 @@ Conseqüències pràctiques:
 
 Totes les rutes són estàtiques; `recorregut/[slug]`, `pagina/[slug]` i `resultats/[any]` generen les pàgines amb `getStaticPaths()` a partir de Sanity.
 
+### Barra de navegació
+
+- **Escriptori (`lg` i superior)**: `Recorreguts ▾` (les fitxes de Sanity ordenades per distància i «Veure tots els recorreguts» → `/#curses`), Inscripcions, Resultats (darrera edició), Imatges (darrera edició), `Territori ▾` (pàgines de Sanity amb `mostraAlMenu` excepte Contacte) i Contacte. Els desplegables s'obren amb hover o focus i s'anuncia `aria-expanded`.
+- **Tauletes i mòbils (`< lg`)**: menú hamburger amb un bloc **Recorreguts** (les tres fitxes), els enllaços principals i un bloc **Territori** amb les pàgines; així no cal baixar fins al footer per arribar-hi.
+- Les dades del menú (`carregaPaginesMenu`, `carregaRecorregutsMenu`, `enllacosEdicioActual`) es demanen una sola vegada per build (`src/lib/navegacio.ts` i `src/lib/enllacos.ts`) i es comparteixen amb el footer i la home.
+
 ## Biblioteques interns
 
 - **`src/lib/sanity.ts`**: client Sanity, `urlFor()` i objecte `queries` amb totes les consultes GROQ. Qualsevol query nova va aquí.
