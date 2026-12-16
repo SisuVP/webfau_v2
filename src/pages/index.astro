@@ -7,6 +7,9 @@ import SponsorLogo from '../components/SponsorLogo.astro';
 import Imatge from '../components/Imatge.astro';
 import { sanity, queries, type Blocs } from '../lib/sanity';
 import { siteUrl } from '../lib/site';
+import { enllacosEdicioActual } from '../lib/enllacos';
+
+const enllacos = await enllacosEdicioActual();
 
 type Recorregut = {
   nom: string;
@@ -173,10 +176,10 @@ const jsonLd = {
             </a>
           </div>
           <div data-cta-post class={`flex flex-wrap justify-center gap-3 ${cursaPassadaBuild ? '' : 'hidden'}`}>
-            <a href="/resultats/" class="rounded-full bg-fau-500 px-8 py-3 font-display text-lg font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400">
+            <a href={enllacos.resultats} class="rounded-full bg-fau-500 px-8 py-3 font-display text-lg font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400">
               Resultats
             </a>
-            <a href="/imatges/" class="rounded-full border border-white/30 px-8 py-3 font-display text-lg font-semibold uppercase tracking-wide text-white transition hover:border-fau-400 hover:text-fau-400">
+            <a href={enllacos.imatges} class="rounded-full border border-white/30 px-8 py-3 font-display text-lg font-semibold uppercase tracking-wide text-white transition hover:border-fau-400 hover:text-fau-400">
               Imatges
             </a>
           </div>

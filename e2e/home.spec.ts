@@ -39,15 +39,35 @@ test('menú mòbil amb el mateix fons translúcid que la capçalera', async ({ p
   await expect(menu).toBeVisible();
   await expect(boto).toHaveAttribute('aria-expanded', 'true');
 
-  // El menú no afegeix cap capa de fons pròpia: el fons el posa el header.
+  // El menú no afegeix cap capa de fons pròpia ni cap línia superior: el fons
+  // el posa el header i no hi ha separador entre la capçalera i el menú.
   const estils = await menu.evaluate((el) => {
     const s = getComputedStyle(el);
     const header = getComputedStyle(el.closest('header') as HTMLElement);
-    return { menuBg: s.backgroundColor, headerBg: header.backgroundColor };
+    return {
+      menuBg: s.backgroundColor,
+      menuBorderTop: s.borderTopWidth,
+      headerBg: header.backgroundColor,
+    };
   });
   expect(estils.menuBg).toBe('rgba(0, 0, 0, 0)');
+  expect(estils.menuBorderTop).toBe('0px');
   expect(estils.headerBg).not.toBe('rgba(0, 0, 0, 0)');
 
   await menu.getByRole('link', { name: 'Resultats', exact: true }).click();
-  await expect(page).toHaveURL(/\/resultats\/$/);
+  await expect(page).toHaveURL(/\/resultats\/\d{4}\/$/);
+});
+
+test('el menú i la home enllacen directament a la darrera edició', async ({ page }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Principal' });
+  const resultats = nav.getByRole('link', { name: 'Resultats', exact: true });
+  const imatges = nav.getByRole('link', { name: 'Imatges', exact: true });
+  await expect(resultats).toHaveAttribute('href', /^\/resultats\/\d{4}\/$/);
+  await expect(imatges).toHaveAttribute('href', /^\/imatges\/\d{4}\/$/);
+
+  // Els índexs d'edicions segueixen existint i són accessibles des de les pàgines d'edició.
+  await resultats.click();
+  await expect(page).toHaveURL(/\/resultats\/\d{4}\/$/);
+  await expect(page.getByRole('link', { name: '← Totes les edicions' })).toHaveAttribute('href', '/resultats/');
 });

@@ -1,9 +1,14 @@
 ---
+import { enllacosEdicioActual } from '../lib/enllacos';
+
+// El menú porta directament a la darrera edició amb resultats i amb fotos;
+// els índexs d'edicions segueixen sent accessibles des de les pàgines d'edició.
+const enllacos = await enllacosEdicioActual();
 const links = [
   { href: '/#curses', label: 'La Cursa' },
   { href: '/pagina/inscripcions/', label: 'Inscripcions' },
-  { href: '/resultats/', label: 'Resultats' },
-  { href: '/imatges/', label: 'Imatges' },
+  { href: enllacos.resultats, label: 'Resultats' },
+  { href: enllacos.imatges, label: 'Imatges' },
   { href: '/pagina/contacte/', label: 'Contacte' },
 ];
 ---
@@ -31,7 +36,7 @@ const links = [
       </button>
     </div>
   </nav>
-  <nav id="menu-mobil" class="hidden border-t border-white/10 px-4 pb-6 pt-2 md:hidden" aria-label="Mòbil">
+  <nav id="menu-mobil" class="hidden px-4 pb-6 pt-2 md:hidden" aria-label="Mòbil">
     <ul class="space-y-1">
       {links.map((l) => (
         <li>

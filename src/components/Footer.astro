@@ -1,5 +1,6 @@
 ---
 import { sanity, queries } from '../lib/sanity';
+import { enllacosEdicioActual } from '../lib/enllacos';
 
 let pagines: { titol: string; slug: string }[] = [];
 try {
@@ -8,11 +9,12 @@ try {
   // Sense connexió: footer sense pàgines
 }
 
+const enllacos = await enllacosEdicioActual();
 const info = [
   { href: '/programa/', label: 'Programa' },
   { href: '/reglament/', label: 'Reglament' },
-  { href: '/resultats/', label: 'Resultats' },
-  { href: '/imatges/', label: 'Imatges' },
+  { href: enllacos.resultats, label: 'Resultats' },
+  { href: enllacos.imatges, label: 'Imatges' },
 ];
 ---
 <footer id="contacte" class="border-t border-white/10 bg-night-950 text-stone-300">

@@ -16,6 +16,7 @@ test('imatges: índex per edicions sense miniatures i pàgina de galeries', asyn
   await targetes.first().click();
   await expect(page).toHaveURL(/\/imatges\/2026\/$/);
   await expect(page.getByRole('heading', { name: 'Imatges 2026' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '← Totes les edicions' })).toHaveAttribute('href', '/imatges/');
 
   const galeries = page.locator('main ul > li');
   await expect(galeries).toHaveCount(12);

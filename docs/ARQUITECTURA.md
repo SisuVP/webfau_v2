@@ -88,7 +88,7 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 ### Mapa del recorregut
 
 - `src/components/MapaRecorregut.astro` dibuixa el track amb **Leaflet** (autoallotjat via npm) i teseles obertes de l'**ICGC** (atribució «© ICGC» dins del mapa). El mapa es crea a l'inici, sense façana ni clic previ.
-- **Selector segmentat** dins del mapa amb les capes base de l'ICGC: **Satèl·lit** (per defecte: ortofoto del Servei Mapa Base de l'ICGC + capa de toponímia de `tilemaps.icgc.cat`), **Topo** (topogràfic clàssic de l'ICGC amb corbes de nivell), **Estàndard** i **Simplificat** (Servei Mapa Base). Les dues darreres són provisionals per comparar-les; només es demanen les teseles de la capa activa.
+- **Selector segmentat** dins del mapa amb dues capes base de l'ICGC: **Satèl·lit** (per defecte: ortofoto del Servei Mapa Base de l'ICGC + capa de toponímia de `tilemaps.icgc.cat`) i **Mapa** (Mapa Base Simplificat de l'ICGC). Només es demanen les teseles de la capa activa; les de l'altra no es baixen fins que es tria.
 - Els punts surten del mateix GPX que el perfil: `carregaTraca` + `simplificaTraca` (uns 500 punts en 24 km, ~9 KB dins l'HTML) i `puntAKm` situa els avituallaments pel quilòmetre.
 - Un sol proveïdor de tercers (`icgc.cat`) i cap cookie. Les teseles es cachegen 3 dies (Servei Mapa Base) o 41 dies (MapFactory).
 - Si el recorregut no té GPX no s'incrusta res: s'ofereix l'enllaç a Wikiloc (`mapaEmbedUrl`, que ja no és una URL d'iframe).
@@ -106,6 +106,9 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 - `src/components/FacanaEmbed.astro` mostra una targeta amb el botó accessible (`data-facana-boto`) i no posa cap `<iframe>` al DOM inicial. En clicar crea l'iframe amb `sandbox`, `referrerpolicy="strict-origin-when-cross-origin"`, `loading="lazy"` i `title`, i passa pels estats `inicial` → `carregant` → `carregat` (amb `role="status"`).
 - S'usa a `pagina/[slug].astro` quan hi ha un `embedUrl` que no és mapa propi (CronoCheck a Inscripcions) i a `resultats/[any].astro` per a l'iframe legacy de Sportmaniacs. Wikiloc i Google Maps ja no són iframes en les seves pàgines.
 - Si cal afegir un servei nou: afegir el domini a `DOMINIS_IFRAME_PERMESOS` de `src/lib/seguretat.ts` (i a la CSP quan s'activi).
+
+- Enllaços a la darrera edició: el `Header`, el `Footer` i els botons de la home (`src/lib/enllacos.ts`, calculat una vegada per build) de Resultats i Imatges apunten directament a la pàgina de l'última edició disputada / amb fotografies. Els índexs `/resultats/` i `/imatges/` es mantenen i s'hi arriba des del qualificador «← Totes les edicions» de cada pàgina d'edició.
+- Les pàgines d'edició inclouen un selector d'anys per saltar entre edicions.
 
 ## Imatges i estils
 

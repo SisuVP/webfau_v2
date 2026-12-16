@@ -51,23 +51,16 @@ test('localitzacions: mapa propi amb els punts del My Maps i text normal', async
   await expect(llegenda.filter({ hasText: /^Cursa del Fau$/ })).toHaveCount(0);
   await expect(llegenda.locator('svg')).toHaveCount(5);
 
-  // Selector de capa com als recorreguts: satèl·lit per defecte i canvis de capa.
+  // Selector de capa com als recorreguts: Mapa i Satèl·lit (per defecte).
   const selector = page.getByRole('group', { name: 'Capa base del mapa' });
-  await expect(selector.getByRole('button')).toHaveCount(4);
+  await expect(selector.getByRole('button')).toHaveCount(2);
+  const botoMapa = selector.getByRole('button', { name: 'Mapa', exact: true });
   const botoSatelit = selector.getByRole('button', { name: 'Satèl·lit', exact: true });
   await expect(botoSatelit).toHaveAttribute('aria-pressed', 'true');
-  const altres: [string, string][] = [
-    ['Topo', 'icc_mapesmultibase/noutm/wmts/topo/'],
-    ['Estàndard', 'mapa-base/wmts/estandard/'],
-    ['Simplificat', 'mapa-base/wmts/simplificat/'],
-  ];
-  for (const [nom, fragment] of altres) {
-    const boto = selector.getByRole('button', { name: nom, exact: true });
-    await boto.click();
-    await expect(boto).toHaveAttribute('aria-pressed', 'true');
-    await expect.poll(() => peticions.some((u) => u.includes(fragment))).toBe(true);
-    await expect(mapa.locator('img[src*="mapa-base/wmts/orto/"]')).toHaveCount(0);
-  }
+  await botoMapa.click();
+  await expect(botoMapa).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => peticions.some((u) => u.includes('mapa-base/wmts/simplificat/'))).toBe(true);
+  await expect(mapa.locator('img[src*="mapa-base/wmts/orto/"]')).toHaveCount(0);
   await botoSatelit.click();
   await expect(mapa.locator('img[src*="mapa-base/wmts/orto/"]').first()).toBeAttached();
 
