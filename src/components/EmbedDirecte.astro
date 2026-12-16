@@ -1,0 +1,29 @@
+---
+// Iframe de tercers incrustat directament en carregar la pàgina (sense façana
+// ni clic previ). S'usa per al formulari d'inscripcions de CronoCheck.
+import { SANDBOX_IFRAME } from '../lib/seguretat';
+
+interface Props {
+  /** URL ja validada amb `urlIframePermesa`. */
+  url: string;
+  titol: string;
+  alcada?: number;
+  sandbox?: string;
+  class?: string;
+}
+
+const { url, titol, alcada = 480, sandbox = SANDBOX_IFRAME, class: cls } = Astro.props;
+---
+
+<div class:list={['overflow-hidden rounded-xl border border-stone-200 bg-white', cls]}>
+  <iframe
+    src={url}
+    title={titol}
+    width="100%"
+    height={alcada}
+    style="border:0;display:block"
+    loading="lazy"
+    sandbox={sandbox}
+    referrerpolicy="strict-origin-when-cross-origin"
+  />
+</div>

@@ -45,12 +45,17 @@ Els iframes SHALL incloure `sandbox` amb els permisos mínims necessaris, `refer
 
 ### Requirement: Façana click-to-load per a iframes de tercers
 
-Els iframes de tercers (Sportmaniacs, CronoCheck) SHALL carregar-se només després d'una acció explícita de l'usuari, mostrant prèviament una façana amb la informació i el botó per carregar-lo.
+L'iframe legacy de Sportmaniacs (resultats) SHALL carregar-se només després d'una acció explícita de l'usuari, mostrant prèviament una façana amb la informació i el botó per carregar-lo. El formulari d'inscripcions de CronoCheck SHALL incrustar-se directament en carregar la pàgina, sense façana ni clic previ, amb `sandbox`, `referrerpolicy`, `loading="lazy"` i `title`.
 
-#### Scenario: Càrrega inicial d'una pàgina amb embed
+#### Scenario: Càrrega inicial d'una pàgina amb embed amb façana
 
-- **WHEN** un usuari obre una pàgina amb un embed de tercers
-- **THEN** el document no conté l'iframe de tercers fins que l'usuari prem el botó per mostrar-lo
+- **WHEN** un usuari obre una pàgina amb un embed de Sportmaniacs
+- **THEN** el document no conté l'iframe fins que l'usuari prem el botó per mostrar-lo
+
+#### Scenario: Formulari d'inscripcions directe
+
+- **WHEN** un usuari obre `/pagina/inscripcions/`
+- **THEN** l'iframe de CronoCheck ja és al DOM amb `sandbox`, `referrerpolicy` i `title`, sense cap botó per carregar-lo
 
 ### Requirement: Mapa del recorregut generat del GPX
 

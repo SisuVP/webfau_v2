@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PortableText from '../../components/PortableText.astro';
 import FacanaEmbed from '../../components/FacanaEmbed.astro';
+import EmbedDirecte from '../../components/EmbedDirecte.astro';
 import MapaPunts from '../../components/MapaPunts.astro';
 import Icona from '../../components/Icona.astro';
 import { sanity, queries, type Blocs } from '../../lib/sanity';
@@ -36,15 +37,8 @@ const origenEmbedSegur = embedSegur ? origenEmbed(embedSegur) : '';
 const textEmbed =
   slug === 'localitzacions'
     ? 'El mapa de Google Maps es carrega només quan ho demanes; així no s’envien dades a Google en obrir la pàgina.'
-    : slug === 'inscripcions'
-      ? 'El formulari oficial d’inscripció és a CronoCheck. Es carrega quan ho demanes.'
-      : `El contingut incrustat (${origenEmbedSegur}) es carrega quan ho demanes.`;
-const accioEmbed =
-  slug === 'localitzacions'
-    ? 'Mostra el mapa'
-    : slug === 'inscripcions'
-      ? 'Carrega el formulari'
-      : 'Carrega el contingut';
+    : `El contingut incrustat (${origenEmbedSegur}) es carrega quan ho demanes.`;
+const accioEmbed = slug === 'localitzacions' ? 'Mostra el mapa' : 'Carrega el contingut';
 
 // Localitzacions: si el Google My Maps es pot llegir en build, es dibuixa un
 // mapa propi amb els seus punts (com els recorreguts) i no cal cap iframe.
@@ -128,6 +122,8 @@ const canals = [
         </div>
         <MapaPunts nom={pagina.titol} punts={puntsLocalitzacions} />
       </section>
+    ) : embedSegur && slug === 'inscripcions' ? (
+      <EmbedDirecte class="mt-6" url={embedSegur} titol={pagina.titol} alcada={480} />
     ) : (
       embedSegur && (
         <FacanaEmbed

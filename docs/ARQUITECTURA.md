@@ -104,7 +104,7 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 ### Façanes click-to-load
 
 - `src/components/FacanaEmbed.astro` mostra una targeta amb el botó accessible (`data-facana-boto`) i no posa cap `<iframe>` al DOM inicial. En clicar crea l'iframe amb `sandbox`, `referrerpolicy="strict-origin-when-cross-origin"`, `loading="lazy"` i `title`, i passa pels estats `inicial` → `carregant` → `carregat` (amb `role="status"`).
-- S'usa a `pagina/[slug].astro` quan hi ha un `embedUrl` que no és mapa propi (CronoCheck a Inscripcions) i a `resultats/[any].astro` per a l'iframe legacy de Sportmaniacs. Wikiloc i Google Maps ja no són iframes en les seves pàgines.
+- S'usa a `resultats/[any].astro` per a l'iframe legacy de Sportmaniacs. `src/components/EmbedDirecte.astro` fa el mateix iframe amb els mateixos atributs de seguretat però incrustat directament, sense façana ni clic: és el que s'usa per al formulari de CronoCheck a `pagina/inscripcions`. Wikiloc i Google Maps ja no són iframes en les seves pàgines.
 - Si cal afegir un servei nou: afegir el domini a `DOMINIS_IFRAME_PERMESOS` de `src/lib/seguretat.ts` (i a la CSP quan s'activi).
 
 - Enllaços a la darrera edició: el `Header`, el `Footer` i els botons de la home (`src/lib/enllacos.ts`, calculat una vegada per build) de Resultats i Imatges apunten directament a la pàgina de l'última edició disputada / amb fotografies. Els índexs `/resultats/` i `/imatges/` es mantenen i s'hi arriba des del qualificador «← Totes les edicions» de cada pàgina d'edició.

@@ -53,8 +53,8 @@ Vegeu `proposal.md` i els specs `seguretat-contingut`, `capcaleres-seguretat` i 
 
 - Component `FacanaEmbed.astro` amb props `url`, `titol`, `text`, `origen`, `accio`, `alcada` i `sandbox`.
 - Renderitza una targeta amb el botó accessible; només en fer clic crea l'iframe amb `sandbox`, `referrerpolicy="strict-origin-when-cross-origin"`, `loading="lazy"` i `title`, i gestiona els estats `inicial` → `carregant` → `carregat`.
-- S'aplica a l'iframe legacy de Sportmaniacs (`resultats/[any].astro`) i a CronoCheck (`pagina/inscripcions`); Google Maps de Localitzacions ja no és un iframe i Wikiloc tampoc.
-- Benefici de rendiment i privacitat; el detall de `resultats` i `inscripcions` es coordina amb els altres changes.
+- S'aplica a l'iframe legacy de Sportmaniacs (`resultats/[any].astro`); Google Maps de Localitzacions ja no és un iframe, Wikiloc tampoc, i el formulari de CronoCheck (`pagina/inscripcions`) s'incrusta directament amb `EmbedDirecte.astro` sense façana ni clic.
+- Benefici de rendiment i privacitat; el detall de `resultats` es coordina amb els altres changes.
 
 ### Capçaleres i CSP
 

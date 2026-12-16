@@ -50,7 +50,8 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `Icona.astro` — icones SVG.
   - `MapaRecorregut.astro` — mapa Leaflet amb el GPX (satèl·lit/mapa ICGC).
   - `MapaPunts.astro` — mapa Leaflet de Localitzacions amb els punts del My Maps.
-  - `FacanaEmbed.astro` — façana click-to-load per als iframes de tercers.
+  - `FacanaEmbed.astro` — façana click-to-load per al iframe legacy de resultats.
+  - `EmbedDirecte.astro` — iframe de tercers incrustat directament (inscripcions).
 - `src/pages/`
   - `index.astro` — home: edició actual, recorreguts, sponsors, JSON-LD.
   - `recorregut/[slug].astro` — fitxa de recorregut, perfil SVG i mapa propi des del GPX.
