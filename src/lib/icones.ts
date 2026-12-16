@@ -6,10 +6,11 @@ export const ICONES = {
   descarrega:
     '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
   extern: '<path d="M7 17 17 7"/><path d="M7 7h10v10"/>',
-  bandera: '<path d="M5 21V4"/><path d="M5 5h11l-2 3 2 3H5"/>',
+  bandera:
+    '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
   aparcament: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>',
   dutxa:
-    '<path d="m4 4 2.5 2.5"/><path d="M13.5 6.5a4.95 4.95 0 0 0-7 7"/><path d="M15 5 5 15"/><path d="M14 17v.01"/><path d="M10 16v.01"/><path d="M13 13v.01"/><path d="M16 10v.01"/><path d="M11 20v.01"/><path d="M17 14v.01"/><path d="M20 11v.01"/>',
+    '<path d="M5 5h14"/><path d="M12 5v3"/><path d="M7 13a5 5 0 0 1 10 0z"/><path d="M8.5 16v2"/><path d="M12 17v2"/><path d="M15.5 16v2"/>',
   dorsal:
     '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="M9 12h6"/><path d="M9 16h4"/>',
   // Símbol del CEM (Club Excursionista Maçanetenc) adaptat a icona: el
