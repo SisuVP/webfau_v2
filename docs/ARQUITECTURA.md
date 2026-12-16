@@ -60,8 +60,8 @@ Totes les rutes són estàtiques; `recorregut/[slug]`, `pagina/[slug]` i `result
 
 ### Barra de navegació
 
-- **Escriptori (`lg` i superior)**: `Recorreguts ▾` (les fitxes de Sanity ordenades per distància i «Veure tots els recorreguts» → `/#curses`), Inscripcions, Resultats (darrera edició), Imatges (darrera edició), `Territori ▾` (pàgines de Sanity amb `mostraAlMenu` excepte Contacte) i Contacte. Els desplegables s'obren amb hover o focus i s'anuncia `aria-expanded`.
-- **Tauletes i mòbils (`< lg`)**: menú hamburger amb un bloc **Recorreguts** (les tres fitxes), els enllaços principals i un bloc **Territori** amb les pàgines; així no cal baixar fins al footer per arribar-hi.
+- **Escriptori (`lg` i superior)**: `Recorreguts ▾` (l'enllaç va a `/#curses` i el desplegable mostra les fitxes de Sanity ordenades per distància), Inscripcions, Resultats (darrera edició), Imatges (darrera edició) i `La Cursa ▾` (Localitzacions, El Fau, Maçanet de Cabrenys i Contacte). Els desplegables s'obren amb hover o focus, amb `aria-expanded`, i els elements són en majúscules com la resta del menú.
+- **Tauletes i mòbils (`< lg`)**: menú hamburger amb un primer bloc de navegació (Recorreguts → `/#curses`, Inscripcions, Resultats, Imatges) i un segon bloc **La Cursa** (Localitzacions, El Fau, Maçanet de Cabrenys, Contacte); així no cal baixar fins al footer per arribar-hi.
 - Les dades del menú (`carregaPaginesMenu`, `carregaRecorregutsMenu`, `enllacosEdicioActual`) es demanen una sola vegada per build (`src/lib/navegacio.ts` i `src/lib/enllacos.ts`) i es comparteixen amb el footer i la home.
 
 ## Biblioteques interns

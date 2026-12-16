@@ -54,36 +54,40 @@ test('menú mòbil amb el mateix fons translúcid que la capçalera', async ({ p
   expect(estils.menuBorderTop).toBe('0px');
   expect(estils.headerBg).not.toBe('rgba(0, 0, 0, 0)');
 
-  await expect(menu.getByRole('link', { name: 'Cursa del Fau 24 km' })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Recorreguts', exact: true })).toHaveAttribute('href', '/#curses');
+  // Al mòbil els recorreguts no són desplegable: enllaç directe a la secció.
+  await expect(menu.getByRole('link', { name: /24 km/i })).toHaveCount(0);
   await expect(menu.getByRole('link', { name: 'El Fau', exact: true })).toBeVisible();
   await expect(menu.getByRole('link', { name: 'Maçanet de Cabrenys', exact: true })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Contacte', exact: true })).toBeVisible();
   await menu.getByRole('link', { name: 'Resultats', exact: true }).click();
   await expect(page).toHaveURL(/\/resultats\/\d{4}\/$/);
 });
 
-test('menú d’escriptori: desplegables de Recorreguts i Territori', async ({ page }) => {
+test('menú d’escriptori: desplegables de Recorreguts i La Cursa', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
 
   const nav = page.getByRole('navigation', { name: 'Principal' });
-  const botoRecorreguts = nav.getByRole('button', { name: 'Recorreguts', exact: true });
-  await expect(botoRecorreguts).toBeVisible();
-  await botoRecorreguts.hover();
+  const enllacRecorreguts = nav.getByRole('link', { name: 'Recorreguts', exact: true });
+  await expect(enllacRecorreguts).toBeVisible();
+  await expect(enllacRecorreguts).toHaveAttribute('href', '/#curses');
+  await enllacRecorreguts.hover();
   await expect(nav.getByRole('link', { name: 'Cursa del Fau 24 km' })).toBeVisible();
   await expect(nav.getByRole('link', { name: /18 km/i })).toHaveAttribute('href', '/recorregut/puja-i-baixa-18-km/');
-  await expect(nav.getByRole('link', { name: 'Veure tots els recorreguts' })).toHaveAttribute('href', '/#curses');
+  await expect(nav.getByRole('link', { name: 'Veure tots els recorreguts' })).toHaveCount(0);
 
-  const botoTerritori = nav.getByRole('button', { name: 'Territori', exact: true });
-  await expect(botoTerritori).toBeVisible();
-  await botoTerritori.hover();
-  await expect(nav.getByRole('link', { name: 'El Fau', exact: true })).toBeVisible();
-  const panells = nav.locator('[data-dropdown]');
-  await expect(panells).toHaveCount(2);
-  await expect(panells.nth(1).getByRole('link')).toHaveCount(3);
+  const botoLaCursa = nav.getByRole('button', { name: 'La Cursa', exact: true });
+  await expect(botoLaCursa).toBeVisible();
+  await botoLaCursa.hover();
   await expect(nav.getByRole('link', { name: 'Localitzacions', exact: true })).toHaveAttribute(
     'href',
     '/pagina/localitzacions/',
   );
+  await expect(nav.getByRole('link', { name: 'El Fau', exact: true })).toHaveAttribute('href', '/pagina/el-fau/');
+  await expect(nav.getByRole('link', { name: 'Maçanet de Cabrenys', exact: true })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Contacte', exact: true })).toHaveAttribute('href', '/pagina/contacte/');
+  await expect(nav.locator('[data-dropdown]').nth(1).getByRole('link')).toHaveCount(4);
 });
 
 test('el menú i la home enllacen directament a la darrera edició', async ({ page }) => {
