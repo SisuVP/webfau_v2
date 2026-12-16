@@ -3,8 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PortableText from '../../components/PortableText.astro';
+import FacanaEmbed from '../../components/FacanaEmbed.astro';
 import { sanity, queries, type Blocs } from '../../lib/sanity';
-import { SANDBOX_IFRAME, urlIframePermesa } from '../../lib/seguretat';
+import { origenEmbed, urlIframePermesa } from '../../lib/seguretat';
 
 export async function getStaticPaths() {
   try {
@@ -28,6 +29,19 @@ if (!pagina) {
 
 const esContacte = slug === 'contacte';
 const embedSegur = urlIframePermesa(pagina.embedUrl, `pagina ${slug}`);
+const origenEmbedSegur = embedSegur ? origenEmbed(embedSegur) : '';
+const textEmbed =
+  slug === 'localitzacions'
+    ? 'El mapa de Google Maps es carrega només quan ho demanes; així no s’envien dades a Google en obrir la pàgina.'
+    : slug === 'inscripcions'
+      ? 'El formulari oficial d’inscripció és a CronoCheck. Es carrega quan ho demanes.'
+      : `El contingut incrustat (${origenEmbedSegur}) es carrega quan ho demanes.`;
+const accioEmbed =
+  slug === 'localitzacions'
+    ? 'Mostra el mapa'
+    : slug === 'inscripcions'
+      ? 'Carrega el formulari'
+      : 'Carrega el contingut';
 
 // Descripció pròpia per pàgina: evita que totes comparteixin la de la home.
 const descripcions: Record<string, string> = {
@@ -92,18 +106,15 @@ const canals = [
       <PortableText value={pagina.cos ?? []} />
     </div>
     {embedSegur && (
-      <div class="mt-6 overflow-hidden rounded-lg border border-stone-200">
-        <iframe
-          src={embedSegur}
-          width="100%"
-          height="480"
-          style="border:0"
-          loading="lazy"
-          sandbox={SANDBOX_IFRAME}
-          referrerpolicy="strict-origin-when-cross-origin"
-          title={pagina.titol}
-        />
-      </div>
+      <FacanaEmbed
+        class="mt-6"
+        url={embedSegur}
+        titol={pagina.titol}
+        text={textEmbed}
+        accio={accioEmbed}
+        origen={origenEmbedSegur}
+        alcada={480}
+      />
     )}
   </main>
   </div>

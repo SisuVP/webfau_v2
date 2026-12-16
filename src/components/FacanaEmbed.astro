@@ -1,0 +1,160 @@
+---
+// Façana click-to-load per a iframes de tercers (Google Maps, CronoCheck,
+// Sportmaniacs). El DOM inicial no conté cap iframe: només una targeta amb
+// el botó accessible. En clicar es crea l'iframe amb sandbox, referrerpolicy
+// i title, i es mostra l'estat de càrrega fins que acaba.
+// Vegeu `openspec/changes/seguretat-cms-capcaleres/design.md`.
+import Icona from './Icona.astro';
+import { SANDBOX_IFRAME } from '../lib/seguretat';
+
+interface Props {
+  /** URL ja validada amb `urlIframePermesa`. */
+  url: string;
+  /** Títol de l'iframe i de la façana. */
+  titol: string;
+  /** Text explicatiu de la façana. */
+  text: string;
+  /** Text del botó (p. ex. «Mostra el mapa»). */
+  accio: string;
+  /** Nom del servei que es mostra a l'usuari (p. ex. «Google Maps»). */
+  origen: string;
+  /** Alçada en píxels de l'iframe un cop carregat. */
+  alcada?: number;
+  sandbox?: string;
+  class?: string;
+}
+
+const {
+  url,
+  titol,
+  text,
+  accio,
+  origen,
+  alcada = 480,
+  sandbox = SANDBOX_IFRAME,
+  class: cls,
+} = Astro.props;
+
+// La façana no ha d'ocupar l'alçada completa d'iframes grans (resultats).
+const minAlcada = Math.min(alcada, 340);
+---
+
+<div
+  class:list={['relative overflow-hidden rounded-xl border border-stone-200 bg-stone-100', cls]}
+  data-facana-embed
+  data-estat="inicial"
+  data-url={url}
+  data-titol={titol}
+  data-sandbox={sandbox}
+  data-alcada={alcada}
+>
+  <div
+    data-facana-inici
+    class="flex flex-col items-center justify-center gap-3 px-6 py-10 text-center"
+    style={`min-height: ${minAlcada}px`}
+  >
+    <span
+      class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-night-950 text-fau-400"
+      aria-hidden="true"
+    >
+      <Icona nom="pin" class="h-5 w-5" />
+    </span>
+    <p class="font-display text-base font-bold uppercase tracking-wide text-stone-900">{titol}</p>
+    <p class="max-w-md text-sm text-stone-600">{text}</p>
+    <button
+      type="button"
+      data-facana-boto
+      class="font-display mt-1 inline-flex items-center gap-2 rounded-full bg-night-950 px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-night-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fau-500"
+    >
+      {accio}
+    </button>
+    <p class="max-w-md text-xs text-stone-500">
+      Contingut de {origen}. En carregar-lo s'envien dades a {origen} ·{' '}
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-fau-600 underline hover:text-fau-400"
+      >
+        Obre-ho en una pestanya nova
+      </a>
+    </p>
+  </div>
+
+  <div
+    data-facana-carregant
+    hidden
+    class="flex flex-col items-center justify-center gap-3 px-6 py-10 text-sm text-stone-600"
+    style={`min-height: ${minAlcada}px`}
+  >
+    <span
+      class="h-5 w-5 animate-spin rounded-full border-2 border-stone-300 border-t-fau-500"
+      aria-hidden="true"
+    ></span>
+    Carregant el contingut…
+  </div>
+
+  <p data-facana-estat role="status" aria-live="polite" class="sr-only"></p>
+
+  <noscript>
+    <p class="border-t border-stone-200 px-6 py-4 text-sm text-stone-600">
+      Cal JavaScript per incrustar aquest contingut.{' '}
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-fau-600 underline hover:text-fau-400"
+      >
+        Obre'l en una pestanya nova
+      </a>
+      .
+    </p>
+  </noscript>
+</div>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-facana-embed]')) {
+    if (el.dataset.llest === '1') continue;
+    el.dataset.llest = '1';
+    const boto = el.querySelector<HTMLButtonElement>('[data-facana-boto]');
+    const inici = el.querySelector<HTMLElement>('[data-facana-inici]');
+    const carregant = el.querySelector<HTMLElement>('[data-facana-carregant]');
+    const estat = el.querySelector<HTMLElement>('[data-facana-estat]');
+    if (!boto) continue;
+
+    boto.addEventListener('click', () => {
+      if (el.dataset.estat !== 'inicial') return;
+      const url = el.dataset.url ?? '';
+      const titol = el.dataset.titol ?? '';
+      const sandbox = el.dataset.sandbox ?? '';
+      const alcada = Number(el.dataset.alcada ?? 480);
+      // La URL ve validada del build, però ho comprovem també al client.
+      if (!/^https:\/\//i.test(url)) return;
+
+      el.dataset.estat = 'carregant';
+      el.setAttribute('aria-busy', 'true');
+      boto.disabled = true;
+      if (estat) estat.textContent = 'Carregant el contingut…';
+      if (inici) inici.hidden = true;
+      if (carregant) carregant.hidden = false;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.title = titol;
+      iframe.width = '100%';
+      iframe.height = String(alcada);
+      iframe.style.border = '0';
+      iframe.style.display = 'block';
+      iframe.setAttribute('loading', 'lazy');
+      iframe.setAttribute('sandbox', sandbox);
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.addEventListener('load', () => {
+        el.dataset.estat = 'carregat';
+        el.removeAttribute('aria-busy');
+        if (carregant) carregant.hidden = true;
+        if (estat) estat.textContent = 'Contingut carregat.';
+      });
+      el.insertBefore(iframe, estat ?? null);
+    });
+  }
+</script>

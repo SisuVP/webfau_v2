@@ -94,6 +94,12 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 - L'enllaç «Veure a Wikiloc» va a la capçalera de la secció, separat de l'atribució; el GPX es descarrega igualment.
 - El contenidor porta `isolate` perquè els panes de Leaflet (`z-index` 400–700) no tapin el header sticky; el selector i l'atribució són overlays propis amb `z-index` 900.
 
+### Façanes click-to-load
+
+- `src/components/FacanaEmbed.astro` mostra una targeta amb el botó accessible (`data-facana-boto`) i no posa cap `<iframe>` al DOM inicial. En clicar crea l'iframe amb `sandbox`, `referrerpolicy="strict-origin-when-cross-origin"`, `loading="lazy"` i `title`, i passa pels estats `inicial` → `carregant` → `carregat` (amb `role="status"`).
+- S'usa a `pagina/[slug].astro` (Google Maps a Localitzacions, CronoCheck a Inscripcions) i a `resultats/[any].astro` per a l'iframe legacy de Sportmaniacs. `mapaEmbedUrl` dels recorreguts ja no és un embed (vegeu «Mapa del recorregut»).
+- Si cal afegir un servei nou: afegir el domini a `DOMINIS_IFRAME_PERMESOS` de `src/lib/seguretat.ts` (i a la CSP quan s'activi).
+
 ## Imatges i estils
 
 - Imatges remotes de `cdn.sanity.io` permeses a `astro.config.mjs` (`image.domains`).

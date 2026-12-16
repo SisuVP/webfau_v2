@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Icona from '../../components/Icona.astro';
+import FacanaEmbed from '../../components/FacanaEmbed.astro';
 import {
   carregaEdicions,
   carregaTaulesEdicio,
@@ -10,7 +11,7 @@ import {
   CATEGORIES,
   type EdicioResultats,
 } from '../../lib/resultats-edicio';
-import { SANDBOX_IFRAME } from '../../lib/seguretat';
+import { origenEmbed } from '../../lib/seguretat';
 
 export async function getStaticPaths() {
   const edicions = await carregaEdicions();
@@ -288,18 +289,15 @@ const multi = taules.length > 1;
             </ul>
           )}
           {edicio.embedSegur && (
-            <div class="overflow-hidden rounded-lg border border-stone-200 bg-white">
-              <iframe
-                src={edicio.embedSegur}
-                width="100%"
-                height="800"
-                style="border:0"
-                loading="lazy"
-                sandbox={SANDBOX_IFRAME}
-                referrerpolicy="strict-origin-when-cross-origin"
-                title={`Resultats ${any}`}
-              />
-            </div>
+            <FacanaEmbed
+              class="mt-4"
+              url={edicio.embedSegur}
+              titol={`Resultats ${any}`}
+              text={`La classificació completa d'aquesta edició és a ${origenEmbed(edicio.embedSegur)}. Es carrega quan ho demanes.`}
+              accio="Carrega els resultats"
+              origen={origenEmbed(edicio.embedSegur)}
+              alcada={800}
+            />
           )}
         </>
       ) : (

@@ -13,8 +13,8 @@
 - [x] 2.2 Crear `src/components/MapaRecorregut.astro`: Leaflet amb teseles obertes de l'ICGC, selector segmentat Satèl·lit (per defecte: ortofoto + toponímia) / Mapa (topogràfic), track, sortida/arribada i avituallaments, carregat a l'inici (sense façana) i amb atribució visible dins del mapa
 - [x] 2.3 Substituir l'iframe de Wikiloc a `recorregut/[slug].astro` pel mapa propi; deixar Wikiloc com a enllaç extern i documentar que `mapaEmbedUrl` passa a ser un enllaç, no un embed
 - [x] 2.4 Afegir un test E2E que comprovi el mapa propi i que no hi ha cap petició a `wikiloc.com` a `/recorregut/cursa-del-fau-24-km/`
-- [ ] 2.5 Crear el component de façana reutilitzable amb botó accessible i estat carregat i verificar que el DOM inicial no conté l'iframe
-- [ ] 2.6 Aplicar la façana a Google Maps (`pagina/[slug].astro`) i als embeds de resultats i inscripcions, verificant que cada embed funciona després del clic
+- [x] 2.5 Crear el component de façana reutilitzable amb botó accessible i estat carregat i verificar que el DOM inicial no conté l'iframe
+- [x] 2.6 Aplicar la façana a Google Maps (`pagina/[slug].astro`), CronoCheck (inscripcions) i a l'iframe legacy de resultats, verificant que cada embed funciona després del clic
 
 ## 3. Capçaleres de seguretat i CSP
 

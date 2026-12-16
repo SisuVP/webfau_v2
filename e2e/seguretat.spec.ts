@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { escapaAtribut, urlExternaSegura, urlIframePermesa } from '../src/lib/seguretat';
+import { escapaAtribut, origenEmbed, urlExternaSegura, urlIframePermesa } from '../src/lib/seguretat';
 
 test('escapament d’atributs i validació d’URLs', () => {
   expect(escapaAtribut('Un "títol" <b>& \'x\'')).toBe('Un &quot;títol&quot; &lt;b&gt;&amp; &#39;x&#39;');
@@ -17,4 +17,9 @@ test('escapament d’atributs i validació d’URLs', () => {
   expect(urlIframePermesa('http://www.google.com/maps/embed')).toBeNull();
   expect(urlIframePermesa('https://example.com/embed')).toBeNull();
   expect(urlIframePermesa('javascript:alert(1)')).toBeNull();
+
+  expect(origenEmbed('https://www.google.com/maps/d/embed?mid=1')).toBe('Google Maps');
+  expect(origenEmbed('https://cronocheck.com/fau2026/form')).toBe('CronoCheck');
+  expect(origenEmbed('https://sportmaniacs.com/ca/races/cursa-del-fau-2026')).toBe('Sportmaniacs');
+  expect(origenEmbed('javascript:alert(1)')).toBe('un servei extern');
 });

@@ -48,9 +48,11 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `PortableText.astro` — render de blocs Portable Text de Sanity.
   - `SponsorLogo.astro` — logo de patrocinador.
   - `Icona.astro` — icones SVG.
+  - `MapaRecorregut.astro` — mapa Leaflet amb el GPX (satèl·lit/mapa ICGC).
+  - `FacanaEmbed.astro` — façana click-to-load per als iframes de tercers.
 - `src/pages/`
   - `index.astro` — home: edició actual, recorreguts, sponsors, JSON-LD.
-  - `recorregut/[slug].astro` — fitxa de recorregut, perfil SVG des del GPX, mapa Wikiloc.
+  - `recorregut/[slug].astro` — fitxa de recorregut, perfil SVG i mapa propi des del GPX.
   - `pagina/[slug].astro` — pàgines lliures de Sanity (portable text + embed opcional).
   - `resultats/index.astro` — índex d'edicions amb enllaços.
   - `resultats/[any].astro` — resultats d'una edició (snapshots JSON → API Sportmaniacs → iframe).
@@ -130,6 +132,7 @@ No inventar canvis de comportament fora dels specs sense actualitzar el change c
 ## Regles de seguretat
 
 - **No fer `push` a `master` ni desplegar a test o producció sense permís explícit de l'usuari.** Les branques i els previews són lliures; el pas a `master` (que desplega a `test.cursadelfau.org`) i a producció sempre es pregunta abans, encara que els canvis estiguin llestos i verificats.
+- En mergejar a `master`, esborrar immediatament les branques mergejades (local i remot): `git branch -d <branca>` i `git push origin --delete <branca>`.
 - Mentre es treballa en una branca no cal executar tota la bateria E2E després de cada canvi: n'hi ha prou amb comprovacions ràpides (`npm run check`, `npm run build` o el test concret). **Abans de proposar de pujar a test o producció sí**: cal `npm run check`, `npm run build` i la bateria E2E completa en verd, amb tests que cobreixin les funcionalitats afectades.
 - No executar res contra Sanity de producció que escrigui o esborri (inclòs `snapshot:resultats`) sense confirmació explícita i exportació prèvia del dataset.
 - No desplegar ni canviar configuració de Cloudflare/DNS sense confirmació.

@@ -79,7 +79,7 @@ Pàgines lliures (El Fau, Maçanet de Cabrenys, Localitzacions, Contacte, Palmar
 | `titol` | string (obligatori) | Títol i capçalera |
 | `slug` | slug (source: titol) | URL `/pagina/[slug]/` |
 | `cos` | array `block` \| `image` | Contingut Portable Text |
-| `embedUrl` | url | Iframe opcional (Google Maps, vídeo…) |
+| `embedUrl` | url | Iframe opcional amb façana click-to-load (Google Maps, CronoCheck, vídeo…) |
 | `mostraAlMenu` | boolean (initial: true) | Si true, apareix al menú/footer (`paginesMenu`) |
 | `ordre` | number | Ordre al menú |
 

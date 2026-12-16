@@ -109,10 +109,9 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
   - S'importen 8 pesos (Oswald 500/600/700 + Inter 400/500/600/700/800).
   - Valorar **fonts variables** (`@fontsource-variable/*`) o eliminar pesos que no s'usen; mantenir només els 2 preloads crítics.
 
-- [ ] **16. Façana click-to-load per als iframes de tercers**
-  - Wikiloc (mapa del recorregut), Google Maps (`embedUrl`), Sportmaniacs (`resultatsEmbed`) i CronoCheck es carreguen sense façana.
-  - Implementar **click-to-load** (imatge/placeholder + botó "Veure el mapa"): millora LCP, evita cookies de tercers i ajuda amb la normativa.
-  - Mesurat el 16/12/2026: l'iframe de Wikiloc afegeix **29 peticions de tercers en 17 dominis**; vegeu «Mesures en directe».
+- [x] **16. Façana click-to-load per als iframes de tercers**
+  - **Fet (16/12/2026)**: Wikiloc s'ha substituït pel mapa propi Leaflet + ICGC. Google Maps (`pagina/localitzacions`), CronoCheck (`pagina/inscripcions`) i l'iframe legacy de Sportmaniacs (`resultats/[any]`) passen per `FacanaEmbed`: el DOM inicial no conté cap iframe i es crea amb `sandbox`/`referrerpolicy` després del clic, amb estat de càrrega.
+  - Mesurat el 16/12/2026: l'iframe de Wikiloc afegia **29 peticions de tercers en 17 dominis**; vegeu «Mesures en directe».
 
 - [ ] **17. Optimitzar les crides a Sanity/GPX en build**
   - `Footer` consulta Sanity a cada pàgina; memoïtzar consultes globals (`paginesMenu`, `edicioActual`, etc.).

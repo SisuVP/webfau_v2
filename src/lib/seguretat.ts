@@ -79,3 +79,18 @@ export function urlIframePermesa(valor: unknown, context = ''): string | null {
 // Permisos mínims comuns per als iframes de tercers actuals (mapes, formularis
 // d'inscripció, classificacions). Es pot ajustar per embed quan calgui.
 export const SANDBOX_IFRAME = 'allow-scripts allow-same-origin allow-forms allow-popups';
+
+/** Nom visible del servei incrustat segons el domini de la URL validada. */
+export function origenEmbed(url: string): string {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'https:' || !u.hostname) return 'un servei extern';
+    const host = u.hostname.toLowerCase();
+    if (host === 'google.com' || host.endsWith('.google.com')) return 'Google Maps';
+    if (host === 'cronocheck.com' || host.endsWith('.cronocheck.com')) return 'CronoCheck';
+    if (host === 'sportmaniacs.com' || host.endsWith('.sportmaniacs.com')) return 'Sportmaniacs';
+    return host;
+  } catch {
+    return 'un servei extern';
+  }
+}
