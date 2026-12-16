@@ -35,15 +35,19 @@ test('localitzacions: mapa propi amb els punts del My Maps i text normal', async
   await expect.poll(() => peticions.some((u) => u.includes('mapfactory/wmts/toponimia/'))).toBe(true);
 
   // Llegenda amb icones i els punts del Google My Maps: el punt «Cursa del
-  // Fau» es mostra com a recollida de dorsals del dia de la cursa i el de
-  // «Recollida de dorsals» com a dia abans.
+  // Fau» es mostra com a recollida de dorsals del dia de la cursa (Camp de
+  // Futbol) i el de «Recollida de dorsals» com la Seu del CEM el dia abans.
+  // L'ordre fa que Aparcament quedi a la primera fila i les dues recollides
+  // de costat a la segona.
   const llegenda = page.locator('[data-mapa-punts-contenidor] ul li');
   await expect(llegenda).toHaveCount(5);
-  await expect(llegenda.first()).toContainText('Sortida - Arribada');
-  await expect(llegenda.filter({ hasText: 'Aparcament' })).toHaveCount(1);
-  await expect(llegenda.filter({ hasText: 'Dutxes' })).toHaveCount(1);
-  await expect(llegenda.filter({ hasText: 'Recollida de dorsals · dia de la cursa' })).toHaveCount(1);
-  await expect(llegenda.filter({ hasText: 'Recollida de dorsals · dia abans' })).toHaveCount(1);
+  await expect(llegenda.nth(0)).toContainText('Sortida - Arribada');
+  await expect(llegenda.nth(1)).toContainText('Aparcament');
+  await expect(llegenda.nth(2)).toContainText('Recollida de dorsals · dia abans');
+  await expect(llegenda.nth(2)).toContainText('Seu del CEM');
+  await expect(llegenda.nth(3)).toContainText('Recollida de dorsals · dia de la cursa');
+  await expect(llegenda.nth(3)).toContainText('Camp de Futbol');
+  await expect(llegenda.nth(4)).toContainText('Dutxes');
   await expect(llegenda.filter({ hasText: /^Cursa del Fau$/ })).toHaveCount(0);
   await expect(llegenda.locator('svg')).toHaveCount(5);
 

@@ -71,14 +71,17 @@ const id = `mapa-${nom
     </a>
   </div>
 
-  <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+  <ul class="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
     {punts.map((p) => (
       <li class="flex items-center gap-2 text-sm text-stone-700">
         <span
           class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-white bg-night-950 text-fau-400 shadow-sm"
           aria-hidden="true"><Icona nom={p.tipus} class="h-3.5 w-3.5" /></span
         >
-        {p.etiqueta}
+        <span>
+          {p.etiqueta}
+          {p.detall && <span class="block text-xs text-stone-500">{p.detall}</span>}
+        </span>
       </li>
     ))}
   </ul>
@@ -95,7 +98,7 @@ const id = `mapa-${nom
   import { ICONES, type NomIcona } from '../lib/icones';
   import { creaMapa, escapaHtml } from '../lib/mapa';
 
-  type Punt = { etiqueta: string; tipus: NomIcona; lat: number; lon: number };
+  type Punt = { etiqueta: string; detall?: string; tipus: NomIcona; lat: number; lon: number };
 
   const svgIcona = (nom: NomIcona) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nom] ?? ICONES.pin}</svg>`;
@@ -118,9 +121,10 @@ const id = `mapa-${nom
         iconAnchor: [16, 16],
         popupAnchor: [0, -16],
       });
-      L.marker([p.lat, p.lon], { icon: icona, title: p.etiqueta, alt: p.etiqueta })
+      const titol = p.detall ? `${p.etiqueta} · ${p.detall}` : p.etiqueta;
+      L.marker([p.lat, p.lon], { icon: icona, title: titol, alt: titol })
         .addTo(mapa)
-        .bindPopup(escapaHtml(p.etiqueta));
+        .bindPopup(`${escapaHtml(p.etiqueta)}${p.detall ? `<br>${escapaHtml(p.detall)}` : ''}`);
     }
 
     if (limits.length === 1) {

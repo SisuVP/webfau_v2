@@ -4,12 +4,14 @@
 // sense iframe ni peticions a Google al navegador del visitant.
 // Si el KML no es pot llegir, la pàgina cau a la façana de l'iframe.
 
-export type TipusPunt = 'bandera' | 'aparcament' | 'dutxa' | 'dorsal' | 'pin';
+export type TipusPunt = 'bandera' | 'aparcament' | 'dutxa' | 'dorsal' | 'seu' | 'pin';
 export type PuntLocalitzacio = {
   /** Nom original del placemark al Google My Maps. */
   nom: string;
   /** Text visible a la llegenda i al popup. */
   etiqueta: string;
+  /** Lloc concret (p. ex. Seu del CEM), opcional. */
+  detall?: string;
   tipus: TipusPunt;
   lat: number;
   lon: number;
@@ -18,15 +20,32 @@ export type PuntLocalitzacio = {
 
 // Els noms surten del Google My Maps de l'organització. Els traduïm a icones
 // i a etiquetes clares: el punt «Cursa del Fau» és on es recullen els dorsals
-// el dia de la cursa, i «Recollida de dorsals» és el lloc del dia abans.
-function classificaPunt(nom: string): { etiqueta: string; tipus: TipusPunt; ordre: number } {
+// el dia de la cursa (Camp de Futbol) i «Recollida de dorsals» és la Seu del
+// CEM el dia abans. L'ordre fa que les dues recollides quedin de costat a la
+// llegenda de dues columnes.
+function classificaPunt(nom: string): {
+  etiqueta: string;
+  detall?: string;
+  tipus: TipusPunt;
+  ordre: number;
+} {
   const n = nom.trim();
   if (/^sortida/i.test(n)) return { etiqueta: n, tipus: 'bandera', ordre: 1 };
-  if (/^cursa del fau$/i.test(n))
-    return { etiqueta: 'Recollida de dorsals · dia de la cursa', tipus: 'dorsal', ordre: 2 };
+  if (/^aparcament/i.test(n)) return { etiqueta: n, tipus: 'aparcament', ordre: 2 };
   if (/recollida de dorsals/i.test(n))
-    return { etiqueta: 'Recollida de dorsals · dia abans', tipus: 'dorsal', ordre: 3 };
-  if (/^aparcament/i.test(n)) return { etiqueta: n, tipus: 'aparcament', ordre: 4 };
+    return {
+      etiqueta: 'Recollida de dorsals · dia abans',
+      detall: 'Seu del CEM · Rectoria',
+      tipus: 'seu',
+      ordre: 3,
+    };
+  if (/^cursa del fau$/i.test(n))
+    return {
+      etiqueta: 'Recollida de dorsals · dia de la cursa',
+      detall: 'Camp de Futbol',
+      tipus: 'dorsal',
+      ordre: 4,
+    };
   if (/^dutxes/i.test(n)) return { etiqueta: n, tipus: 'dutxa', ordre: 5 };
   return { etiqueta: n, tipus: 'pin', ordre: 99 };
 }
@@ -82,8 +101,8 @@ export async function carregaPuntsMyMaps(embedUrl: string): Promise<PuntLocalitz
       const lat = Number(latRaw);
       if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
       if (lat < -90 || lat > 90 || lon < -180 || lon > 180) continue;
-      const { etiqueta, tipus, ordre } = classificaPunt(nom);
-      punts.push({ nom, etiqueta, tipus, lat, lon, ordre });
+      const { etiqueta, detall, tipus, ordre } = classificaPunt(nom);
+      punts.push({ nom, etiqueta, ...(detall ? { detall } : {}), tipus, lat, lon, ordre });
     }
     return punts.length ? punts.sort((a, b) => a.ordre - b.ordre) : null;
   } catch {
