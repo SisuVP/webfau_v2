@@ -58,6 +58,10 @@ Conseqüències pràctiques:
 
 Totes les rutes són estàtiques; `recorregut/[slug]`, `pagina/[slug]` i `resultats/[any]` generen les pàgines amb `getStaticPaths()` a partir de Sanity.
 
+### Peu de pàgina
+
+- El footer té quatre blocs: marca i «Organitza: Club Excursionista Maçanetenc», **La cursa** (Recorreguts, Inscripcions, Programa, Reglament, Resultats i Imatges), **Territori** (les pàgines de Sanity amb `mostraAlMenu` excepte Contacte) i **Contacte** (correu, Facebook, Instagram i enllaç a la pàgina de contacte). Contacte no barreja amb Territori ni els canals directes amb La cursa.
+
 ### Barra de navegació
 
 - **Escriptori (`lg` i superior)**: `Recorreguts ▾` (l'enllaç va a `/#curses` i el desplegable mostra les fitxes de Sanity ordenades per distància), Inscripcions, Resultats (darrera edició), Imatges (darrera edició) i `La Cursa ▾` (Localitzacions, El Fau, Maçanet de Cabrenys i Contacte). Els desplegables s'obren amb hover o focus, amb `aria-expanded`, i els elements són en majúscules com la resta del menú.

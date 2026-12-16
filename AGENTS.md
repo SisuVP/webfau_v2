@@ -43,7 +43,7 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
 - `src/layouts/Layout.astro` — `<head>`, SEO/OG/canonical, JSON-LD, fonts, beacon de Cloudflare.
 - `src/components/`
   - `Header.astro` — navegació amb desplegables (Recorreguts i La Cursa), menú mòbil i filtre de pàgines del menú.
-  - `Footer.astro` — enllaços i dades de contacte (consulta Sanity).
+  - `Footer.astro` — enllaços a La cursa, Territori i Contacte (dades de Sanity amb memòria cau).
   - `Imatge.astro` — component d'imatge optimitzada.
   - `PortableText.astro` — render de blocs Portable Text de Sanity.
   - `SponsorLogo.astro` — logo de patrocinador.

@@ -90,6 +90,41 @@ test('menú d’escriptori: desplegables de Recorreguts i La Cursa', async ({ pa
   await expect(nav.locator('[data-dropdown]').nth(1).getByRole('link')).toHaveCount(4);
 });
 
+test('el peu de pàgina separa La cursa, Territori i Contacte', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.locator('footer');
+
+  const laCursa = footer.getByRole('navigation', { name: 'La cursa' });
+  await expect(laCursa.getByRole('link', { name: 'Recorreguts', exact: true })).toHaveAttribute('href', '/#curses');
+  await expect(laCursa.getByRole('link', { name: 'Resultats', exact: true })).toHaveAttribute(
+    'href',
+    /^\/resultats\/\d{4}\/$/,
+  );
+  await expect(laCursa.getByRole('link', { name: 'Imatges', exact: true })).toHaveAttribute(
+    'href',
+    /^\/imatges\/\d{4}\/$/,
+  );
+
+  const territori = footer.getByRole('navigation', { name: 'Territori' });
+  await expect(territori.getByRole('link')).toHaveCount(3);
+  await expect(territori.getByRole('link', { name: 'Localitzacions', exact: true })).toHaveAttribute(
+    'href',
+    '/pagina/localitzacions/',
+  );
+  await expect(territori.getByRole('link', { name: 'Contacte', exact: true })).toHaveCount(0);
+
+  const contacte = footer.getByRole('navigation', { name: 'Contacte' });
+  await expect(contacte.getByRole('link', { name: 'info.cursadelfau@gmail.com' })).toHaveAttribute(
+    'href',
+    'mailto:info.cursadelfau@gmail.com',
+  );
+  await expect(contacte.getByRole('link', { name: 'Facebook' })).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(contacte.getByRole('link', { name: 'Totes les dades de contacte' })).toHaveAttribute(
+    'href',
+    '/pagina/contacte/',
+  );
+});
+
 test('el menú i la home enllacen directament a la darrera edició', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Principal' });
