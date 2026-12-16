@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { carregaEdicions } from '../../lib/resultats-edicio';
+
+const edicions = (await carregaEdicions()).filter((e) => e.passada);
+const anys = edicions.map((e) => e.any).join(' ');
+
+const resum = (e: (typeof edicions)[number]) => {
+  if (e.distancies.length > 0) {
+    return `${e.distancies.length} ${e.distancies.length === 1 ? 'distància' : 'distàncies'}`;
+  }
+  if (e.linksSegurs.length > 0 && !e.embedSegur) return 'Classificacions en PDF';
+  if (e.embedSegur) return 'Classificació en línia';
+  return '';
+};
+---
+
+<Layout
+  title="Resultats — Cursa del Fau"
+  description="Classificacions de la Cursa del Fau edició per edició. Consulta temps, posicions i resultats de totes les curses."
+>
+  <Header />
+  <div class="bg-stone-100 pt-24 text-stone-900">
+  <main class="mx-auto max-w-5xl px-4 py-10" data-anys={anys}>
+    <p><a href="/" class="text-sm font-semibold text-fau-600 underline">← Inici</a></p>
+    <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">Resultats</h1>
+    <p class="mt-2 text-stone-600">
+      Tria una edició per veure les classificacions per distància i categoria. També pots consultar
+      el <a href="/pagina/palmares/" class="font-semibold text-fau-600 underline">Palmarès històric</a>.
+    </p>
+
+    {edicions.length === 0 ? (
+      <p class="mt-8 text-stone-600">Encara no hi ha cap edició amb classificacions publicades.</p>
+    ) : (
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {edicions.map((e) => (
+          <li>
+            <a
+              href={`/resultats/${e.any}/`}
+              data-astro-prefetch
+              class={`group flex h-full flex-col rounded-lg border p-6 shadow-sm transition hover:border-fau-500 hover:shadow ${
+                e.estat === 'actual' ? 'border-fau-500 bg-orange-50' : 'border-stone-200 bg-white'
+              }`}
+            >
+              <span class="flex flex-wrap items-center gap-3">
+                <span class="font-display text-2xl font-bold">Edició {e.any}</span>
+                {e.estat === 'actual' && (
+                  <span class="rounded-full bg-fau-500 px-3 py-1 text-xs font-bold uppercase tracking-widest text-night-950">
+                    Darrera edició
+                  </span>
+                )}
+              </span>
+              <span class="mt-1 text-sm text-stone-600">
+                {e.teDades ? resum(e) || 'Classificacions per distància i categoria' : 'Sense classificacions en línia'}
+              </span>
+              <span class="mt-4 flex items-center gap-1.5 text-sm font-semibold text-fau-600">
+                Veure resultats
+                <span aria-hidden="true" class="transition group-hover:translate-x-0.5">→</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </main>
+  </div>
+  <Footer />
+  <script>
+    // Compatibilitat amb els enllaços antics /resultats/#edicio-2025
+    const main = document.querySelector<HTMLElement>('[data-anys]');
+    const coincidencia = /^#edicio-(\d{4})$/.exec(location.hash);
+    if (main && coincidencia && main.dataset.anys?.split(' ').includes(coincidencia[1])) {
+      location.replace(`/resultats/${coincidencia[1]}/`);
+    }
+  </script>
+</Layout>

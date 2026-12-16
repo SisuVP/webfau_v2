@@ -1,0 +1,330 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icona from '../../components/Icona.astro';
+import {
+  carregaEdicions,
+  carregaTaulesEdicio,
+  dadesClient,
+  CATEGORIES,
+  type EdicioResultats,
+} from '../../lib/resultats-edicio';
+import { SANDBOX_IFRAME } from '../../lib/seguretat';
+
+export async function getStaticPaths() {
+  const edicions = await carregaEdicions();
+  const passades = edicions.filter((e) => e.passada);
+  return passades.map((e) => ({
+    params: { any: String(e.any) },
+    props: {
+      edicio: e,
+      altres: passades.map((p) => ({ any: p.any, estat: p.estat })),
+    },
+  }));
+}
+
+type Props = { edicio: EdicioResultats; altres: { any: number; estat?: string }[] };
+const { edicio, altres } = Astro.props as Props;
+const taules = await carregaTaulesEdicio(edicio);
+const dades = dadesClient(taules);
+const any = edicio.any;
+const multi = taules.length > 1;
+---
+
+<Layout
+  title={`Resultats ${any} — Cursa del Fau`}
+  description={`Classificacions de la Cursa del Fau ${any}: temps, posicions i resultats per distància i categoria.`}
+>
+  <Header />
+  <div class="bg-stone-100 pt-24 text-stone-900">
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <p><a href="/resultats/" class="text-sm font-semibold text-fau-600 underline">← Totes les edicions</a></p>
+    <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">Resultats {any}</h1>
+
+    {altres.length > 1 && (
+      <nav aria-label="Altres edicions" class="mt-4 flex flex-wrap items-center gap-2">
+        <span class="text-sm text-stone-600">Edició:</span>
+        {altres.map((a) =>
+          a.any === any ? (
+            <span
+              aria-current="page"
+              class="rounded-full border border-night-950 bg-night-950 px-3 py-1 text-sm font-semibold text-white"
+            >
+              {a.any}
+            </span>
+          ) : (
+            <a
+              href={`/resultats/${a.any}/`}
+              data-astro-prefetch
+              class="rounded-full border border-stone-300 px-3 py-1 text-sm font-semibold text-stone-700 transition hover:border-fau-500"
+            >
+              {a.any}
+            </a>
+          ),
+        )}
+      </nav>
+    )}
+
+    <div class="mt-8 space-y-6" data-resultats data-edicio={any}>
+      {taules.length > 0 ? (
+        <>
+          {multi && (
+            <div data-menu class="grid gap-3 sm:grid-cols-3">
+              {taules.map((t) => (
+                <button
+                  type="button"
+                  data-tria
+                  data-clau={t.clau}
+                  class="rounded-lg border border-stone-200 bg-white px-5 py-4 text-left shadow-sm transition hover:border-fau-500 hover:shadow"
+                >
+                  <span class="font-display block text-lg font-bold">{t.nom}</span>
+                  <span class="mt-0.5 block text-sm text-stone-600">
+                    {t.total} arribats a meta
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {taules.map((t) => (
+            <section
+              data-event={t.nom}
+              data-clau={t.clau}
+              hidden={multi}
+              class="overflow-hidden rounded-lg border border-stone-200 bg-white"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-stone-50 px-4 py-3">
+                <div class="flex items-center gap-3">
+                  {multi && (
+                    <button
+                      type="button"
+                      data-torna
+                      class="rounded-full border border-stone-300 px-3 py-1.5 text-sm font-semibold text-stone-600 hover:border-night-950"
+                    >
+                      ← Distàncies
+                    </button>
+                  )}
+                  <h2 class="font-display text-lg font-bold">{t.nom}</h2>
+                </div>
+                <div
+                  role="tablist"
+                  aria-label={`Classificació ${t.nom}`}
+                  class="flex max-w-full flex-wrap gap-2"
+                >
+                  {CATEGORIES.map(
+                    (c) =>
+                      t.files[c.id].length > 0 && (
+                        <button
+                          type="button"
+                          role="tab"
+                          id={`tab-${any}-${t.clau}-${c.id}`}
+                          aria-controls={`panell-${any}-${t.clau}-${c.id}`}
+                          data-tab={c.id}
+                          aria-selected={c.id === 'general' ? 'true' : 'false'}
+                          tabindex={c.id === 'general' ? 0 : -1}
+                          aria-label={`Classificació ${c.sencera}`}
+                          title={`Classificació ${c.sencera}`}
+                          class="rounded-full border border-stone-300 px-3 py-1.5 text-[13px] font-semibold text-stone-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fau-600 sm:px-4 sm:text-sm aria-selected:border-night-950 aria-selected:bg-night-950 aria-selected:text-white"
+                        >
+                          <span class="hidden sm:inline">{c.curta}</span>
+                          <span class="sm:hidden">{c.id === 'general' ? 'Gen.' : c.curta}</span>
+                        </button>
+                      ),
+                  )}
+                </div>
+              </div>
+
+              <div class="px-4 pt-3">
+                <label class="sr-only" for={`cerca-${any}-${t.clau}`}>
+                  Cerca a la classificació {t.nom}
+                </label>
+                <input
+                  id={`cerca-${any}-${t.clau}`}
+                  type="search"
+                  data-cerca
+                  placeholder="Cerca per nom o dorsal…"
+                  class="w-full rounded-full border border-stone-300 px-4 py-2 text-sm focus:border-fau-500 focus:outline-none"
+                />
+              </div>
+
+              {CATEGORIES.map(
+                (c) =>
+                  t.files[c.id].length > 0 && (
+                    <div
+                      role="tabpanel"
+                      id={`panell-${any}-${t.clau}-${c.id}`}
+                      aria-labelledby={`tab-${any}-${t.clau}-${c.id}`}
+                      data-panel={c.id}
+                      tabindex="0"
+                      hidden={c.id !== 'general'}
+                      class="focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-fau-600"
+                    >
+                      {c.id === 'general' ? (
+                        <table class="mt-2 w-full text-sm">
+                          <thead>
+                            <tr class="border-b border-stone-200 text-left text-xs uppercase tracking-wider text-stone-500">
+                              <th scope="col" class="px-4 py-2 font-semibold">Pos.</th>
+                              <th scope="col" class="hidden px-2 py-2 font-semibold sm:table-cell">
+                                Pos. gèn.
+                              </th>
+                              <th scope="col" class="hidden px-2 py-2 font-semibold sm:table-cell">
+                                Dorsal
+                              </th>
+                              <th scope="col" class="px-2 py-2 font-semibold">Nom</th>
+                              <th scope="col" class="hidden px-2 py-2 font-semibold md:table-cell">
+                                Club
+                              </th>
+                              <th scope="col" class="px-4 py-2 text-right font-semibold">Temps</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {t.files.general.map((f) => (
+                              <tr
+                                data-nom={f.nom}
+                                data-dorsal={f.dorsal}
+                                class={`border-b border-stone-100 ${f.pos <= 3 ? 'bg-orange-50' : ''}`}
+                              >
+                                <td class="px-4 py-2">
+                                  <span
+                                    class={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
+                                      f.pos <= 3
+                                        ? 'bg-fau-500 text-night-950'
+                                        : 'bg-stone-100 text-stone-700'
+                                    }`}
+                                  >
+                                    {f.pos}
+                                  </span>
+                                </td>
+                                <td class="hidden px-2 py-2 tabular-nums text-stone-500 sm:table-cell">
+                                  {t.genere[f.dorsal] ?? '—'}
+                                </td>
+                                <td class="hidden px-2 py-2 tabular-nums text-stone-500 sm:table-cell">
+                                  {f.dorsal}
+                                </td>
+                                <td class="px-2 py-2 font-semibold">{f.nom}</td>
+                                <td class="hidden px-2 py-2 text-stone-600 md:table-cell">
+                                  {f.club || '—'}
+                                </td>
+                                <td class="px-4 py-2 text-right tabular-nums font-semibold">
+                                  {f.temps}
+                                </td>
+                              </tr>
+                            ))}
+                            <tr data-buida hidden>
+                              <td colspan="6" class="px-4 py-6 text-center text-stone-500">
+                                Cap corredor coincideix amb la cerca.
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      ) : null}
+                    </div>
+                  ),
+              )}
+
+              <div
+                data-paginador
+                class="flex items-center justify-center gap-4 border-t border-stone-200 px-4 py-3"
+              >
+                <button
+                  type="button"
+                  data-anterior
+                  class="rounded-full border border-stone-300 px-4 py-1.5 text-sm font-semibold text-stone-600 disabled:opacity-40"
+                >
+                  ← Anterior
+                </button>
+                <p aria-live="polite" aria-atomic="true" class="text-sm tabular-nums text-stone-600">
+                  Pàgina <span data-pag>1</span> de <span data-totalpags>1</span>
+                </p>
+                <button
+                  type="button"
+                  data-seguent
+                  class="rounded-full border border-stone-300 px-4 py-1.5 text-sm font-semibold text-stone-600 disabled:opacity-40"
+                >
+                  Següent →
+                </button>
+              </div>
+
+              <p class="px-4 pb-3 text-xs text-stone-500">
+                Dades de {t.fontNom} ·{' '}
+                {t.font === 'json' ? `snapshot del ${t.dataRef}` : `directe del ${t.dataRef}`}
+                {t.enllac && (
+                  <>
+                    {' '}·{' '}
+                    <a
+                      href={t.enllac}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-semibold text-fau-600 underline"
+                    >
+                      Classificació completa
+                    </a>
+                  </>
+                )}
+              </p>
+            </section>
+          ))}
+        </>
+      ) : edicio.teDades ? (
+        <>
+          {edicio.linksSegurs.length > 0 && (
+            <ul class="grid gap-3 sm:grid-cols-3">
+              {edicio.linksSegurs.map((l) => (
+                <li>
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="block rounded-lg border border-stone-200 bg-white px-5 py-4 shadow-sm transition hover:border-fau-500 hover:shadow"
+                  >
+                    <span class="font-display block text-lg font-bold">{l.titol}</span>
+                    <span class="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-fau-600">
+                      <Icona nom="descarrega" class="h-4 w-4" /> Descarrega el PDF
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {edicio.embedSegur && (
+            <div class="overflow-hidden rounded-lg border border-stone-200 bg-white">
+              <iframe
+                src={edicio.embedSegur}
+                width="100%"
+                height="800"
+                style="border:0"
+                loading="lazy"
+                sandbox={SANDBOX_IFRAME}
+                referrerpolicy="strict-origin-when-cross-origin"
+                title={`Resultats ${any}`}
+              />
+            </div>
+          )}
+        </>
+      ) : (
+        <p class="text-stone-600">
+          Les classificacions d'aquesta edició no estan disponibles en línia. Pots consultar les
+          <a href="/imatges/" class="font-semibold text-fau-600 underline">fotos de l'edició</a>.
+        </p>
+      )}
+
+      <noscript>
+        <style>{`[data-menu]{display:none}[data-event]{display:block!important}`}</style>
+      </noscript>
+    </div>
+
+    <p class="mt-6 text-sm text-stone-600">
+      <a href="/pagina/palmares/" class="font-semibold text-fau-600 underline">Palmarès històric</a>
+      {' '}·{' '}
+      <a href="/resultats/" class="font-semibold text-fau-600 underline">Totes les edicions</a>
+    </p>
+  </main>
+  </div>
+  <Footer />
+  <script is:inline type="application/json" id="dades-resultats" set:html={dades} />
+  <script>
+    import { initResultats } from '../../lib/resultats-client';
+    initResultats();
+  </script>
+</Layout>
