@@ -50,7 +50,8 @@ Conseqüències pràctiques:
 | `/pagina/[slug]/` | `src/pages/pagina/[slug].astro` | Pàgines lliures de Sanity (portable text + embed opcional) |
 | `/resultats/` | `src/pages/resultats/index.astro` | Índex d'edicions amb enllaços (sense taules) |
 | `/resultats/[any]/` | `src/pages/resultats/[any].astro` | Classificacions d'una edició per distància i categoria |
-| `/imatges/` | `src/pages/imatges.astro` | Galeries externes per edició |
+| `/imatges/` | `src/pages/imatges/index.astro` | Índex d'edicions amb galeries (sense miniatures) |
+| `/imatges/[any]/` | `src/pages/imatges/[any].astro` | Galeries de fotos d'una edició (enllaços externs) |
 | `/programa/` | `src/pages/programa.astro` | Programa de l'edició actual (Portable Text) |
 | `/reglament/` | `src/pages/reglament.astro` | Reglament de l'edició actual (Portable Text) |
 | `/404` | `src/pages/404.astro` | Pàgina no trobada (`noindex`) |
@@ -87,7 +88,7 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 ### Mapa del recorregut
 
 - `src/components/MapaRecorregut.astro` dibuixa el track amb **Leaflet** (autoallotjat via npm) i teseles obertes de l'**ICGC** (atribució «© ICGC» dins del mapa). El mapa es crea a l'inici, sense façana ni clic previ.
-- **Selector segmentat** dins del mapa amb dues capes base: **Satèl·lit** (per defecte: ortofoto del Servei Mapa Base de l'ICGC + capa de toponímia de `tilemaps.icgc.cat`) i **Mapa** (topogràfic clàssic de l'ICGC amb corbes de nivell). Només es demanen les teseles de la capa activa; les de l'altra no es baixen fins que es tria.
+- **Selector segmentat** dins del mapa amb les capes base de l'ICGC: **Satèl·lit** (per defecte: ortofoto del Servei Mapa Base de l'ICGC + capa de toponímia de `tilemaps.icgc.cat`), **Topo** (topogràfic clàssic de l'ICGC amb corbes de nivell), **Estàndard** i **Simplificat** (Servei Mapa Base). Les dues darreres són provisionals per comparar-les; només es demanen les teseles de la capa activa.
 - Els punts surten del mateix GPX que el perfil: `carregaTraca` + `simplificaTraca` (uns 500 punts en 24 km, ~9 KB dins l'HTML) i `puntAKm` situa els avituallaments pel quilòmetre.
 - Un sol proveïdor de tercers (`icgc.cat`) i cap cookie. Les teseles es cachegen 3 dies (Servei Mapa Base) o 41 dies (MapFactory).
 - Si el recorregut no té GPX no s'incrusta res: s'ofereix l'enllaç a Wikiloc (`mapaEmbedUrl`, que ja no és una URL d'iframe).

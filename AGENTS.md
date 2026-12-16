@@ -57,7 +57,8 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `pagina/[slug].astro` — pàgines lliures de Sanity (portable text + embed opcional).
   - `resultats/index.astro` — índex d'edicions amb enllaços.
   - `resultats/[any].astro` — resultats d'una edició (snapshots JSON → API Sportmaniacs → iframe).
-  - `imatges.astro` — galeries per edició.
+  - `imatges/index.astro` — índex d'edicions amb galeries de fotos (sense miniatures).
+  - `imatges/[any].astro` — galeries de fotos d'una edició.
   - `programa.astro`, `reglament.astro` — contingut de l'edició actual.
   - `404.astro` — pàgina no trobada (`noindex`).
 - `src/lib/`
@@ -68,6 +69,7 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `perfil.ts` — parser del GPX, perfil SVG i traça simplificada per al mapa (en build).
   - `mapa.ts` — inicialització compartida de Leaflet + ICGC i selector de capa.
   - `localitzacions.ts` — punts del Google My Maps de Localitzacions via KML (en build).
+  - `imatges.ts` — edicions amb galeries de fotos i validació d'URLs (en build).
   - `icones.ts` — traços SVG compartits per `Icona.astro` i els marcadors del mapa.
 - `src/styles/global.css` — estils globals i tokens Tailwind.
 - `studio/` — Studio de Sanity i **schemas actius** (`studio/schemas/`).

@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { carregaEdicionsImatges } from '../../lib/imatges';
+
+const edicions = await carregaEdicionsImatges();
+const anys = edicions.map((e) => e.any).join(' ');
+---
+
+<Layout
+  title="Imatges — Cursa del Fau"
+  description="Galeries de fotos de la Cursa del Fau edició per edició: sortides, carenes, avituallaments i arribades a Maçanet de Cabrenys."
+>
+  <Header />
+  <div class="bg-stone-100 pt-24 text-stone-900">
+  <main class="mx-auto max-w-5xl px-4 py-10" data-anys={anys}>
+    <p><a href="/" class="text-sm font-semibold text-fau-600 underline">← Inici</a></p>
+    <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">Imatges</h1>
+    <p class="mt-2 text-stone-600">
+      Tria una edició per veure les galeries de fotos de la cursa.
+    </p>
+
+    {edicions.length === 0 ? (
+      <p class="mt-8 text-stone-600">Encara no hi ha cap galeria publicada.</p>
+    ) : (
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {edicions.map((e) => (
+          <li>
+            <a
+              href={`/imatges/${e.any}/`}
+              data-astro-prefetch
+              class={`group flex h-full flex-col rounded-lg border p-6 shadow-sm transition hover:border-fau-500 hover:shadow ${
+                e.estat === 'actual' ? 'border-fau-500 bg-orange-50' : 'border-stone-200 bg-white'
+              }`}
+            >
+              <span class="flex flex-wrap items-center gap-3">
+                <span class="font-display text-2xl font-bold">Edició {e.any}</span>
+                {e.estat === 'actual' && (
+                  <span class="rounded-full bg-fau-500 px-3 py-1 text-xs font-bold uppercase tracking-widest text-night-950">
+                    Darrera edició
+                  </span>
+                )}
+              </span>
+              <span class="mt-1 text-sm text-stone-600">
+                {e.galeries.length} {e.galeries.length === 1 ? 'galeria' : 'galeries'} de fotos
+              </span>
+              <span class="mt-4 flex items-center gap-1.5 text-sm font-semibold text-fau-600">
+                Veure fotografies
+                <span aria-hidden="true" class="transition group-hover:translate-x-0.5">→</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </main>
+  </div>
+  <Footer />
+  <script>
+    // Compatibilitat amb els enllaços antics /imatges/#imatges-2025
+    const main = document.querySelector<HTMLElement>('[data-anys]');
+    const coincidencia = /^#imatges-(\d{4})$/.exec(location.hash);
+    if (main && coincidencia && main.dataset.anys?.split(' ').includes(coincidencia[1])) {
+      location.replace(`/imatges/${coincidencia[1]}/`);
+    }
+  </script>
+</Layout>

@@ -28,24 +28,31 @@ test('mapa propi del recorregut: track del GPX, capes ICGC i cap petició a Wiki
   await expect(mapa.locator('.leaflet-tile-pane img').first()).toBeAttached();
   await expect(mapa.locator('.leaflet-tooltip.mapa-etiqueta')).toHaveCount(1);
 
-  // Selector segmentat de capa base: dues opcions, satèl·lit per defecte.
+  // Selector segmentat de capa base: les opcions per comparar mapes, amb
+  // satèl·lit per defecte.
   const selector = page.getByRole('group', { name: 'Capa base del mapa' });
-  await expect(selector.getByRole('button')).toHaveCount(2);
-  const botoMapa = selector.getByRole('button', { name: 'Mapa', exact: true });
+  await expect(selector.getByRole('button')).toHaveCount(4);
   const botoSatelit = selector.getByRole('button', { name: 'Satèl·lit', exact: true });
   await expect(botoSatelit).toHaveAttribute('aria-pressed', 'true');
-  await expect(botoMapa).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => peticions.some((u) => u.includes('mapa-base/wmts/orto/'))).toBe(true);
   await expect.poll(() => peticions.some((u) => u.includes('mapfactory/wmts/toponimia/'))).toBe(true);
   await expect(mapa.locator('img[src*="icc_mapesmultibase"]')).toHaveCount(0);
 
-  // En canviar al topogràfic es demanen les seves teseles i s'esborren les del satèl·lit.
-  await botoMapa.click();
-  await expect(botoMapa).toHaveAttribute('aria-pressed', 'true');
-  await expect(botoSatelit).toHaveAttribute('aria-pressed', 'false');
-  await expect.poll(() => peticions.some((u) => u.includes('icc_mapesmultibase/noutm/wmts/topo/'))).toBe(true);
-  await expect(mapa.locator('img[src*="mapa-base/wmts/orto/"]')).toHaveCount(0);
-  await expect(mapa.locator('img[src*="mapfactory/wmts/toponimia/"]')).toHaveCount(0);
+  // Cada capa alternativa demana les seves teseles i esborra les del satèl·lit.
+  const altres: [string, string][] = [
+    ['Topo', 'icc_mapesmultibase/noutm/wmts/topo/'],
+    ['Estàndard', 'mapa-base/wmts/estandard/'],
+    ['Simplificat', 'mapa-base/wmts/simplificat/'],
+  ];
+  for (const [nom, fragment] of altres) {
+    const boto = selector.getByRole('button', { name: nom, exact: true });
+    await boto.click();
+    await expect(boto).toHaveAttribute('aria-pressed', 'true');
+    await expect(botoSatelit).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(() => peticions.some((u) => u.includes(fragment))).toBe(true);
+    await expect(mapa.locator('img[src*="mapa-base/wmts/orto/"]')).toHaveCount(0);
+    await expect(mapa.locator('img[src*="mapfactory/wmts/toponimia/"]')).toHaveCount(0);
+  }
 
   // En tornar al satèl·lit, l'ortofoto torna amb la toponímia.
   await botoSatelit.click();

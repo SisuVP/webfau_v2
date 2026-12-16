@@ -26,3 +26,28 @@ test('home amb recorreguts i navegació', async ({ page }) => {
   await expect(gpx).toBeVisible();
   await expect(gpx).toHaveAttribute('href', /\.gpx\?dl=cursa-del-fau-24-km\.gpx$/);
 });
+
+test('menú mòbil amb el mateix fons translúcid que la capçalera', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+
+  const boto = page.locator('#menu-btn');
+  await expect(boto).toBeVisible();
+  await boto.click();
+
+  const menu = page.locator('#menu-mobil');
+  await expect(menu).toBeVisible();
+  await expect(boto).toHaveAttribute('aria-expanded', 'true');
+
+  // El menú no afegeix cap capa de fons pròpia: el fons el posa el header.
+  const estils = await menu.evaluate((el) => {
+    const s = getComputedStyle(el);
+    const header = getComputedStyle(el.closest('header') as HTMLElement);
+    return { menuBg: s.backgroundColor, headerBg: header.backgroundColor };
+  });
+  expect(estils.menuBg).toBe('rgba(0, 0, 0, 0)');
+  expect(estils.headerBg).not.toBe('rgba(0, 0, 0, 0)');
+
+  await menu.getByRole('link', { name: 'Resultats', exact: true }).click();
+  await expect(page).toHaveURL(/\/resultats\/$/);
+});

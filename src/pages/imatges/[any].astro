@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Imatge from '../../components/Imatge.astro';
+import { carregaEdicionsImatges, type EdicioImatges } from '../../lib/imatges';
+
+export async function getStaticPaths() {
+  const edicions = await carregaEdicionsImatges();
+  return edicions.map((e) => ({
+    params: { any: String(e.any) },
+    props: {
+      edicio: e,
+      altres: edicions.map((x) => ({ any: x.any, estat: x.estat })),
+    },
+  }));
+}
+
+type Props = { edicio: EdicioImatges; altres: { any: number; estat?: string }[] };
+const { edicio, altres } = Astro.props as Props;
+const any = edicio.any;
+const galeries = edicio.galeries;
+---
+
+<Layout
+  title={`Imatges ${any} — Cursa del Fau`}
+  description={`Galeries de fotos de la Cursa del Fau ${any}: sortides, carenes, avituallaments i arribades a Maçanet de Cabrenys.`}
+>
+  <Header />
+  <div class="bg-stone-100 pt-24 text-stone-900">
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <p><a href="/imatges/" class="text-sm font-semibold text-fau-600 underline">← Totes les edicions</a></p>
+    <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">Imatges {any}</h1>
+    <p class="mt-2 text-stone-600">
+      {galeries.length} {galeries.length === 1 ? 'galeria' : 'galeries'} de fotos de l'edició {any}.
+    </p>
+
+    {altres.length > 1 && (
+      <nav aria-label="Altres edicions" class="mt-4 flex flex-wrap items-center gap-2">
+        <span class="text-sm text-stone-600">Edició:</span>
+        {altres.map((a) =>
+          a.any === any ? (
+            <span
+              aria-current="page"
+              class="cursor-default rounded-full border border-night-950 bg-night-950 px-3 py-1 text-sm font-semibold text-white"
+            >
+              {a.any}
+            </span>
+          ) : (
+            <a
+              href={`/imatges/${a.any}/`}
+              data-astro-prefetch
+              class="rounded-full border border-stone-300 px-3 py-1 text-sm font-semibold text-stone-700 transition hover:border-fau-500"
+            >
+              {a.any}
+            </a>
+          ),
+        )}
+      </nav>
+    )}
+
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {galeries.map((g, gIdx) => (
+        <li class="overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm transition hover:border-fau-500 hover:shadow">
+          <a
+            href={g.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`${g.titol} — Edició ${any}`}
+            aria-label={`${g.titol} — Edició ${any}`}
+            class="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fau-600"
+          >
+            {g.portadaUrl && (
+              <Imatge
+                src={g.portadaUrl}
+                alt=""
+                widths={[400, 800]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                quality={65}
+                loading={gIdx === 0 ? 'eager' : 'lazy'}
+                fetchpriority={gIdx === 0 ? 'high' : undefined}
+                class="h-48 w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+              />
+            )}
+            <p class="p-4 text-center text-sm font-semibold">{g.titol}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+  </div>
+  <Footer />
+</Layout>
