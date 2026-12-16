@@ -129,6 +129,8 @@ No inventar canvis de comportament fora dels specs sense actualitzar el change c
 
 ## Regles de seguretat
 
+- **No fer `push` a `master` ni desplegar a test o producció sense permís explícit de l'usuari.** Les branques i els previews són lliures; el pas a `master` (que desplega a `test.cursadelfau.org`) i a producció sempre es pregunta abans, encara que els canvis estiguin llestos i verificats.
+- Abans de proposar de pujar a test cal una bateria de tests prou completa (E2E de les funcionalitats afectades, no només de fum) i haver-la executada en verd.
 - No executar res contra Sanity de producció que escrigui o esborri (inclòs `snapshot:resultats`) sense confirmació explícita i exportació prèvia del dataset.
 - No desplegar ni canviar configuració de Cloudflare/DNS sense confirmació.
 - Secrets i tokens fora del repo (`.env` està ignorat).
