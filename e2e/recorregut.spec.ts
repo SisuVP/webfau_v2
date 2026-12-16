@@ -28,36 +28,40 @@ test('mapa propi del recorregut: track del GPX, capes ICGC i cap petició a Wiki
   await expect(mapa.locator('.leaflet-tile-pane img').first()).toBeAttached();
   await expect(mapa.locator('.leaflet-tooltip.mapa-etiqueta')).toHaveCount(1);
 
-  // Selector de capa base amb les quatre opcions; satèl·lit per defecte.
-  const radios = mapa.locator('.leaflet-control-layers-base input[type="radio"]');
-  await expect(radios).toHaveCount(4);
-  await expect(page.getByRole('radio', { name: 'Satèl·lit', exact: true })).toBeChecked();
+  // Selector segmentat de capa base: dues opcions, satèl·lit per defecte.
+  const selector = page.getByRole('group', { name: 'Capa base del mapa' });
+  await expect(selector.getByRole('button')).toHaveCount(2);
+  const botoMapa = selector.getByRole('button', { name: 'Mapa', exact: true });
+  const botoSatelit = selector.getByRole('button', { name: 'Satèl·lit', exact: true });
+  await expect(botoSatelit).toHaveAttribute('aria-pressed', 'true');
+  await expect(botoMapa).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => peticions.some((u) => u.includes('mapa-base/wmts/orto/'))).toBe(true);
   await expect.poll(() => peticions.some((u) => u.includes('mapfactory/wmts/toponimia/'))).toBe(true);
-  await expect(mapa.locator('img[src*="mapfactory/wmts/topo_suau/"]')).toHaveCount(0);
+  await expect(mapa.locator('img[src*="icc_mapesmultibase"]')).toHaveCount(0);
 
-  // En canviar a cadascuna de les altres capes es demanen les seves teseles i
-  // s'eliminen les de la capa anterior.
-  const canvis: [string, string][] = [
-    ['Topogràfic', 'icc_mapesmultibase/noutm/wmts/topo/'],
-    ['Satèl·lit augmentada', 'mapfactory/wmts/orto_augmentada/'],
-    ['Topogràfic suau', 'mapfactory/wmts/topo_suau/'],
-  ];
-  for (const [nom, fragment] of canvis) {
-    await page.getByRole('radio', { name: nom, exact: true }).check();
-    await expect.poll(() => peticions.some((u) => u.includes(fragment))).toBe(true);
-    await expect(mapa.locator('img[src*="mapa-base/wmts/orto/"]')).toHaveCount(0);
-  }
+  // En canviar al topogràfic es demanen les seves teseles i s'esborren les del satèl·lit.
+  await botoMapa.click();
+  await expect(botoMapa).toHaveAttribute('aria-pressed', 'true');
+  await expect(botoSatelit).toHaveAttribute('aria-pressed', 'false');
+  await expect.poll(() => peticions.some((u) => u.includes('icc_mapesmultibase/noutm/wmts/topo/'))).toBe(true);
+  await expect(mapa.locator('img[src*="mapa-base/wmts/orto/"]')).toHaveCount(0);
+  await expect(mapa.locator('img[src*="mapfactory/wmts/toponimia/"]')).toHaveCount(0);
 
-  // En tornar al satèl·lit, la toponímia torna a acompanyar l'ortofoto.
-  await page.getByRole('radio', { name: 'Satèl·lit', exact: true }).check();
+  // En tornar al satèl·lit, l'ortofoto torna amb la toponímia.
+  await botoSatelit.click();
+  await expect(botoSatelit).toHaveAttribute('aria-pressed', 'true');
   await expect(mapa.locator('img[src*="mapa-base/wmts/orto/"]').first()).toBeAttached();
 
-  // Ni iframe incrustat ni cap petició al domini de Wikiloc.
+  // Atribució dins del mapa i enllaç a Wikiloc fora del mapa, ambdós segurs.
+  const atribucio = page.getByRole('link', { name: '© ICGC' });
+  await expect(atribucio).toHaveAttribute('href', 'https://www.icgc.cat/');
+  await expect(atribucio).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(atribucio).toHaveAttribute('target', '_blank');
+  const wikiloc = page.getByRole('link', { name: /Veure a Wikiloc/i });
+  await expect(wikiloc).toHaveAttribute('rel', 'noopener noreferrer');
   await expect(page.locator('iframe[src*="wikiloc"]')).toHaveCount(0);
   expect(peticionsWikiloc).toEqual([]);
 
-  // El GPX i l'enllaç extern segueixen disponibles.
+  // El GPX segueix disponible.
   await expect(page.getByRole('link', { name: /Descarrega el track/i })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Wikiloc/i }).first()).toHaveAttribute('rel', 'noopener noreferrer');
 });

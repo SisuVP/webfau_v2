@@ -86,11 +86,13 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 
 ### Mapa del recorregut
 
-- `src/components/MapaRecorregut.astro` dibuixa el track amb **Leaflet** (autoallotjat via npm) i teseles topogràfiques obertes de l'**ICGC** (`geoserveis.icgc.cat`, atribució «© ICGC»). El mapa es crea a l'inici, sense façana ni clic previ.
+- `src/components/MapaRecorregut.astro` dibuixa el track amb **Leaflet** (autoallotjat via npm) i teseles obertes de l'**ICGC** (atribució «© ICGC» dins del mapa). El mapa es crea a l'inici, sense façana ni clic previ.
+- **Selector segmentat** dins del mapa amb dues capes base: **Satèl·lit** (per defecte: ortofoto del Servei Mapa Base de l'ICGC + capa de toponímia de `tilemaps.icgc.cat`) i **Mapa** (topogràfic clàssic de l'ICGC amb corbes de nivell). Només es demanen les teseles de la capa activa; les de l'altra no es baixen fins que es tria.
 - Els punts surten del mateix GPX que el perfil: `carregaTraca` + `simplificaTraca` (uns 500 punts en 24 km, ~9 KB dins l'HTML) i `puntAKm` situa els avituallaments pel quilòmetre.
-- Un sol domini de tercers i cap cookie. Les teseles es cachegen 3 dies (`Cache-Control: max-age=259200`), així que les visites repetides no les tornen a baixar.
+- Un sol proveïdor de tercers (`icgc.cat`) i cap cookie. Les teseles es cachegen 3 dies (Servei Mapa Base) o 41 dies (MapFactory).
 - Si el recorregut no té GPX no s'incrusta res: s'ofereix l'enllaç a Wikiloc (`mapaEmbedUrl`, que ja no és una URL d'iframe).
-- El contenidor porta `isolate` perquè els panes de Leaflet (`z-index` 400–700) no tapin el header sticky.
+- L'enllaç «Veure a Wikiloc» va a la capçalera de la secció, separat de l'atribució; el GPX es descarrega igualment.
+- El contenidor porta `isolate` perquè els panes de Leaflet (`z-index` 400–700) no tapin el header sticky; el selector i l'atribució són overlays propis amb `z-index` 900.
 
 ## Imatges i estils
 

@@ -10,7 +10,7 @@
 ## 2. Mapa propi i façana click-to-load
 
 - [x] 2.1 Ampliar `src/lib/perfil.ts` amb `carregaTraca`, `simplificaTraca` i `puntAKm` per reutilitzar el GPX del perfil al mapa, sense descarregar-lo dues vegades
-- [x] 2.2 Crear `src/components/MapaRecorregut.astro`: Leaflet amb teseles topogràfiques de l'ICGC, track, sortida/arribada i avituallaments, carregat a l'inici (sense façana) i amb atribució visible
+- [x] 2.2 Crear `src/components/MapaRecorregut.astro`: Leaflet amb teseles obertes de l'ICGC, selector segmentat Satèl·lit (per defecte: ortofoto + toponímia) / Mapa (topogràfic), track, sortida/arribada i avituallaments, carregat a l'inici (sense façana) i amb atribució visible dins del mapa
 - [x] 2.3 Substituir l'iframe de Wikiloc a `recorregut/[slug].astro` pel mapa propi; deixar Wikiloc com a enllaç extern i documentar que `mapaEmbedUrl` passa a ser un enllaç, no un embed
 - [x] 2.4 Afegir un test E2E que comprovi el mapa propi i que no hi ha cap petició a `wikiloc.com` a `/recorregut/cursa-del-fau-24-km/`
 - [ ] 2.5 Crear el component de façana reutilitzable amb botó accessible i estat carregat i verificar que el DOM inicial no conté l'iframe

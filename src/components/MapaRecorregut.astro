@@ -3,8 +3,10 @@
 //
 // Per què no un iframe de Wikiloc: incrustar-lo afegeix 29 peticions en 17
 // dominis (el seu JS, teseles i píxels) i no es pot limitar des de fora.
-// Aquí fem servir Leaflet + teseles topogràfiques obertes de l'ICGC: un sol
-// domini de tercers, sense cookies, i el mapa es veu des del primer moment.
+// Aquí fem servir Leaflet + teseles obertes de l'ICGC: un sol proveïdor de
+// tercers, sense cookies, i el mapa es veu des del primer moment.
+// Llicència de Leaflet (BSD-2): https://leafletjs.com/ — atribució visible
+// només de les dades: © ICGC (CC BY 4.0).
 // Vegeu `openspec/changes/seguretat-cms-capcaleres/design.md`.
 import 'leaflet/dist/leaflet.css';
 
@@ -20,11 +22,9 @@ interface Props {
   /** Parells [lat, lon] ja simplificats en build (`simplificaTraca`). */
   punts: [number, number][];
   avituallaments?: AvituallamentMapa[];
-  /** Enllaç extern al mapa complet (Wikiloc), opcional. */
-  enllac?: string | null;
 }
 
-const { nom, punts, avituallaments = [], enllac } = Astro.props;
+const { nom, punts, avituallaments = [] } = Astro.props;
 
 const id = `mapa-${nom
   .toLowerCase()
@@ -34,7 +34,10 @@ const id = `mapa-${nom
   .replace(/(^-|-$)/g, '')}`;
 ---
 
-<div class="mt-4 overflow-hidden rounded-lg border border-stone-200 bg-stone-200">
+<div
+  class="relative mt-4 overflow-hidden rounded-xl border border-stone-200 bg-stone-200 shadow-sm"
+  data-mapa-contenidor
+>
   <div
     id={id}
     class="isolate h-[420px] w-full md:h-[520px]"
@@ -46,53 +49,63 @@ const id = `mapa-${nom
     aria-label={`Mapa del recorregut ${nom}`}
   >
   </div>
-</div>
 
-<p class="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-stone-600">
-  <span>
-    Mapa: © <a
-      href="https://www.icgc.cat/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="underline hover:text-stone-900">ICGC</a
+  {/* Selector de capa base: control segmentat propi en lloc del desplegable
+      de Leaflet. Botons amb aria-pressed, operables amb teclat. */}
+  <div
+    class="absolute right-3 top-3 z-[900] inline-flex items-center gap-0.5 rounded-full border border-white/70 bg-white/85 p-1 shadow-lg shadow-black/10 backdrop-blur-md"
+    role="group"
+    aria-label="Capa base del mapa"
+  >
+    <button
+      type="button"
+      data-capa="topo"
+      aria-pressed="false"
+      class="rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide text-stone-700 transition hover:bg-stone-900/5 hover:text-stone-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fau-500 aria-pressed:bg-night-950 aria-pressed:text-white aria-pressed:shadow-sm aria-pressed:hover:bg-night-950 aria-pressed:hover:text-white"
     >
-    · <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-stone-900"
-      >Leaflet</a
+      Mapa
+    </button>
+    <button
+      type="button"
+      data-capa="satelit"
+      aria-pressed="true"
+      class="rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide text-stone-700 transition hover:bg-stone-900/5 hover:text-stone-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fau-500 aria-pressed:bg-night-950 aria-pressed:text-white aria-pressed:shadow-sm aria-pressed:hover:bg-night-950 aria-pressed:hover:text-white"
     >
-  </span>
-  {enllac && (
-    <span>
-      · <a href={enllac} target="_blank" rel="noopener noreferrer" class="underline hover:text-stone-900">
-        Veure'l a Wikiloc
-      </a>
-    </span>
-  )}
-</p>
+      Satèl·lit
+    </button>
+  </div>
+
+  {/* Atribució de les dades dins del mapa, com fan els visors moderns. */}
+  <a
+    href="https://www.icgc.cat/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="absolute bottom-2 right-2 z-[900] rounded-full bg-white/85 px-2.5 py-1 text-[11px] font-medium leading-none text-stone-700 shadow-sm backdrop-blur-md transition hover:bg-white hover:text-stone-950"
+  >
+    © ICGC
+  </a>
+</div>
 
 <noscript>
   <p class="mt-2 rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-700">
     El mapa interactiu necessita JavaScript. Pots descarregar el track GPX
-    d'aquesta pàgina{enllac ? ' o obrir-lo a Wikiloc' : ''} i fer-lo servir a qualsevol aplicació de muntanya.
+    d'aquesta pàgina i fer-lo servir a qualsevol aplicació de muntanya.
   </p>
 </noscript>
 
 <script>
   import * as L from 'leaflet';
 
-  // Capes base de l'ICGC (Catalunya, CC-BY). Selecció temporal de quatre
-  // opcions per comparar-les; el mapa es veu carregat des del primer moment.
+  // Capes base de l'ICGC (Catalunya, CC-BY).
   const TESELES = {
-    satelit:
-      'https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/orto/MON3857NW/{z}/{x}/{y}.png',
-    satelitAugmentada:
-      'https://tilemaps.icgc.cat/mapfactory/wmts/orto_augmentada/CAT3857/{z}/{x}/{y}.jpeg',
+    satelit: 'https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/orto/MON3857NW/{z}/{x}/{y}.png',
     toponimia: 'https://tilemaps.icgc.cat/mapfactory/wmts/toponimia/CAT3857/{z}/{x}/{y}.png',
-    topografic:
-      'https://geoserveis.icgc.cat/icc_mapesmultibase/noutm/wmts/topo/GRID3857/{z}/{x}/{y}.jpeg',
-    topograficSuau: 'https://tilemaps.icgc.cat/mapfactory/wmts/topo_suau/CAT3857/{z}/{x}/{y}.png',
+    topografic: 'https://geoserveis.icgc.cat/icc_mapesmultibase/noutm/wmts/topo/GRID3857/{z}/{x}/{y}.jpeg',
   };
   const TARONJA = '#dd9933';
   const NEGRE = '#0b100e';
+
+  type NomCapa = 'satelit' | 'topo';
 
   const ESCAPES: Record<string, string> = {
     '&': '&amp;',
@@ -120,27 +133,25 @@ const id = `mapa-${nom
     });
 
     const tesela = (url: string) => L.tileLayer(url, { minZoom: 10, maxZoom: 18 });
-    const capaToponimia = () => tesela(TESELES.toponimia);
-
     // Satèl·lit = ortofoto ICGC + toponímia (noms de llocs) a sobre.
-    const capaSatelit = L.layerGroup([tesela(TESELES.satelit), capaToponimia()]);
-    const capaSatelitAugmentada = L.layerGroup([tesela(TESELES.satelitAugmentada), capaToponimia()]);
-    const capaTopografic = tesela(TESELES.topografic);
-    const capaTopograficSuau = tesela(TESELES.topograficSuau);
+    const capes: Record<NomCapa, L.Layer> = {
+      satelit: L.layerGroup([tesela(TESELES.satelit), tesela(TESELES.toponimia)]),
+      topo: tesela(TESELES.topografic),
+    };
 
-    L.control
-      .layers(
-        {
-          Satèl·lit: capaSatelit,
-          'Satèl·lit augmentada': capaSatelitAugmentada,
-          Topogràfic: capaTopografic,
-          'Topogràfic suau': capaTopograficSuau,
-        },
-        undefined,
-        { position: 'topright', collapsed: false }
-      )
-      .addTo(mapa);
-    capaSatelit.addTo(mapa);
+    const selector = el.closest('[data-mapa-contenidor]')?.querySelector<HTMLElement>('[role="group"]');
+    const botons = [...(selector?.querySelectorAll<HTMLButtonElement>('button[data-capa]') ?? [])];
+
+    let activa: NomCapa = 'satelit';
+    const tria = (nom: NomCapa) => {
+      if (nom === activa && mapa.hasLayer(capes[nom])) return;
+      mapa.removeLayer(capes[activa]);
+      activa = nom;
+      capes[nom].addTo(mapa);
+      for (const b of botons) b.setAttribute('aria-pressed', String(b.dataset.capa === nom));
+    };
+    capes[activa].addTo(mapa);
+    for (const b of botons) b.addEventListener('click', () => tria(b.dataset.capa as NomCapa));
 
     // Vora blanca sota la línia: el track es llegeix sobre qualsevol fons.
     const traca = L.polyline(punts, {
