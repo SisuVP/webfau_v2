@@ -79,8 +79,18 @@ const id = `mapa-${nom
 <script>
   import * as L from 'leaflet';
 
-  // Teseles topogràfiques del servei obert de l'ICGC (Catalunya, CC-BY).
-  const TESELES = 'https://geoserveis.icgc.cat/icc_mapesmultibase/noutm/wmts/topo/GRID3857/{z}/{x}/{y}.jpeg';
+  // Capes base de l'ICGC (Catalunya, CC-BY). Selecció temporal de quatre
+  // opcions per comparar-les; el mapa es veu carregat des del primer moment.
+  const TESELES = {
+    satelit:
+      'https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/orto/MON3857NW/{z}/{x}/{y}.png',
+    satelitAugmentada:
+      'https://tilemaps.icgc.cat/mapfactory/wmts/orto_augmentada/CAT3857/{z}/{x}/{y}.jpeg',
+    toponimia: 'https://tilemaps.icgc.cat/mapfactory/wmts/toponimia/CAT3857/{z}/{x}/{y}.png',
+    topografic:
+      'https://geoserveis.icgc.cat/icc_mapesmultibase/noutm/wmts/topo/GRID3857/{z}/{x}/{y}.jpeg',
+    topograficSuau: 'https://tilemaps.icgc.cat/mapfactory/wmts/topo_suau/CAT3857/{z}/{x}/{y}.png',
+  };
   const TARONJA = '#dd9933';
   const NEGRE = '#0b100e';
 
@@ -109,7 +119,28 @@ const id = `mapa-${nom
       maxZoom: 18,
     });
 
-    L.tileLayer(TESELES, { minZoom: 10, maxZoom: 18 }).addTo(mapa);
+    const tesela = (url: string) => L.tileLayer(url, { minZoom: 10, maxZoom: 18 });
+    const capaToponimia = () => tesela(TESELES.toponimia);
+
+    // Satèl·lit = ortofoto ICGC + toponímia (noms de llocs) a sobre.
+    const capaSatelit = L.layerGroup([tesela(TESELES.satelit), capaToponimia()]);
+    const capaSatelitAugmentada = L.layerGroup([tesela(TESELES.satelitAugmentada), capaToponimia()]);
+    const capaTopografic = tesela(TESELES.topografic);
+    const capaTopograficSuau = tesela(TESELES.topograficSuau);
+
+    L.control
+      .layers(
+        {
+          Satèl·lit: capaSatelit,
+          'Satèl·lit augmentada': capaSatelitAugmentada,
+          Topogràfic: capaTopografic,
+          'Topogràfic suau': capaTopograficSuau,
+        },
+        undefined,
+        { position: 'topright', collapsed: false }
+      )
+      .addTo(mapa);
+    capaSatelit.addTo(mapa);
 
     // Vora blanca sota la línia: el track es llegeix sobre qualsevol fons.
     const traca = L.polyline(punts, {

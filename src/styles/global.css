@@ -66,3 +66,27 @@ div.leaflet-tooltip.mapa-etiqueta {
 div.leaflet-tooltip.mapa-etiqueta::before {
   display: none;
 }
+
+/* Selector de capa base del mapa (Leaflet injecta els seus estils fora de cap
+   capa, així que cal especificitat per sobreescriure'ls). */
+div.leaflet-control-layers {
+  border: 1px solid #e7e5e4;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.95);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  color: #292524;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+div.leaflet-control-layers label {
+  cursor: pointer;
+}
+div.leaflet-control-layers .leaflet-control-layers-base {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+div.leaflet-control-layers .leaflet-control-layers-base span {
+  display: flex;
+  align-items: center;
+}
