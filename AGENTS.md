@@ -52,18 +52,22 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `index.astro` — home: edició actual, recorreguts, sponsors, JSON-LD.
   - `recorregut/[slug].astro` — fitxa de recorregut, perfil SVG des del GPX, mapa Wikiloc.
   - `pagina/[slug].astro` — pàgines lliures de Sanity (portable text + embed opcional).
-  - `resultats.astro` — resultats per edició (snapshots JSON → API Sportmaniacs → iframe).
+  - `resultats/index.astro` — índex d'edicions amb enllaços.
+  - `resultats/[any].astro` — resultats d'una edició (snapshots JSON → API Sportmaniacs → iframe).
   - `imatges.astro` — galeries per edició.
   - `programa.astro`, `reglament.astro` — contingut de l'edició actual.
   - `404.astro` — pàgina no trobada (`noindex`).
 - `src/lib/`
   - `sanity.ts` — client Sanity, `urlFor` i totes les queries GROQ.
   - `resultats.ts` — descàrrega i normalització de classificacions de Sportmaniacs (en build).
+  - `resultats-edicio.ts` — metadades d'edicions, cascada snapshot/API i dades compactes per al client.
+  - `resultats-client.ts` — menú de distàncies, tabs, cerca, paginació i URL de la pàgina de resultats.
   - `perfil.ts` — parser del GPX i generació del perfil d'elevació SVG (en build).
 - `src/styles/global.css` — estils globals i tokens Tailwind.
 - `studio/` — Studio de Sanity i **schemas actius** (`studio/schemas/`).
 - `sanity/schemas/index.ts` — còpia antiga del model; **no és la font de veritat**.
 - `scripts/snapshot-resultats.mjs` — actualitza `resultatsSnapshots` a Sanity.
+- `scripts/mides-resultats.mjs` — pressupost de mides de les pàgines de resultats (s'executa a `npm run build`).
 - `public/` — `_headers`, `robots.txt`, icones i fitxers estàtics.
 - `e2e/` — tests de fum Playwright.
 - `docs/` — revisions, operacions i documentació de treball.

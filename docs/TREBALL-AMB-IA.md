@@ -45,9 +45,11 @@ Contingut mínim recomanat per a `AGENTS.md`:
 ## Mapa del repo
 - `src/layouts/Layout.astro` — SEO, OG, canonical, JSON-LD, fonts
 - `src/components/` — Header, Footer, Imatge, PortableText, SponsorLogo, Icona
-- `src/pages/` — index, recorregut/[slug], pagina/[slug], resultats, imatges, programa, reglament, 404
+- `src/pages/` — index, recorregut/[slug], pagina/[slug], resultats/index, resultats/[any], imatges, programa, reglament, 404
 - `src/lib/sanity.ts` — client i queries GROQ
 - `src/lib/resultats.ts` — API Sportmaniacs (ús en build)
+- `src/lib/resultats-edicio.ts` — edicions, cascada snapshot/API i dades per al client
+- `src/lib/resultats-client.ts` — comportament de la pàgina de resultats al navegador
 - `src/lib/perfil.ts` — parser GPX i generació del perfil SVG
 - `studio/schemas/` — schemas de Sanity (font de veritat; `sanity/schemas/` és antic)
 - `scripts/snapshot-resultats.mjs` — pujada de snapshots a Sanity

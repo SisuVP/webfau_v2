@@ -26,9 +26,9 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 
 ## P0 — Prioritat alta
 
-- [ ] **1. Reduir el pes de `/resultats/`**
-  - `src/pages/resultats.astro` renderitza totes les edicions, totes les distàncies i les 3 categories (general/masc./fem.) alhora, amagades amb `hidden`.
-  - Solució recomanada: una pàgina per edició (`/resultats/[any]`) + índex a `/resultats`, o carregar només la categoria visible i la resta sota demanda des de JSON.
+- [x] **1. Reduir el pes de `/resultats/`** — una pàgina per edició (`/resultats/[any]/`) amb la general a l'HTML i masculina/femenina sota demanda; índex a `/resultats/`.
+  - `src/pages/resultats.astro` renderitzava totes les edicions, totes les distàncies i les 3 categories (general/masc./fem.) alhora, amagades amb `hidden`.
+  - Fet el 16/12/2026: 2,4 MB / 180 KB gzip / 31.247 nodes → 319–387 KB / 35–42 KB gzip / ~4.000 nodes per edició, amb pressupost de mides al build.
   - Afegir `id="edicio-2026"` a cada secció i aprofitar-ho per als redirects de la web antiga.
 
 - [x] **2. Unificar la barra final de les URLs** — `trailingSlash: 'always'` i enllaços interns normalitzats.
@@ -57,7 +57,7 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
   - Afegir `referrerpolicy` i `sandbox` als iframes, i `rel="noopener noreferrer"` de forma consistent.
 
 - [ ] **7. Desacoblar la visibilitat de resultats/estat de l'esdeveniment del moment del build**
-  - `resultats.astro` filtra les edicions passades amb `Date.now()` en build; si no es rebuildeja el dia de la cursa, els resultats d'aquella edició no apareixeran fins al pròxim publish.
+  - `src/lib/resultats-edicio.ts` filtra les edicions passades amb `Date.now()` en build; si no es rebuildeja el dia de la cursa, els resultats d'aquella edició no apareixeran fins al pròxim publish.
   - Igual amb `eventStatus` del JSON-LD.
   - Solució: rebuild programat (cron de Cloudflare / build hook) el dia de la cursa, o gestionar-ho en client.
 
@@ -117,7 +117,7 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 - [ ] **17. Optimitzar les crides a Sanity/GPX en build**
   - `Footer` consulta Sanity a cada pàgina; memoïtzar consultes globals (`paginesMenu`, `edicioActual`, etc.).
   - `carregaPerfil()` fa `fetch(gpxUrl)` sense timeout: si el CDN penja, el build penja. Afegir `AbortSignal.timeout`.
-  - `resultats.astro` pot fer moltes crides sequencials a Sportmaniacs. Prioritzar snapshots JSON i, si cal API, paral·lelitzar.
+  - `src/lib/resultats-edicio.ts` pot fer moltes crides sequencials a Sportmaniacs. Prioritzar snapshots JSON i, si cal API, paral·lelitzar.
 
 ---
 

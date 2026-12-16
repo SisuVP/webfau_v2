@@ -26,7 +26,7 @@ Editors → Sanity (producció)
               ▼
       npm run build (Astro)
         ├─ queries GROQ (src/lib/sanity.ts, useCdn: false)
-        ├─ Sportmaniacs API / snapshots JSON → resultats.astro
+        ├─ Sportmaniacs API / snapshots JSON → src/lib/resultats-edicio.ts
         ├─ GPX de Sanity → perfil SVG (src/lib/perfil.ts)
         └─ imatges de Sanity optimitzades en build (sharp)
               │
@@ -48,29 +48,41 @@ Conseqüències pràctiques:
 | `/` | `src/pages/index.astro` | Home: edició actual, recorreguts, patrocinadors, JSON-LD |
 | `/recorregut/[slug]/` | `src/pages/recorregut/[slug].astro` | Fitxa tècnica, perfil SVG des del GPX, avituallaments, talls, mapa Wikiloc |
 | `/pagina/[slug]/` | `src/pages/pagina/[slug].astro` | Pàgines lliures de Sanity (portable text + embed opcional) |
-| `/resultats/` | `src/pages/resultats.astro` | Classificacions per edició, distància i categoria |
+| `/resultats/` | `src/pages/resultats/index.astro` | Índex d'edicions amb enllaços (sense taules) |
+| `/resultats/[any]/` | `src/pages/resultats/[any].astro` | Classificacions d'una edició per distància i categoria |
 | `/imatges/` | `src/pages/imatges.astro` | Galeries externes per edició |
 | `/programa/` | `src/pages/programa.astro` | Programa de l'edició actual (Portable Text) |
 | `/reglament/` | `src/pages/reglament.astro` | Reglament de l'edició actual (Portable Text) |
 | `/404` | `src/pages/404.astro` | Pàgina no trobada (`noindex`) |
 
-Totes les rutes són estàtiques; `recorregut/[slug]` i `pagina/[slug]` generen les pàgines amb `getStaticPaths()` a partir de Sanity.
+Totes les rutes són estàtiques; `recorregut/[slug]`, `pagina/[slug]` i `resultats/[any]` generen les pàgines amb `getStaticPaths()` a partir de Sanity.
 
 ## Biblioteques interns
 
 - **`src/lib/sanity.ts`**: client Sanity, `urlFor()` i objecte `queries` amb totes les consultes GROQ. Qualsevol query nova va aquí.
 - **`src/lib/resultats.ts`**: descarrega pàgines de `https://sportmaniacs.com/ca/api/rankings`, normalitza files i retorna `Classificacio` (general, masculina, femenina). Retorna `null` si l'API falla per deixar pas al fallback.
+- **`src/lib/resultats-edicio.ts`**: carrega les edicions (metadades) i, per a una edició, resol les taules amb la cascada snapshot → API. També serialitza les dades compactes que rep el client.
+- **`src/lib/resultats-client.ts`**: comportament al navegador de la pàgina d'edició (menú de distàncies, tabs accessibles, cerca, paginació i estat a l'URL).
 - **`src/lib/perfil.ts`**: descarrega el GPX del recorregut, calcula distància acumulada i elevació, suavitza i genera un SVG inline. Si falla, es fa servir la imatge `perfil` de Sanity.
 
 ## Resultats: ordre de preferència
 
-A `resultats.astro`, per a cada edició i distància:
+A `src/lib/resultats-edicio.ts`, per a cada distància de l'edició:
 
 1. **Snapshot JSON** pujat com a `file` a `resultatsSnapshots` (immutable, no depèn de l'API).
 2. **API Sportmaniacs** en directe en build (`resultatsEvents`), si no hi ha snapshot i el mode ho permet.
 3. **Iframe legacy** (`resultatsEmbed`), o enllaços externs (`resultatsLinks`).
 
 El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
+
+### Pàgines de resultats
+
+- **`/resultats/`** és un índex: només metadades de Sanity, sense baixar cap classificació.
+- **`/resultats/[any]/`** conté la classificació **general de cada distància renderitzada en HTML** (SEO i funcionament sense JS) i un JSON compacte amb les categories masculina i femenina, que es construeixen al DOM quan es tria la pestanya.
+- Les pestanyes segueixen el patró WAI-ARIA (`tablist`, `aria-controls`, `tabindex` rotatiu, fletxes/Inici/Fi) i la paginació s'anuncia per `aria-live`.
+- L'estat es pot compartir a l'URL: `?dist=<clau>&cat=<general|masculina|femenina>`. Els enllaços antics `/resultats/#edicio-YYYY` redirigeixen a la pàgina de l'edició.
+- Els enllaços entre edicions fan servir `data-astro-prefetch` (estratègia `hover`, configurada a `astro.config.mjs`), així el canvi d'any és immediat sense fer servir una SPA.
+- `scripts/mides-resultats.mjs` s'executa dins de `npm run build` i fa fallar el build si l'índex supera 150 KB o una pàgina d'edició supera 600 KB.
 
 ## Imatges i estils
 

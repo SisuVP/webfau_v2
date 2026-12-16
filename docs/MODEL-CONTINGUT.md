@@ -39,6 +39,7 @@ Any de la cursa. La web agafa l'edició amb `estat == "actual"` per a home, prog
 Notes:
 
 - `nom` de `resultatsEvents` i `resultatsSnapshots` s'ha de correspondre amb la distància (`24 km`, `18 km`, `9 km`) perquè l'aparellament amb `recorreguts` funcioni.
+- Cada edició amb resultats genera la seva pròpia URL (`/resultats/AAAA/`); el `nom` de cada distància també dona la clau d'URL (`?dist=24km`). Si canvieu el nom a l'Studio, canvieu la clau d'URL d'aquella distància.
 - `estat` s'ha de gestionar amb un protocol clar (vegeu `docs/OPERACIONS.md`): només una edició hauria de ser `actual`.
 
 ---

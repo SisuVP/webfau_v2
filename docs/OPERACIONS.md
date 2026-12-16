@@ -71,6 +71,15 @@ Requisits:
 - Confirmació explícita abans d'executar-ho contra producció.
 - Cada execució puja un fitxer nou; pendent afegir neteja/retenció d'assets antics.
 
+## Resultats: mides i pressupost
+
+`npm run build` executa `astro build && node scripts/mides-resultats.mjs`. El build **falla** si:
+
+- `/resultats/` (índex) supera **150 KB** d'HTML;
+- qualsevol `/resultats/[any]/` supera **600 KB** d'HTML.
+
+Referència del build de desembre de 2026: índex 12 KB; edicions de 319 a 387 KB (35–42 KB amb gzip). Si una edició creix massa, revisar si s'estan duplicant categories al DOM: la general va a l'HTML i masculina/femenina es construeixen al client a partir del JSON incrustat.
+
 ## Cicle de vida d'una edició
 
 1. **Durant l'any:** l'edició en curs té `estat: "actual"`; la següent, `estat: "propera"`.

@@ -24,7 +24,7 @@ Part del contingut de Sanity (text alternatiu d'imatges, URLs d'iframes i d'enll
 
 ## Impact
 
-- `src/components/PortableText.astro`, `src/components/SponsorLogo.astro`, `src/pages/pagina/[slug].astro`, `src/pages/recorregut/[slug].astro`, `src/pages/resultats.astro`, `src/pages/index.astro`, nous components de façana.
+- `src/components/PortableText.astro`, `src/components/SponsorLogo.astro`, `src/pages/pagina/[slug].astro`, `src/pages/recorregut/[slug].astro`, `src/pages/resultats/*.astro`, `src/pages/index.astro`, nous components de façana.
 - Nou `src/lib/seguretat.ts` (escapament i validació d'URLs).
 - `public/_headers`.
 - `studio/schemas/*` per a contingut legal si es gestiona a Sanity (o pàgines estàtiques).

@@ -52,6 +52,23 @@ Vegeu `proposal.md` per a la motivació i `specs/resultats/spec.md` per als requ
 
 - Els redirects antics cap a `/resultats#edicio-YYYY` s'actualitzen a `/resultats/YYYY/` quan les pàgines existeixin (coordinar amb el change `migracio-domini-redirects`).
 
+### Prefetch i pressupost de mides (decisió del 16/12/2026)
+
+Es va valorar mantenir una sola pàgina amb càrrega sota demanda. Mesures reals del build anterior:
+
+| Opció | Pes per visita | DOM | Comentari |
+| :-- | --: | --: | :-- |
+| Una pàgina, tot al DOM (anterior) | 180 KB gzip | 31.247 nodes | 4 edicions a cada visita |
+| Una pàgina + JSON sota demanda | ~25 KB | ~500 nodes | Sense resultats a l'HTML: mal SEO i res sense JS |
+| **Una pàgina per any (tria)** | **35–42 KB gzip** | **~4.000–4.600 nodes** | General a l'HTML, masc/fem en JSON |
+| Una pàgina per any, tot en JSON | ~30 KB | mínim | Zero contingut indexable |
+
+Decisions:
+
+- Es manté **una pàgina per any**: és l'única opció que conserva els resultats a l'HTML (SEO i funcionament sense JS) amb un pes 4 vegades menor.
+- El cost d'un clic extra per triar edició es compensa amb **prefetch** (`data-astro-prefetch`, estratègia `hover`, activat a `astro.config.mjs`). No s'usa `ClientRouter` perquè requeriria migrar tots els scripts del lloc a `astro:page-load`.
+- Pressupost de mides verificat al build (`scripts/mides-resultats.mjs`): índex ≤ 150 KB, pàgina d'edició ≤ 600 KB.
+
 ## Risks / Trade-offs
 
 - [Dependència de JavaScript per a categories no actives] → mantenir la categoria general renderitzada en HTML o un `noscript` amb enllaços/iframe; els tests E2E cobreixen el camí amb JS.
