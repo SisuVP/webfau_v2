@@ -24,7 +24,7 @@ Les URLs provinents de Sanity que s'usen en enllaços o iframes SHALL validar-se
 - **WHEN** un document de Sanity conté `embedUrl` o `mapaEmbedUrl` amb un domini fora de la llista permesa o amb esquema `javascript:`
 - **THEN** la pàgina no renderitza l'iframe i el build registra un avís
 
-#### Scenario: URL vàlida de Wikiloc o Google Maps
+#### Scenario: URL vàlida de CronoCheck o Sportmaniacs
 
 - **WHEN** la URL és `https://` i pertany a la llista permesa
 - **THEN** l'embed es renderitza amb la façana corresponent
@@ -45,7 +45,7 @@ Els iframes SHALL incloure `sandbox` amb els permisos mínims necessaris, `refer
 
 ### Requirement: Façana click-to-load per a iframes de tercers
 
-Els iframes de tercers (Google Maps, Sportmaniacs, CronoCheck) SHALL carregar-se només després d'una acció explícita de l'usuari, mostrant prèviament una façana amb la informació i el botó per carregar-lo.
+Els iframes de tercers (Sportmaniacs, CronoCheck) SHALL carregar-se només després d'una acció explícita de l'usuari, mostrant prèviament una façana amb la informació i el botó per carregar-lo.
 
 #### Scenario: Càrrega inicial d'una pàgina amb embed
 
@@ -65,3 +65,12 @@ El mapa de cada recorregut SHALL renderitzar-se amb una llibreria pròpia (Leafl
 
 - **WHEN** el recorregut no té track GPX o el fitxer no es pot llegir
 - **THEN** la pàgina no incrusta cap iframe i ofereix un enllaç al mapa extern i el perfil d'imatge de Sanity
+
+### Requirement: Mapa de localitzacions propi
+
+El mapa de la pàgina de Localitzacions SHALL renderitzar-se amb Leaflet i teseles obertes de l'ICGC a partir dels punts del Google My Maps llegits en build, sense incrustar cap iframe ni fer peticions al navegador del visitant a `google.com`. Si no es poden obtenir els punts, SHALL mostrar-se la façana de l'iframe de Google Maps.
+
+#### Scenario: Localitzacions amb punts del My Maps
+
+- **WHEN** un usuari obre `/pagina/localitzacions/`
+- **THEN** el mapa es veu carregat amb els marcadors numerats i la seva llegenda, i el document no conté cap iframe ni fa peticions a Google

@@ -94,10 +94,16 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 - L'enllaç «Veure a Wikiloc» va a la capçalera de la secció, separat de l'atribució; el GPX es descarrega igualment.
 - El contenidor porta `isolate` perquè els panes de Leaflet (`z-index` 400–700) no tapin el header sticky; el selector i l'atribució són overlays propis amb `z-index` 900.
 
+### Mapa de localitzacions
+
+- `src/components/MapaPunts.astro` dibuixa el mapa de `/pagina/localitzacions/` amb el mateix `creaMapa()` de `src/lib/mapa.ts` (Leaflet + ICGC, selector Satèl·lit/Mapa).
+- Els punts surten del Google My Maps en build: `carregaPuntsMyMaps()` (`src/lib/localitzacions.ts`) descarrega el KML amb el `mid` de l'`embedUrl` i n'extreu nom i coordenades. Al navegador del visitant no hi ha iframe ni peticions a Google; només l'enllaç «Obre a Google Maps» a la capçalera.
+- Els marcadors són numerats, amb popup i una llegenda accessible a sota. Si el KML no es pot llegir, es mostra la façana de l'iframe de Google Maps.
+
 ### Façanes click-to-load
 
 - `src/components/FacanaEmbed.astro` mostra una targeta amb el botó accessible (`data-facana-boto`) i no posa cap `<iframe>` al DOM inicial. En clicar crea l'iframe amb `sandbox`, `referrerpolicy="strict-origin-when-cross-origin"`, `loading="lazy"` i `title`, i passa pels estats `inicial` → `carregant` → `carregat` (amb `role="status"`).
-- S'usa a `pagina/[slug].astro` (Google Maps a Localitzacions, CronoCheck a Inscripcions) i a `resultats/[any].astro` per a l'iframe legacy de Sportmaniacs. `mapaEmbedUrl` dels recorreguts ja no és un embed (vegeu «Mapa del recorregut»).
+- S'usa a `pagina/[slug].astro` quan hi ha un `embedUrl` que no és mapa propi (CronoCheck a Inscripcions) i a `resultats/[any].astro` per a l'iframe legacy de Sportmaniacs. Wikiloc i Google Maps ja no són iframes en les seves pàgines.
 - Si cal afegir un servei nou: afegir el domini a `DOMINIS_IFRAME_PERMESOS` de `src/lib/seguretat.ts` (i a la CSP quan s'activi).
 
 ## Imatges i estils

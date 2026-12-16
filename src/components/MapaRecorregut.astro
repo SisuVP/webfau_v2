@@ -95,26 +95,7 @@ const id = `mapa-${nom
 
 <script>
   import * as L from 'leaflet';
-
-  // Capes base de l'ICGC (Catalunya, CC-BY).
-  const TESELES = {
-    satelit: 'https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/orto/MON3857NW/{z}/{x}/{y}.png',
-    toponimia: 'https://tilemaps.icgc.cat/mapfactory/wmts/toponimia/CAT3857/{z}/{x}/{y}.png',
-    topografic: 'https://geoserveis.icgc.cat/icc_mapesmultibase/noutm/wmts/topo/GRID3857/{z}/{x}/{y}.jpeg',
-  };
-  const TARONJA = '#dd9933';
-  const NEGRE = '#0b100e';
-
-  type NomCapa = 'satelit' | 'topo';
-
-  const ESCAPES: Record<string, string> = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  };
-  const escapa = (text: string) => text.replace(/[&<>"']/g, (c) => ESCAPES[c] ?? c);
+  import { creaMapa, escapaHtml, NEGRE, TARONJA } from '../lib/mapa';
 
   type Coord = [number, number];
   type Avituallament = { lat: number; lon: number; etiqueta: string; km?: number };
@@ -125,33 +106,7 @@ const id = `mapa-${nom
     if (punts.length < 2) continue;
     el.dataset.llest = '1';
 
-    const mapa = L.map(el, {
-      scrollWheelZoom: true,
-      attributionControl: false,
-      minZoom: 10,
-      maxZoom: 18,
-    });
-
-    const tesela = (url: string) => L.tileLayer(url, { minZoom: 10, maxZoom: 18 });
-    // Satèl·lit = ortofoto ICGC + toponímia (noms de llocs) a sobre.
-    const capes: Record<NomCapa, L.Layer> = {
-      satelit: L.layerGroup([tesela(TESELES.satelit), tesela(TESELES.toponimia)]),
-      topo: tesela(TESELES.topografic),
-    };
-
-    const selector = el.closest('[data-mapa-contenidor]')?.querySelector<HTMLElement>('[role="group"]');
-    const botons = [...(selector?.querySelectorAll<HTMLButtonElement>('button[data-capa]') ?? [])];
-
-    let activa: NomCapa = 'satelit';
-    const tria = (nom: NomCapa) => {
-      if (nom === activa && mapa.hasLayer(capes[nom])) return;
-      mapa.removeLayer(capes[activa]);
-      activa = nom;
-      capes[nom].addTo(mapa);
-      for (const b of botons) b.setAttribute('aria-pressed', String(b.dataset.capa === nom));
-    };
-    capes[activa].addTo(mapa);
-    for (const b of botons) b.addEventListener('click', () => tria(b.dataset.capa as NomCapa));
+    const mapa = creaMapa(el);
 
     // Vora blanca sota la línia: el track es llegeix sobre qualsevol fons.
     const traca = L.polyline(punts, {
@@ -193,10 +148,8 @@ const id = `mapa-${nom
         fillOpacity: 1,
       })
         .addTo(mapa)
-        .bindPopup(`${escapa(a.etiqueta)}${a.km != null ? ` · km ${a.km}` : ''}`);
+        .bindPopup(`${escapaHtml(a.etiqueta)}${a.km != null ? ` · km ${a.km}` : ''}`);
     }
-
-    L.control.scale({ imperial: false, position: 'bottomleft', maxWidth: 120 }).addTo(mapa);
 
     mapa.fitBounds(traca.getBounds(), { padding: [24, 24] });
   }

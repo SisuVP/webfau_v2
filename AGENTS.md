@@ -49,6 +49,7 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `SponsorLogo.astro` — logo de patrocinador.
   - `Icona.astro` — icones SVG.
   - `MapaRecorregut.astro` — mapa Leaflet amb el GPX (satèl·lit/mapa ICGC).
+  - `MapaPunts.astro` — mapa Leaflet de Localitzacions amb els punts del My Maps.
   - `FacanaEmbed.astro` — façana click-to-load per als iframes de tercers.
 - `src/pages/`
   - `index.astro` — home: edició actual, recorreguts, sponsors, JSON-LD.
@@ -64,7 +65,9 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `resultats.ts` — descàrrega i normalització de classificacions de Sportmaniacs (en build).
   - `resultats-edicio.ts` — metadades d'edicions, cascada snapshot/API i dades compactes per al client.
   - `resultats-client.ts` — menú de distàncies, tabs, cerca, paginació i URL de la pàgina de resultats.
-  - `perfil.ts` — parser del GPX i generació del perfil d'elevació SVG (en build).
+  - `perfil.ts` — parser del GPX, perfil SVG i traça simplificada per al mapa (en build).
+  - `mapa.ts` — inicialització compartida de Leaflet + ICGC i selector de capa.
+  - `localitzacions.ts` — punts del Google My Maps de Localitzacions via KML (en build).
 - `src/styles/global.css` — estils globals i tokens Tailwind.
 - `studio/` — Studio de Sanity i **schemas actius** (`studio/schemas/`).
 - `sanity/schemas/index.ts` — còpia antiga del model; **no és la font de veritat**.

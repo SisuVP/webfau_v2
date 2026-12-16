@@ -78,8 +78,8 @@ Pàgines lliures (El Fau, Maçanet de Cabrenys, Localitzacions, Contacte, Palmar
 | :-- | :-- | :-- |
 | `titol` | string (obligatori) | Títol i capçalera |
 | `slug` | slug (source: titol) | URL `/pagina/[slug]/` |
-| `cos` | array `block` \| `image` | Contingut Portable Text |
-| `embedUrl` | url | Iframe opcional amb façana click-to-load (Google Maps, CronoCheck, vídeo…) |
+| `cos` | array `block` \| `image` | Contingut Portable Text (la marca «code» no es fa servir i es renderitza com a text normal) |
+| `embedUrl` | url | A Localitzacions, font del mapa propi (KML del My Maps en build) i de l'enllaç «Obre a Google Maps»; a la resta, iframe opcional amb façana click-to-load |
 | `mostraAlMenu` | boolean (initial: true) | Si true, apareix al menú/footer (`paginesMenu`) |
 | `ordre` | number | Ordre al menú |
 

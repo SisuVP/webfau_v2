@@ -43,11 +43,17 @@ Vegeu `proposal.md` i els specs `seguretat-contingut`, `capcaleres-seguretat` i 
 - **Conseqüències**: el mapa requereix JavaScript; amb `<noscript>` s'ofereix el GPX i l'enllaç a Wikiloc. Si un recorregut no té GPX no s'incrusta res: es mostra un enllaç al mapa extern. `mapaEmbedUrl` deixa de ser una URL d'iframe i passa a ser un enllaç extern (es manté la validació d'esquema https).
 - **Alternatives descartades**: imatge de mapa generada en build (més lleugera però sense zoom) i façana damunt de Wikiloc (manté les 17 connexions després del clic).
 
+### Mapa de localitzacions propi
+
+- El Google My Maps de Localitzacions s'obre en build (`src/lib/localitzacions.ts`): es descarrega el seu KML amb el mateix `mid` de l'`embedUrl` i s'extreuen els placemarks (nom i coordenades).
+- `MapaPunts.astro` els dibuixa amb `creaMapa()` (`src/lib/mapa.ts`, compartit amb el mapa dels recorreguts): Leaflet + ICGC, selector Satèl·lit/Mapa, marcadors numerats amb popup i llegenda accessible. El visitant no rep cap petició a Google i no ha de clicar cap botó.
+- L'enllaç «Obre a Google Maps» queda a la capçalera de la secció. Si el KML falla en build, es cau a `FacanaEmbed`.
+
 ### Façana click-to-load
 
-- Nou component `FacanaEmbed.astro` (o similar) amb props `url`, `titol`, `text`, `origen`, `sandbox`.
-- Renderitza un contenidor/imatge/booking amb un botó; només en fer clic crea l'iframe amb `sandbox`, `referrerpolicy="strict-origin-when-cross-origin"`, `loading="lazy"` i `title`.
-- Aplicar a Google Maps (`pagina`), Sportmaniacs/iframe de resultats i CronoCheck (inscripcions). Wikiloc ja no és un iframe.
+- Component `FacanaEmbed.astro` amb props `url`, `titol`, `text`, `origen`, `accio`, `alcada` i `sandbox`.
+- Renderitza una targeta amb el botó accessible; només en fer clic crea l'iframe amb `sandbox`, `referrerpolicy="strict-origin-when-cross-origin"`, `loading="lazy"` i `title`, i gestiona els estats `inicial` → `carregant` → `carregat`.
+- S'aplica a l'iframe legacy de Sportmaniacs (`resultats/[any].astro`) i a CronoCheck (`pagina/inscripcions`); Google Maps de Localitzacions ja no és un iframe i Wikiloc tampoc.
 - Benefici de rendiment i privacitat; el detall de `resultats` i `inscripcions` es coordina amb els altres changes.
 
 ### Capçaleres i CSP

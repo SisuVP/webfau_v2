@@ -16,6 +16,12 @@ const { value = [] } = Astro.props;
 
 const html = toHTML(value, {
   components: {
+    marks: {
+      // En aquesta web no fem servir codi inline als textos de Sanity. Una
+      // marca «code» accidental (p. ex. a Localitzacions) feia el paràgraf
+      // sortir en monoespaiat, diferent de la resta. Es renderitza com a text.
+      code: ({ text }) => escapaAtribut(text),
+    },
     types: {
       image: ({ value }: { value?: ImatgeBlok }) => {
         if (!value?.asset) return '';

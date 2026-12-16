@@ -1,0 +1,127 @@
+---
+// Mapa de punts d'interès (Localitzacions) amb el mateix Leaflet + ICGC que
+// els recorreguts. Els punts surten del KML del Google My Maps en build
+// (`src/lib/localitzacions.ts`): el visitant no rep cap petició a Google i
+// no ha de clicar cap botó per veure el mapa.
+import 'leaflet/dist/leaflet.css';
+import type { PuntLocalitzacio } from '../lib/localitzacions';
+
+interface Props {
+  nom: string;
+  punts: PuntLocalitzacio[];
+}
+
+const { nom, punts } = Astro.props;
+
+const id = `mapa-${nom
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/(^-|-$)/g, '')}`;
+---
+
+<div class="mt-4" data-mapa-punts-contenidor>
+  <div
+    class="relative isolate overflow-hidden rounded-xl border border-stone-200 bg-stone-200 shadow-sm"
+    data-mapa-contenidor
+  >
+    <div
+      id={id}
+      class="isolate h-[400px] w-full md:h-[480px]"
+      data-mapa-punts
+      tabindex="0"
+      data-punts={JSON.stringify(punts)}
+      role="region"
+      aria-label={`Mapa de ${nom}`}
+    >
+    </div>
+
+    <div
+      class="absolute right-3 top-3 z-[900] inline-flex items-center gap-0.5 rounded-full border border-white/70 bg-white/85 p-1 shadow-lg shadow-black/10 backdrop-blur-md"
+      role="group"
+      aria-label="Capa base del mapa"
+    >
+      <button
+        type="button"
+        data-capa="topo"
+        aria-pressed="false"
+        class="rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide text-stone-700 transition hover:bg-stone-900/5 hover:text-stone-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fau-500 aria-pressed:bg-night-950 aria-pressed:text-white aria-pressed:shadow-sm aria-pressed:hover:bg-night-950 aria-pressed:hover:text-white"
+      >
+        Mapa
+      </button>
+      <button
+        type="button"
+        data-capa="satelit"
+        aria-pressed="true"
+        class="rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide text-stone-700 transition hover:bg-stone-900/5 hover:text-stone-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fau-500 aria-pressed:bg-night-950 aria-pressed:text-white aria-pressed:shadow-sm aria-pressed:hover:bg-night-950 aria-pressed:hover:text-white"
+      >
+        Satèl·lit
+      </button>
+    </div>
+
+    <a
+      href="https://www.icgc.cat/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="absolute bottom-2 right-2 z-[900] rounded-full bg-white/85 px-2.5 py-1 text-[11px] font-medium leading-none text-stone-700 shadow-sm backdrop-blur-md transition hover:bg-white hover:text-stone-950"
+    >
+      © ICGC
+    </a>
+  </div>
+
+  <ol class="mt-3 grid gap-2 sm:grid-cols-2">
+    {punts.map((p, i) => (
+      <li class="flex items-center gap-2 text-sm text-stone-700">
+        <span
+          class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-white bg-night-950 text-xs font-bold text-fau-400 shadow-sm"
+          aria-hidden="true">{i + 1}</span
+        >
+        {p.nom}
+      </li>
+    ))}
+  </ol>
+</div>
+
+<noscript>
+  <p class="mt-2 rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-700">
+    El mapa interactiu necessita JavaScript. Pots obrir les localitzacions a Google Maps des de l'enllaç de la capçalera.
+  </p>
+</noscript>
+
+<script>
+  import * as L from 'leaflet';
+  import { creaMapa, escapaHtml } from '../lib/mapa';
+
+  type Punt = { nom: string; lat: number; lon: number };
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-mapa-punts]')) {
+    if (el.dataset.llest === '1') continue;
+    const punts = JSON.parse(el.dataset.punts || '[]') as Punt[];
+    if (!punts.length) continue;
+    el.dataset.llest = '1';
+
+    const mapa = creaMapa(el);
+    const limits: [number, number][] = [];
+
+    punts.forEach((p, i) => {
+      limits.push([p.lat, p.lon]);
+      const icona = L.divIcon({
+        className: 'mapa-num-icon',
+        html: `<span class="mapa-num">${i + 1}</span>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14],
+      });
+      L.marker([p.lat, p.lon], { icon: icona, title: p.nom, alt: p.nom })
+        .addTo(mapa)
+        .bindPopup(escapaHtml(p.nom));
+    });
+
+    if (limits.length === 1) {
+      mapa.setView(limits[0], 15);
+    } else {
+      mapa.fitBounds(L.latLngBounds(limits), { padding: [40, 40], maxZoom: 16 });
+    }
+  }
+</script>
