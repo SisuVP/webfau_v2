@@ -308,7 +308,7 @@ Rang de les edicions amb dades (2023–2026): 357–386 KB crus, 38,9–42,0 KB 
 ### Troballes i decisió
 
 1. **`/resultats/`**: 2,4 MB d'HTML i 31.000 nodes del DOM. **Fet** amb el change `resultats-per-edicio` (#1): índex de 2,2 KB brotli i 24,5–26,5 KB per edició.
-2. **Iframe de Wikiloc**: 29 peticions de tercers en 17 dominis (Facebook, Pinterest, Spotify, Reddit, OpenAI…) en una pàgina que només en fa 10 de pròpies. És el motiu més fort per a la façana click-to-load (#16) i afecta privacitat (#19). **Pendent; prioritzat just després de resultats.**
+2. **Iframe de Wikiloc**: 29 peticions de tercers en 17 dominis (Facebook, Pinterest, Spotify, Reddit, OpenAI…) en una pàgina que només en fa 10 de pròpies. **Fet** (#16/#19) amb un mapa propi: Leaflet + teseles topogràfiques de l'ICGC dibuixat a partir del GPX de Sanity, carregat a l'inici (sense façana). Passa d'1 iframe i 17 dominis a **0 iframes i 1 sol domini de tercers** (`geoserveis.icgc.cat`, 12 teseles ~350 KB amb cache de 3 dies); Wikiloc queda només com a enllaç. Mesurat al preview local: 24 peticions, 2 dominis, 0 errors de consola. Vegeu `openspec/changes/seguretat-cms-capcaleres/design.md`.
 3. **`/imatges/`**: 841 KB de miniatures de galeria. Optimitzar mides i `srcset` (#13/#14). **Pendent.**
 4. **Beacon de Cloudflare Insights**: no es carrega al preview (16 → 14 peticions a la home); sembla que `PUBLIC_CF_BEACON_TOKEN` només està definit a Production. Revisar les variables d'entorn de Preview a Cloudflare Pages. **Operatiu; pendent de confirmació.**
 5. **SEO**: cap error ni regressió. El preview afegeix `og:image` a totes les pàgines (5/5 etiquetes OG) i `X-Robots-Tag: noindex` automàtic a `*.pages.dev`. La resta de pendents són els ja llistats (#8, #9, #12).

@@ -4,6 +4,7 @@
 // imatge `perfil` del Sanity com a fallback.
 
 export type PuntPerfil = { km: number; ele: number };
+export type PuntTraca = { lat: number; lon: number; km: number; ele: number };
 export type MarcadorPerfil = { km: number; etiqueta: string };
 
 const W = 1200;
@@ -31,13 +32,16 @@ function extreuAtribut(attrs: string, nom: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
-/** Descarrega el GPX i retorna punts {km acumulats, elevació}. Null si falla. */
-export async function carregaPerfil(gpxUrl: string): Promise<PuntPerfil[] | null> {
+/**
+ * Descarrega el GPX i retorna els punts complets (lat, lon, km i elevació).
+ * És la font única del perfil i del mapa: la pàgina el crida una sola vegada.
+ */
+export async function carregaTraca(gpxUrl: string): Promise<PuntTraca[] | null> {
   try {
     const res = await fetch(gpxUrl);
     if (!res.ok) return null;
     const xml = await res.text();
-    const punts: PuntPerfil[] = [];
+    const punts: PuntTraca[] = [];
     let km = 0;
     let prev: { lat: number; lon: number } | null = null;
     // Per <trkpt> (tolera ordre d'atributs i segments múltiples)
@@ -50,12 +54,95 @@ export async function carregaPerfil(gpxUrl: string): Promise<PuntPerfil[] | null
       if (lat == null || lon == null || !eleM) continue;
       if (prev) km += haversineKm(prev.lat, prev.lon, lat, lon);
       prev = { lat, lon };
-      punts.push({ km, ele: Number(eleM[1]) });
+      punts.push({ lat, lon, km, ele: Number(eleM[1]) });
     }
     return punts.length > 10 ? punts : null;
   } catch {
     return null;
   }
+}
+
+/** Descarrega el GPX i retorna punts {km acumulats, elevació}. Null si falla. */
+export async function carregaPerfil(gpxUrl: string): Promise<PuntPerfil[] | null> {
+  const traca = await carregaTraca(gpxUrl);
+  return traca ? traca.map(({ km, ele }) => ({ km, ele })) : null;
+}
+
+/** Arrodoneix a 5 decimals (~1 m) per no inflar el JSON del mapa. */
+function arrodoneix(n: number): number {
+  return Math.round(n * 1e5) / 1e5;
+}
+
+/**
+ * Simplifica la traça amb Douglas-Peucker sobre coordenades projectades en
+ * metres. Un track de 10.000 punts queda en uns centenars sense que es noti
+ * a la línia del mapa.
+ */
+export function simplificaTraca(punts: PuntTraca[], toleranciaM = 5): [number, number][] {
+  if (punts.length <= 2) return punts.map((p) => [arrodoneix(p.lat), arrodoneix(p.lon)]);
+
+  const mx = 111320 * Math.cos((punts[0].lat * Math.PI) / 180);
+  const my = 110540;
+  const xy = punts.map((p) => ({ x: p.lon * mx, y: p.lat * my }));
+
+  const n = xy.length;
+  const mante = new Uint8Array(n);
+  mante[0] = 1;
+  mante[n - 1] = 1;
+
+  const pila: [number, number][] = [[0, n - 1]];
+  while (pila.length) {
+    const [a, b] = pila.pop() as [number, number];
+    const A = xy[a];
+    const B = xy[b];
+    const dx = B.x - A.x;
+    const dy = B.y - A.y;
+    const llarg2 = dx * dx + dy * dy;
+    let maxDist = -1;
+    let idx = -1;
+    for (let i = a + 1; i < b; i++) {
+      const P = xy[i];
+      let dist: number;
+      if (llarg2 === 0) {
+        dist = Math.hypot(P.x - A.x, P.y - A.y);
+      } else {
+        const t = Math.max(0, Math.min(1, ((P.x - A.x) * dx + (P.y - A.y) * dy) / llarg2));
+        dist = Math.hypot(P.x - (A.x + t * dx), P.y - (A.y + t * dy));
+      }
+      if (dist > maxDist) {
+        maxDist = dist;
+        idx = i;
+      }
+    }
+    if (idx !== -1 && maxDist > toleranciaM) {
+      mante[idx] = 1;
+      pila.push([a, idx], [idx, b]);
+    }
+  }
+
+  const sortida: [number, number][] = [];
+  for (let i = 0; i < n; i++) {
+    if (mante[i]) sortida.push([arrodoneix(punts[i].lat), arrodoneix(punts[i].lon)]);
+  }
+  return sortida;
+}
+
+/** Coordenada (interpolada) al quilòmetre indicat del track. */
+export function puntAKm(punts: PuntTraca[], km: number): { lat: number; lon: number } | null {
+  if (!punts.length) return null;
+  const primer = punts[0];
+  const ultim = punts[punts.length - 1];
+  if (km <= primer.km) return { lat: primer.lat, lon: primer.lon };
+  if (km >= ultim.km) return { lat: ultim.lat, lon: ultim.lon };
+  for (let i = 1; i < punts.length; i++) {
+    if (punts[i].km >= km) {
+      const a = punts[i - 1];
+      const b = punts[i];
+      const t = b.km === a.km ? 0 : (km - a.km) / (b.km - a.km);
+      return { lat: a.lat + t * (b.lat - a.lat), lon: a.lon + t * (b.lon - a.lon) };
+    }
+  }
+  return { lat: ultim.lat, lon: ultim.lon };
 }
 
 /** Suavitzat per mitjana mòbil: l'elevació GPS ve amb soroll. */

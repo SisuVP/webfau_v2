@@ -44,8 +44,9 @@ export function urlExternaSegura(valor: unknown, context = ''): string | null {
 
 // Dominis permesos per incrustar contingut de tercers en un iframe.
 // Per afegir-ne un, actualitzar també la CSP (vegeu docs/ARQUITECTURA.md).
+// Wikiloc ja no hi és: el mapa del recorregut es dibuixa amb el GPX
+// (`src/components/MapaRecorregut.astro`) i només se n'ofereix l'enllaç.
 const DOMINIS_IFRAME_PERMESOS = [
-  'wikiloc.com',
   'google.com',
   'sportmaniacs.com',
   'cronocheck.com',

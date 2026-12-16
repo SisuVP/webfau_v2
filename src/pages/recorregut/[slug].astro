@@ -5,9 +5,10 @@ import Footer from '../../components/Footer.astro';
 import PortableText from '../../components/PortableText.astro';
 import Icona from '../../components/Icona.astro';
 import Imatge from '../../components/Imatge.astro';
+import MapaRecorregut from '../../components/MapaRecorregut.astro';
 import { sanity, queries, type Blocs } from '../../lib/sanity';
-import { carregaPerfil, generaSvgPerfil } from '../../lib/perfil';
-import { SANDBOX_IFRAME, urlExternaSegura, urlIframePermesa } from '../../lib/seguretat';
+import { carregaTraca, generaSvgPerfil, puntAKm, simplificaTraca } from '../../lib/perfil';
+import { urlExternaSegura } from '../../lib/seguretat';
 import { siteUrl } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -48,16 +49,27 @@ if (!r) {
   return Astro.redirect('/');
 }
 
-// Perfil SVG generat del GPX en build (fallback: imatge `perfil` del Sanity).
-// Tot plegat dins try/catch implícit: carregaPerfil retorna null si falla.
+// Perfil SVG i mapa a partir del mateix GPX (una sola descàrrega en build).
+// Tot plegat dins try/catch implícit: carregaTraca retorna null si falla.
 const marcadorsPerfil = (r.avituallaments ?? [])
   .filter((a) => typeof a.km === 'number' && a.punt)
   .map((a) => ({ km: a.km as number, etiqueta: a.punt as string }));
-const puntsPerfil = r.trackGpxUrl ? await carregaPerfil(r.trackGpxUrl) : null;
+const traca = r.trackGpxUrl ? await carregaTraca(r.trackGpxUrl) : null;
 const perfilSvg =
-  puntsPerfil && puntsPerfil.length > 10
-    ? generaSvgPerfil(puntsPerfil, { nom: r.nom, marcadors: marcadorsPerfil })
-    : null;
+  traca && traca.length > 10 ? generaSvgPerfil(traca, { nom: r.nom, marcadors: marcadorsPerfil }) : null;
+
+// Punts simplificats per al mapa (Douglas-Peucker, ~5 m) i coordenades dels
+// avituallaments interpolades pel quilòmetre.
+const puntsMapa = traca ? simplificaTraca(traca) : [];
+const marcadorsMapa = traca
+  ? (r.avituallaments ?? [])
+      .filter((a) => typeof a.km === 'number' && a.punt)
+      .map((a) => {
+        const p = puntAKm(traca, a.km as number);
+        return p ? { lat: p.lat, lon: p.lon, etiqueta: a.punt as string, km: a.km } : null;
+      })
+      .filter((m): m is { lat: number; lon: number; etiqueta: string; km: number } => m !== null)
+  : [];
 
 // Enllaç de descàrrega del GPX: el CDN de Sanity accepta `?dl=` per forçar
 // el nom de fitxer net i el `download` cobreix navegadors que ho respecten.
@@ -73,7 +85,7 @@ if (gpxSegur) {
     urlGpx = null;
   }
 }
-const mapaSegur = urlIframePermesa(r.mapaEmbedUrl, `mapa ${r.nom}`);
+const enllacWikiloc = urlExternaSegura(r.mapaEmbedUrl, `mapa ${r.nom}`);
 
 const fitxa: [string, string][] = [
   ['Distància', r.distanciaKm != null ? `${r.distanciaKm} km` : '—'],
@@ -208,22 +220,31 @@ const jsonLdRec = {
       </section>
     )}
 
-    {mapaSegur && (
+    {(puntsMapa.length > 1 || enllacWikiloc) && (
       <section class="mt-6">
         <h2 class="font-display text-xl font-bold uppercase tracking-wide">Recorregut</h2>
-        <div class="mt-4 overflow-hidden rounded-lg border border-stone-200">
-          <iframe
-            src={mapaSegur}
-            width="100%"
-            height="480"
-            style="border:0"
-            loading="lazy"
-            sandbox={SANDBOX_IFRAME}
-            referrerpolicy="strict-origin-when-cross-origin"
-            title={`Mapa ${r.nom}`}
+        {puntsMapa.length > 1 ? (
+          <MapaRecorregut
+            nom={r.nom}
+            punts={puntsMapa}
+            avituallaments={marcadorsMapa}
+            enllac={enllacWikiloc}
           />
-        </div>
-        <p class="mt-1 text-right text-xs text-stone-600">Powered by Wikiloc</p>
+        ) : (
+          <div class="mt-4 rounded-lg border border-stone-200 bg-white p-6">
+            <p class="text-sm text-stone-700">
+              Aquest recorregut encara no té el track publicat. El mapa complet el trobaràs a Wikiloc.
+            </p>
+            <a
+              href={enllacWikiloc as string}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-display mt-4 inline-flex items-center gap-2 rounded-full border border-night-950 px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-night-950 transition hover:bg-night-950 hover:text-white"
+            >
+              <Icona nom="pin" class="h-4 w-4" /> Veure el mapa a Wikiloc
+            </a>
+          </div>
+        )}
       </section>
     )}
 

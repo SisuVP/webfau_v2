@@ -35,11 +35,19 @@ Vegeu `proposal.md` i els specs `seguretat-contingut`, `capcaleres-seguretat` i 
 - `PortableText.astro` ha d'escapar tot valor abans d'interpolar-lo o passar-lo per l'escape del renderer; les imatges es generen amb `urlFor` i atributs controlats.
 - En URLs invàlides: no renderitzar l'element i fer `console.warn` al build; opcionalment fallar en mode estricte.
 
+### Mapa propi del recorregut en lloc de l'iframe de Wikiloc
+
+- **Problema**: l'iframe de Wikiloc a `recorregut/[slug].astro` afegeix 29 peticions en 17 dominis (el seu JS, estils, teseles i píxels) i no es pot limitar des de fora: `sandbox` sense `allow-scripts` el trenca i `loading="lazy"` només ajorna la càrrega.
+- **Decisió**: deixar de fer servir l'iframe i dibuixar el mapa nosaltres amb **Leaflet** (BSD, ~45 KB gzip) i les **teseles topogràfiques obertes de l'ICGC** (`geoserveis.icgc.cat`, atribució «© ICGC»). El track surt del **GPX que ja es descarrega en build** per al perfil d'elevació, així que no cal cap dada nova ni cap pas d'edició.
+- **Per què**: el mapa es veu des del primer moment (com a `matxos.cat`), passa d'1 iframe a 1 domini de tercers, desapareixen les cookies d'enquestes/píxels de Wikiloc, i podem estilitzar el track amb la marca (taronja, sortida/arribada, avituallaments amb km de Sanity).
+- **Conseqüències**: el mapa requereix JavaScript; amb `<noscript>` s'ofereix el GPX i l'enllaç a Wikiloc. Si un recorregut no té GPX no s'incrusta res: es mostra un enllaç al mapa extern. `mapaEmbedUrl` deixa de ser una URL d'iframe i passa a ser un enllaç extern (es manté la validació d'esquema https).
+- **Alternatives descartades**: imatge de mapa generada en build (més lleugera però sense zoom) i façana damunt de Wikiloc (manté les 17 connexions després del clic).
+
 ### Façana click-to-load
 
 - Nou component `FacanaEmbed.astro` (o similar) amb props `url`, `titol`, `text`, `origen`, `sandbox`.
 - Renderitza un contenidor/imatge/booking amb un botó; només en fer clic crea l'iframe amb `sandbox`, `referrerpolicy="strict-origin-when-cross-origin"`, `loading="lazy"` i `title`.
-- Aplicar a Wikiloc (recorregut), Google Maps (`pagina`), Sportmaniacs/iframe de resultats i CronoCheck (inscripcions).
+- Aplicar a Google Maps (`pagina`), Sportmaniacs/iframe de resultats i CronoCheck (inscripcions). Wikiloc ja no és un iframe.
 - Benefici de rendiment i privacitat; el detall de `resultats` i `inscripcions` es coordina amb els altres changes.
 
 ### Capçaleres i CSP

@@ -20,7 +20,7 @@ test('home amb recorreguts i navegació', async ({ page }) => {
   await links24.first().click();
   await expect(page.getByRole('heading', { name: /cursa del fau 24 km/i })).toBeVisible();
   await expect(page.getByText(/fitxa tècnica/i)).toBeVisible();
-  await expect(page.locator('iframe[title^="Mapa"]')).toBeVisible();
+  await expect(page.locator('[data-mapa]')).toBeVisible();
   await expect(page.getByRole('heading', { name: /perfil/i })).toBeVisible();
   const gpx = page.getByRole('link', { name: /descarrega el track \(gpx\)/i });
   await expect(gpx).toBeVisible();

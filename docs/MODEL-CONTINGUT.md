@@ -59,12 +59,12 @@ Distància/recorregut de la cursa.
 | `horaSortida` | string | Fitxa; pendent d'usar al JSON-LD `subEvent` |
 | `tempsMaxim` | string | Fitxa |
 | `alcadaMin` / `alcadaMax` | number (m) | Fitxa |
-| `avituallaments` | array `{ punt, km }` | Marcadors del perfil SVG i taula de fitxa |
+| `avituallaments` | array `{ punt, km }` | Marcadors del perfil SVG, del mapa (interpolats pel km) i taula de fitxa |
 | `talls` | array `{ punt, horaLimit }` | Fitxa |
-| `mapaEmbedUrl` | url | Iframe de Wikiloc |
+| `mapaEmbedUrl` | url | Enllaç «Veure'l a Wikiloc» i fallback si no hi ha GPX (ja no s'incrusta com a iframe) |
 | `perfil` | image | Fallback si no es pot generar el perfil SVG del GPX |
 | `puntSortida` | string | Fitxa |
-| `trackGpx` | file (`.gpx`) | Genera el perfil SVG en build; **encara no s'ofereix com a descàrrega** |
+| `trackGpx` | file (`.gpx`) | Genera el perfil SVG i el mapa en build i s'ofereix com a descàrrega |
 | `imatge` | image (hotspot) | Portada de targeta/fitxa i fallback del hero |
 | `descripcio` | array `block` \| `image` | Cos de la fitxa (Portable Text) |
 

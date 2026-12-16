@@ -10,10 +10,11 @@ test('escapament d’atributs i validació d’URLs', () => {
   expect(urlExternaSegura('data:text/html,hola')).toBeNull();
   expect(urlExternaSegura('/ruta-relativa')).toBeNull();
 
-  expect(urlIframePermesa('https://es.wikiloc.com/wikiloc/spatialArtifacts.do?id=1')).toContain('wikiloc.com');
   expect(urlIframePermesa('https://www.google.com/maps/d/u/0/embed?mid=1')).toContain('google.com');
   expect(urlIframePermesa('https://cronocheck.com/fau2026/form')).toContain('cronocheck.com');
-  expect(urlIframePermesa('http://es.wikiloc.com/wikiloc/spatialArtifacts.do?id=1')).toBeNull();
+  // Wikiloc ja no s'incrusta: el mapa del recorregut surt del GPX.
+  expect(urlIframePermesa('https://es.wikiloc.com/wikiloc/spatialArtifacts.do?id=1')).toBeNull();
+  expect(urlIframePermesa('http://www.google.com/maps/embed')).toBeNull();
   expect(urlIframePermesa('https://example.com/embed')).toBeNull();
   expect(urlIframePermesa('javascript:alert(1)')).toBeNull();
 });

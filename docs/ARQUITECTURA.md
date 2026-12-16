@@ -27,7 +27,7 @@ Editors → Sanity (producció)
       npm run build (Astro)
         ├─ queries GROQ (src/lib/sanity.ts, useCdn: false)
         ├─ Sportmaniacs API / snapshots JSON → src/lib/resultats-edicio.ts
-        ├─ GPX de Sanity → perfil SVG (src/lib/perfil.ts)
+        ├─ GPX de Sanity → perfil SVG i traça del mapa (src/lib/perfil.ts)
         └─ imatges de Sanity optimitzades en build (sharp)
               │
               ▼
@@ -46,7 +46,7 @@ Conseqüències pràctiques:
 | Ruta | Fitxer | Contingut |
 | :-- | :-- | :-- |
 | `/` | `src/pages/index.astro` | Home: edició actual, recorreguts, patrocinadors, JSON-LD |
-| `/recorregut/[slug]/` | `src/pages/recorregut/[slug].astro` | Fitxa tècnica, perfil SVG des del GPX, avituallaments, talls, mapa Wikiloc |
+| `/recorregut/[slug]/` | `src/pages/recorregut/[slug].astro` | Fitxa tècnica, perfil SVG i mapa propi des del GPX, avituallaments, talls |
 | `/pagina/[slug]/` | `src/pages/pagina/[slug].astro` | Pàgines lliures de Sanity (portable text + embed opcional) |
 | `/resultats/` | `src/pages/resultats/index.astro` | Índex d'edicions amb enllaços (sense taules) |
 | `/resultats/[any]/` | `src/pages/resultats/[any].astro` | Classificacions d'una edició per distància i categoria |
@@ -63,7 +63,7 @@ Totes les rutes són estàtiques; `recorregut/[slug]`, `pagina/[slug]` i `result
 - **`src/lib/resultats.ts`**: descarrega pàgines de `https://sportmaniacs.com/ca/api/rankings`, normalitza files i retorna `Classificacio` (general, masculina, femenina). Retorna `null` si l'API falla per deixar pas al fallback.
 - **`src/lib/resultats-edicio.ts`**: carrega les edicions (metadades) i, per a una edició, resol les taules amb la cascada snapshot → API. També serialitza les dades compactes que rep el client.
 - **`src/lib/resultats-client.ts`**: comportament al navegador de la pàgina d'edició (menú de distàncies, tabs accessibles, cerca, paginació i estat a l'URL).
-- **`src/lib/perfil.ts`**: descarrega el GPX del recorregut, calcula distància acumulada i elevació, suavitza i genera un SVG inline. Si falla, es fa servir la imatge `perfil` de Sanity.
+- **`src/lib/perfil.ts`**: descarrega el GPX del recorregut una sola vegada, calcula distància acumulada i elevació, suavitza i genera un SVG inline; també simplifica la traça (Douglas-Peucker) per al mapa i interpola coordenades per quilòmetre. Si falla, es fa servir la imatge `perfil` de Sanity.
 
 ## Resultats: ordre de preferència
 
@@ -84,6 +84,14 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 - Els enllaços entre edicions fan servir `data-astro-prefetch` (estratègia `hover`, configurada a `astro.config.mjs`), així el canvi d'any és immediat sense fer servir una SPA.
 - `scripts/mides-resultats.mjs` s'executa dins de `npm run build` i fa fallar el build si l'índex supera 150 KB o una pàgina d'edició supera 600 KB.
 
+### Mapa del recorregut
+
+- `src/components/MapaRecorregut.astro` dibuixa el track amb **Leaflet** (autoallotjat via npm) i teseles topogràfiques obertes de l'**ICGC** (`geoserveis.icgc.cat`, atribució «© ICGC»). El mapa es crea a l'inici, sense façana ni clic previ.
+- Els punts surten del mateix GPX que el perfil: `carregaTraca` + `simplificaTraca` (uns 500 punts en 24 km, ~9 KB dins l'HTML) i `puntAKm` situa els avituallaments pel quilòmetre.
+- Un sol domini de tercers i cap cookie. Les teseles es cachegen 3 dies (`Cache-Control: max-age=259200`), així que les visites repetides no les tornen a baixar.
+- Si el recorregut no té GPX no s'incrusta res: s'ofereix l'enllaç a Wikiloc (`mapaEmbedUrl`, que ja no és una URL d'iframe).
+- El contenidor porta `isolate` perquè els panes de Leaflet (`z-index` 400–700) no tapin el header sticky.
+
 ## Imatges i estils
 
 - Imatges remotes de `cdn.sanity.io` permeses a `astro.config.mjs` (`image.domains`).
@@ -96,7 +104,7 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 - `Layout.astro` concentra `<title>`, `description`, canonical, Open Graph, Twitter, JSON-LD i beacon de Cloudflare (`PUBLIC_CF_BEACON_TOKEN`, opcional). Si una pàgina no indica `image`, fa servir `/og-default.jpg`.
 - `astro.config.mjs` defineix `site: 'https://cursadelfau.org'`, `trailingSlash: 'always'` (totes les rutes públiques amb barra final) i la integració `@astrojs/sitemap`.
 - `src/lib/site.ts` és la font única per construir URLs absolutes a partir d'`Astro.site`.
-- `src/lib/seguretat.ts` valida URLs de Sanity (enllaços `http(s)` i iframes `https` amb allowlist de dominis) i escapa atributs com l'`alt` de Portable Text.
+- `src/lib/seguretat.ts` valida URLs de Sanity (enllaços `http(s)` i iframes `https` amb allowlist de dominis) i escapa atributs com l'`alt` de Portable Text. Wikiloc no és a l'allowlist: el mapa es dibuixa al propi lloc.
 - `public/robots.txt` apunta al sitemap de producció.
 - `public/_headers` defineix capçaleres de seguretat bàsiques i cache immutable per a `/_astro/*`. La CSP s'exclou deliberadament fins a provar-la a test.
 - `docs/redirects-migracio.txt` és l'esborrany de redirects de la web antiga; **no està actiu** fins que es copiï a `public/_redirects`.

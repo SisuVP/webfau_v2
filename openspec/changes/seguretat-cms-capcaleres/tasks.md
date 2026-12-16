@@ -7,11 +7,14 @@
 - [x] 1.3 Validar `embedUrl`, `mapaEmbedUrl`, `resultatsEmbed` i URLs de sponsors a les pàgines i components corresponents, amb avís de build si són invàlides
 - [x] 1.4 Revisar tots els iframes i enllaços externs i afegir `sandbox`, `referrerpolicy`, `loading="lazy"`, `title` i `rel="noopener noreferrer"` de forma consistent
 
-## 2. Façana click-to-load
+## 2. Mapa propi i façana click-to-load
 
-- [ ] 2.1 Crear el component de façana reutilitzable amb botó accessible i estat carregat i verificar que el DOM inicial no conté l'iframe
-- [ ] 2.2 Aplicar la façana a Wikiloc (`recorregut/[slug].astro`), Google Maps (`pagina/[slug].astro`) i als embeds de resultats i inscripcions, verificant que cada embed funciona després del clic
-- [ ] 2.3 Afegir un test E2E que comprovi que l'iframe no existeix fins al clic a `/recorregut/cursa-del-fau-24-km/` i que després del clic es carrega
+- [x] 2.1 Ampliar `src/lib/perfil.ts` amb `carregaTraca`, `simplificaTraca` i `puntAKm` per reutilitzar el GPX del perfil al mapa, sense descarregar-lo dues vegades
+- [x] 2.2 Crear `src/components/MapaRecorregut.astro`: Leaflet amb teseles topogràfiques de l'ICGC, track, sortida/arribada i avituallaments, carregat a l'inici (sense façana) i amb atribució visible
+- [x] 2.3 Substituir l'iframe de Wikiloc a `recorregut/[slug].astro` pel mapa propi; deixar Wikiloc com a enllaç extern i documentar que `mapaEmbedUrl` passa a ser un enllaç, no un embed
+- [x] 2.4 Afegir un test E2E que comprovi el mapa propi i que no hi ha cap petició a `wikiloc.com` a `/recorregut/cursa-del-fau-24-km/`
+- [ ] 2.5 Crear el component de façana reutilitzable amb botó accessible i estat carregat i verificar que el DOM inicial no conté l'iframe
+- [ ] 2.6 Aplicar la façana a Google Maps (`pagina/[slug].astro`) i als embeds de resultats i inscripcions, verificant que cada embed funciona després del clic
 
 ## 3. Capçaleres de seguretat i CSP
 

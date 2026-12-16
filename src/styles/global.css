@@ -47,3 +47,22 @@
 .richtext > h2, .richtext > h3, .richtext > h4 { font-weight: 800; margin: 1.25rem 0 0.5rem; }
 .richtext a { color: var(--color-fau-600); text-decoration: underline; }
 .richtext-dark a { color: var(--color-fau-400); }
+
+/* Etiqueta del mapa del recorregut. Leaflet injecta els seus estils fora de
+   cap capa, així que cal més especificitat per sobreescriure els del tooltip. */
+div.leaflet-tooltip.mapa-etiqueta {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #e7e5e4;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.95);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  color: #44403c;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+div.leaflet-tooltip.mapa-etiqueta::before {
+  display: none;
+}
