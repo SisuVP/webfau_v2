@@ -15,6 +15,23 @@ test('índex de resultats enllaça a cada edició sense taules', async ({ page }
   await expect(page.locator('table')).toHaveCount(0);
 });
 
+test('cursor coherent: controls amb mà i any actual amb fletxa', async ({ page }) => {
+  await page.goto('/resultats/2025/');
+
+  // Botons (distàncies, pestanyes, paginació) mostren la mà.
+  await expect(page.locator('[data-tria]').first()).toHaveCSS('cursor', 'pointer');
+  await expect(page.locator('[role="tab"]').first()).toHaveCSS('cursor', 'pointer');
+
+  // L'any actual no és interactiu: res de cursor de selecció de text.
+  await expect(page.locator('span[aria-current="page"]')).toHaveCSS('cursor', 'default');
+
+  // Paginació desactivada: no convida a clicar.
+  await page.locator('[data-tria]').first().click();
+  const anterior = page.locator('[data-anterior]').first();
+  await expect(anterior).toBeDisabled();
+  await expect(anterior).toHaveCSS('cursor', 'not-allowed');
+});
+
 test('edició: menú de distàncies, pestanyes, cerca i paginació', async ({ page }) => {
   await page.goto('/resultats/2025/');
   await expect(page.getByRole('heading', { name: /resultats 2025/i })).toBeVisible();

@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@layer base {
+  /* Tailwind v4 no aplica `cursor: pointer` als botons per defecte (és el
+     comportament natiu del navegador). Els controls propis (menú mòbil,
+     distàncies, pestanyes, paginació) han de mostrar la mà. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Oswald", "Inter", ui-sans-serif, sans-serif;
