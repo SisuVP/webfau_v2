@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
 @layer base {
-  /* Tailwind v4 no aplica `cursor: pointer` als botons per defecte (és el
-     comportament natiu del navegador). Els controls propis (menú mòbil,
-     distàncies, pestanyes, paginació) han de mostrar la mà. */
+  /* Decisió de producte: els controls propis (menú mòbil, distàncies,
+     pestanyes, paginació) mostren la mà, encara que Tailwind v4 els doni la
+     fletxa per defecte (alineada amb el navegador).
+     El CSSWG va resoldre el 21/10/2026 que `appearance: base` també faci
+     servir `pointer` als botons i `not-allowed` als desactivats:
+     https://github.com/w3c/csswg-drafts/issues/14251
+     Quan `appearance: base` arribi als navegadors, aquesta regla serà
+     redundant però inofensiva. */
   button:not(:disabled) {
     cursor: pointer;
   }
