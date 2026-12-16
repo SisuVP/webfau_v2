@@ -14,9 +14,10 @@ export const ICONES = {
     '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="M9 12h6"/><path d="M9 16h4"/>',
   // Símbol del CEM (Club Excursionista Maçanetenc) adaptat a icona: el
   // pictograma de les versions minimalistes de `docs/logos`, sense el text
-  // circular, «CEM» ni «1988». Anella una mica més gran i tres muntanyes
-  // (una de central més alta i dues de laterals més petites).
-  seu: '<circle cx="12" cy="4.5" r="2.35" stroke-width="1.8"/><path d="M12 7.4V12.9" stroke-width="1.8" stroke-linecap="butt"/><path d="M6.9 21.2 12 12.9 17.1 21.2" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M2.4 21.2 4.65 15.6 6.9 21.2" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M17.1 21.2 19.35 15.6 21.6 21.2" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/>',
+  // circular, «CEM» ni «1988». Anella més gran, barra central més alta i tres
+  // muntanyes: la central més alta i les laterals enganxades al seu mig amb
+  // un petit buit perquè es distingeixin.
+  seu: '<circle cx="12" cy="4.4" r="2.35" stroke-width="1.8"/><path d="M12 7.3V14.1" stroke-width="1.8" stroke-linecap="butt"/><path d="M7 21.5 12 14.1 17 21.5" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M4 21.5 7.4 15.8 8.96 18.6" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M20 21.5 16.6 15.8 15.04 18.6" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter"/>',
 } as const;
 
 export type NomIcona = keyof typeof ICONES;
