@@ -12,7 +12,10 @@ export const ICONES = {
     '<path d="m4 4 2.5 2.5"/><path d="M13.5 6.5a4.95 4.95 0 0 0-7 7"/><path d="M15 5 5 15"/><path d="M14 17v.01"/><path d="M10 16v.01"/><path d="M13 13v.01"/><path d="M16 10v.01"/><path d="M11 20v.01"/><path d="M17 14v.01"/><path d="M20 11v.01"/>',
   dorsal:
     '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="M9 12h6"/><path d="M9 16h4"/>',
-  seu: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  // Símbol del CEM (Club Excursionista Maçanetenc) adaptat a icona: el
+  // pictograma de les versions minimalistes de `docs/logos`, sense l'anella,
+  // el text circular, «CEM» ni «1988» (no es llegirien a 18 px).
+  seu: '<circle cx="12" cy="4.65" r="2.15" stroke-width="1.6"/><path d="M12 7.4V13.6" stroke-width="1.6" stroke-linecap="butt"/><path d="M7.5 21.2 12 13.6 16.5 21.2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M5.3 21.2 8.5 15.6 9.51 17.8" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M18.7 21.2 15.5 15.6 14.49 17.8" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="miter"/>',
 } as const;
 
 export type NomIcona = keyof typeof ICONES;

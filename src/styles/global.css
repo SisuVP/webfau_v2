@@ -141,6 +141,6 @@ div.leaflet-tooltip.mapa-etiqueta::before {
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
 }
 .mapa-icona svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
