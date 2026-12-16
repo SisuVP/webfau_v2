@@ -38,6 +38,7 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 
 - [ ] **3. Protegir l'entorn de test i prioritzar la migració de domini**
   - `test.cursadelfau.org` no té `noindex` (ni meta ni capçalera `X-Robots-Tag`) i el seu `robots.txt` apunta al sitemap de producció.
+  - Comprovat el 16/12/2026: els previews de branca a `*.pages.dev` ja porten `X-Robots-Tag: noindex` automàticament; el domini de test, no.
   - Solució: regla de capçalera a Cloudflare per al host de test: `X-Robots-Tag: noindex, nofollow` (no bloquejar-lo a `robots.txt`, o Google no veurà el `noindex`).
   - En el moment de la revisió, `https://cursadelfau.org` retorna **500** (segueix sent el WordPress antic).
   - Cal activar el pla de migració: `docs/redirects-migracio.txt` com a `public/_redirects`, redirigir `www`/`http`, crear o redirigir `Inscrits`, `Samarreta` i `Documents`, i enviar el sitemap a Search Console.
@@ -98,6 +99,7 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 - [ ] **13. Optimitzar els logos de patrocinadors**
   - `SponsorLogo.astro` fa servir `<img>` amb `?w=400/600` sense `width`/`height` ni `srcset`/`sizes`. Amb ~40 logos a la home això genera CLS i descàrregues sobreres.
   - Passar-ho per `Imatge.astro` o generar `srcset` amb Sanity i mides reals; reduir amplades a 240–320 px si és suficient.
+  - Mesurat el 16/12/2026: `/imatges/` descarrega **841 KB** en miniatures; vegeu «Mesures en directe».
 
 - [ ] **14. Optimitzar les imatges de PortableText**
   - `PortableText.astro` genera un `<img>` amb `?w=1200&auto=format` fix, sense `srcset`, `width`, `height` ni `decoding`.
@@ -109,7 +111,8 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 
 - [ ] **16. Façana click-to-load per als iframes de tercers**
   - Wikiloc (mapa del recorregut), Google Maps (`embedUrl`), Sportmaniacs (`resultatsEmbed`) i CronoCheck es carreguen sense façana.
-  - Implementar **click-to-load** (imatge/placeholder + botó “Veure el mapa”): millora LCP, evita cookies de tercers i ajuda amb la normativa.
+  - Implementar **click-to-load** (imatge/placeholder + botó "Veure el mapa"): millora LCP, evita cookies de tercers i ajuda amb la normativa.
+  - Mesurat el 16/12/2026: l'iframe de Wikiloc afegeix **29 peticions de tercers en 17 dominis**; vegeu «Mesures en directe».
 
 - [ ] **17. Optimitzar les crides a Sanity/GPX en build**
   - `Footer` consulta Sanity a cada pàgina; memoïtzar consultes globals (`paginesMenu`, `edicioActual`, etc.).
@@ -260,3 +263,40 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 - [ ] Contingut nou: FAQ, material obligatori, inscrits, documents, calendari `.ics`, countdown.
 - [ ] Idees de Matxos segons prioritat de producte.
 - [ ] Millores de Sanity, CI i documentació.
+
+---
+
+## Mesures en directe (16/12/2026)
+
+Mesures fetes amb el navegador contra `test.cursadelfau.org` (abans, `a97b3d3`) i el preview de la branca `feat/politge-2a` (després, `82a8f31`), amb caché desactivat. El bloc 2.A no va empitjorar cap mètrica.
+
+### Lighthouse
+
+| Categoria | test | preview |
+| :-- | :--: | :--: |
+| Accessibilitat | 100 | 100 |
+| Bons pràctiques | 100 | 100 |
+| SEO | 100 | 100 |
+
+### Web Vitals i pes
+
+| Pàgina | Mètrica | test | preview |
+| :-- | :-- | --: | --: |
+| `/` | FCP / LCP | 200 / 200 ms | 148 / 148 ms |
+| `/` | CLS | 0 | 0,001 |
+| `/` | HTML (brotli) | 7,4 KB | 7,4 KB |
+| `/resultats/` | HTML cru | 2.356 KB | 2.356 KB |
+| `/resultats/` | HTML (brotli) | 177,5 KB | 177,5 KB |
+| `/resultats/` | nodes del DOM | 31.240 | 31.247 |
+| `/resultats/` | taules / files | 36 / 3.040 | 36 / 3.040 |
+| `/recorregut/cursa-del-fau-24-km/` | FCP / LCP | 116 / 116 ms | 100 / 100 ms |
+| `/recorregut/cursa-del-fau-24-km/` | peticions (pròpies / tercers) | 10 / 29 | 10 / 29 |
+| `/imatges/` | imatges | 841 KB | 841 KB |
+
+### Troballes i decisió
+
+1. **`/resultats/`**: 2,4 MB d'HTML i 31.000 nodes del DOM. S'aborda ara amb el change `resultats-per-edicio` (#1).
+2. **Iframe de Wikiloc**: 29 peticions de tercers en 17 dominis (Facebook, Pinterest, Spotify, Reddit, OpenAI…) en una pàgina que només en fa 10 de pròpies. És el motiu més fort per a la façana click-to-load (#16) i afecta privacitat (#19). **Pendent; prioritzat just després de resultats.**
+3. **`/imatges/`**: 841 KB de miniatures de galeria. Optimitzar mides i `srcset` (#13/#14). **Pendent.**
+4. **Beacon de Cloudflare Insights**: no es carrega al preview (16 → 14 peticions a la home); sembla que `PUBLIC_CF_BEACON_TOKEN` només està definit a Production. Revisar les variables d'entorn de Preview a Cloudflare Pages. **Operatiu; pendent de confirmació.**
+5. **SEO**: cap error ni regressió. El preview afegeix `og:image` a totes les pàgines (5/5 etiquetes OG) i `X-Robots-Tag: noindex` automàtic a `*.pages.dev`. La resta de pendents són els ja llistats (#8, #9, #12).
