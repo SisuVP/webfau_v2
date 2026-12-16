@@ -62,6 +62,24 @@ test('mapa propi del recorregut: track del GPX, capes ICGC i cap petició a Wiki
   await expect(page.locator('iframe[src*="wikiloc"]')).toHaveCount(0);
   expect(peticionsWikiloc).toEqual([]);
 
+  // La rodeta del ratolí fa zoom quan el cursor és sobre el mapa.
+  const zoomInicial = await mapa.locator('.leaflet-tile-loaded').first().evaluate((img) => {
+    const m = (img as HTMLImageElement).src.match(/\/(?:MON3857NW|GRID3857|CAT3857)\/(\d+)\//);
+    return m ? Number(m[1]) : 0;
+  });
+  const caixa = await mapa.boundingBox();
+  if (!caixa) throw new Error('El mapa no té caixa');
+  await page.mouse.move(caixa.x + caixa.width / 2, caixa.y + caixa.height / 2);
+  await page.mouse.wheel(0, -400);
+  await expect
+    .poll(async () =>
+      mapa.locator('.leaflet-tile').first().evaluate((img) => {
+        const m = (img as HTMLImageElement).src.match(/\/(?:MON3857NW|GRID3857|CAT3857)\/(\d+)\//);
+        return m ? Number(m[1]) : 0;
+      })
+    )
+    .toBeGreaterThan(zoomInicial);
+
   // El header fix (z-50) ha de quedar per sobre dels controls del mapa
   // (selector i atribució, z-900 dins del context aïllat del contenidor).
   await page.evaluate(() => {
