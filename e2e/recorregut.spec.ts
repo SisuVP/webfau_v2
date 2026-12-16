@@ -62,6 +62,31 @@ test('mapa propi del recorregut: track del GPX, capes ICGC i cap petició a Wiki
   await expect(page.locator('iframe[src*="wikiloc"]')).toHaveCount(0);
   expect(peticionsWikiloc).toEqual([]);
 
+  // El header fix (z-50) ha de quedar per sobre dels controls del mapa
+  // (selector i atribució, z-900 dins del context aïllat del contenidor).
+  await page.evaluate(() => {
+    const contenidor = document.querySelector('[data-mapa-contenidor]') as HTMLElement;
+    const top = contenidor.getBoundingClientRect().top;
+    window.scrollBy(0, top - 10);
+  });
+  const capaSuperior = await page.evaluate(() => {
+    const header = document.querySelector('header') as HTMLElement;
+    const grup = document.querySelector('[data-mapa-contenidor] [role="group"]') as HTMLElement;
+    const r = grup.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const el = document.elementFromPoint(x, y);
+    return {
+      topGrup: Math.round(r.top),
+      headerBottom: Math.round(header.getBoundingClientRect().bottom),
+      sobreHeader: Boolean(el?.closest('header')),
+      sobreSelector: Boolean(el?.closest('[role="group"]')),
+    };
+  });
+  expect(capaSuperior.topGrup).toBeLessThan(capaSuperior.headerBottom);
+  expect(capaSuperior.sobreHeader).toBe(true);
+  expect(capaSuperior.sobreSelector).toBe(false);
+
   // El GPX segueix disponible.
   await expect(page.getByRole('link', { name: /Descarrega el track/i })).toBeVisible();
 });
