@@ -30,15 +30,22 @@ test('localitzacions: mapa propi amb els punts del My Maps i text normal', async
   await expect(mapa).toBeVisible();
   await expect(mapa).toHaveAttribute('role', 'region');
   await expect(mapa).toHaveAttribute('tabindex', '0');
-  await expect(mapa.locator('.leaflet-marker-icon.mapa-num-icon')).toHaveCount(5);
+  await expect(mapa.locator('.leaflet-marker-icon.mapa-icona-icon')).toHaveCount(5);
   await expect.poll(() => peticions.some((u) => u.includes('mapa-base/wmts/orto/'))).toBe(true);
   await expect.poll(() => peticions.some((u) => u.includes('mapfactory/wmts/toponimia/'))).toBe(true);
 
-  // Llegenda numerada amb els 5 punts del Google My Maps.
-  const llegenda = page.locator('[data-mapa-punts-contenidor] ol li');
+  // Llegenda amb icones i els punts del Google My Maps: el punt «Cursa del
+  // Fau» es mostra com a recollida de dorsals del dia de la cursa i el de
+  // «Recollida de dorsals» com a dia abans.
+  const llegenda = page.locator('[data-mapa-punts-contenidor] ul li');
   await expect(llegenda).toHaveCount(5);
   await expect(llegenda.first()).toContainText('Sortida - Arribada');
   await expect(llegenda.filter({ hasText: 'Aparcament' })).toHaveCount(1);
+  await expect(llegenda.filter({ hasText: 'Dutxes' })).toHaveCount(1);
+  await expect(llegenda.filter({ hasText: 'Recollida de dorsals · dia de la cursa' })).toHaveCount(1);
+  await expect(llegenda.filter({ hasText: 'Recollida de dorsals · dia abans' })).toHaveCount(1);
+  await expect(llegenda.filter({ hasText: /^Cursa del Fau$/ })).toHaveCount(0);
+  await expect(llegenda.locator('svg')).toHaveCount(5);
 
   // Selector de capa com als recorreguts: satèl·lit per defecte i canvi a mapa.
   const selector = page.getByRole('group', { name: 'Capa base del mapa' });

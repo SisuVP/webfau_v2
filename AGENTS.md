@@ -68,6 +68,7 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `perfil.ts` — parser del GPX, perfil SVG i traça simplificada per al mapa (en build).
   - `mapa.ts` — inicialització compartida de Leaflet + ICGC i selector de capa.
   - `localitzacions.ts` — punts del Google My Maps de Localitzacions via KML (en build).
+  - `icones.ts` — traços SVG compartits per `Icona.astro` i els marcadors del mapa.
 - `src/styles/global.css` — estils globals i tokens Tailwind.
 - `studio/` — Studio de Sanity i **schemas actius** (`studio/schemas/`).
 - `sanity/schemas/index.ts` — còpia antiga del model; **no és la font de veritat**.

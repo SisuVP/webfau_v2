@@ -15,7 +15,7 @@
 - [x] 2.4 Afegir un test E2E que comprovi el mapa propi i que no hi ha cap petició a `wikiloc.com` a `/recorregut/cursa-del-fau-24-km/`
 - [x] 2.5 Crear el component de façana reutilitzable amb botó accessible i estat carregat i verificar que el DOM inicial no conté l'iframe
 - [x] 2.6 Aplicar la façana a CronoCheck (inscripcions) i a l'iframe legacy de resultats, verificant que cada embed funciona després del clic
-- [x] 2.7 Substituir el mapa de Google Maps de Localitzacions per un mapa propi (Leaflet + ICGC) amb els punts del Google My Maps llegits en build (`src/lib/localitzacions.ts`), sense iframe ni petició a Google, amb llegenda i test E2E (`e2e/localitzacions.spec.ts`)
+- [x] 2.7 Substituir el mapa de Google Maps de Localitzacions per un mapa propi (Leaflet + ICGC) amb els punts del Google My Maps llegits en build (`src/lib/localitzacions.ts`), amb icones (bandera, aparcament, dutxa, dorsal), llegenda i test E2E (`e2e/localitzacions.spec.ts`), sense iframe ni petició a Google
 
 ## 3. Capçaleres de seguretat i CSP
 

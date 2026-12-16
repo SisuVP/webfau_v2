@@ -123,23 +123,24 @@ div.leaflet-tooltip.mapa-etiqueta::before {
   font-weight: 500;
 }
 
-/* Marcadors numerats del mapa de localitzacions. */
-.leaflet-container .leaflet-marker-icon.mapa-num-icon {
+/* Marcadors amb icones del mapa de localitzacions. */
+.leaflet-container .leaflet-marker-icon.mapa-icona-icon {
   background: transparent;
   border: none;
 }
-.mapa-num {
+.mapa-icona {
   display: flex;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   align-items: center;
   justify-content: center;
   border: 2px solid #fff;
   border-radius: 9999px;
   background: #0b100e;
   color: #efa93f;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 700;
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+}
+.mapa-icona svg {
+  width: 16px;
+  height: 16px;
 }

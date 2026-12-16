@@ -46,7 +46,7 @@ Vegeu `proposal.md` i els specs `seguretat-contingut`, `capcaleres-seguretat` i 
 ### Mapa de localitzacions propi
 
 - El Google My Maps de Localitzacions s'obre en build (`src/lib/localitzacions.ts`): es descarrega el seu KML amb el mateix `mid` de l'`embedUrl` i s'extreuen els placemarks (nom i coordenades).
-- `MapaPunts.astro` els dibuixa amb `creaMapa()` (`src/lib/mapa.ts`, compartit amb el mapa dels recorreguts): Leaflet + ICGC, selector Satèl·lit/Mapa, marcadors numerats amb popup i llegenda accessible. El visitant no rep cap petició a Google i no ha de clicar cap botó.
+- `MapaPunts.astro` els dibuixa amb `creaMapa()` (`src/lib/mapa.ts`, compartit amb el mapa dels recorreguts): Leaflet + ICGC, selector Satèl·lit/Mapa, marcadors amb icones (bandera, aparcament, dutxa, dorsal), popup i llegenda accessible. `Cursa del Fau` es mostra com a «Recollida de dorsals · dia de la cursa» i `Recollida de dorsals` com a «dia abans». El visitant no rep cap petició a Google i no ha de clicar cap botó.
 - L'enllaç «Obre a Google Maps» queda a la capçalera de la secció. Si el KML falla en build, es cau a `FacanaEmbed`.
 
 ### Façana click-to-load

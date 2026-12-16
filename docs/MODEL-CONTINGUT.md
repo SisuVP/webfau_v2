@@ -78,8 +78,10 @@ Pàgines lliures (El Fau, Maçanet de Cabrenys, Localitzacions, Contacte, Palmar
 | :-- | :-- | :-- |
 | `titol` | string (obligatori) | Títol i capçalera |
 | `slug` | slug (source: titol) | URL `/pagina/[slug]/` |
-| `cos` | array `block` \| `image` | Contingut Portable Text (la marca «code» no es fa servir i es renderitza com a text normal) |
+| `cos` | array `block` \| `image` | Contingut Portable Text (la marca «code» no es fa servir i es renderitza com a text normal); les imatges han de portar `alt` |
 | `embedUrl` | url | A Localitzacions, font del mapa propi (KML del My Maps en build) i de l'enllaç «Obre a Google Maps»; a la resta, iframe opcional amb façana click-to-load |
+
+A **Localitzacions**, el mapa propi tradueix els noms dels placemarks del Google My Maps: `Sortida - Arribada` (bandera), `Aparcament`, `Dutxes`, `Recollida de dorsals` (recollida el dia abans) i `Cursa del Fau` (recollida el dia de la cursa). Si s'afegeix un placemark nou amb un altre nom, surt amb icona de pin i el mateix nom.
 | `mostraAlMenu` | boolean (initial: true) | Si true, apareix al menú/footer (`paginesMenu`) |
 | `ordre` | number | Ordre al menú |
 
