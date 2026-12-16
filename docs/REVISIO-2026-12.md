@@ -293,9 +293,21 @@ Mesures fetes amb el navegador contra `test.cursadelfau.org` (abans, `a97b3d3`) 
 | `/recorregut/cursa-del-fau-24-km/` | peticions (pròpies / tercers) | 10 / 29 | 10 / 29 |
 | `/imatges/` | imatges | 841 KB | 841 KB |
 
+### Resultats per edició (fet el 16/12/2026)
+
+Canvi a `resultats-per-edicio`: `/resultats/` passa a ser un índex i cada edició té la seva pàgina. Mesures del build local (`npm run build`), amb el navegador contra el preview:
+
+| Pàgina | HTML cru | gzip | brotli | nodes | Taules / files |
+| :-- | --: | --: | --: | --: | --: |
+| `/resultats/` (abans) | 2.356 KB | 177,5 KB | — | 31.240 | 36 / 3.040 |
+| `/resultats/` (índex nou) | 12 KB | 2,7 KB | **2,2 KB** | 156 | 0 / 0 |
+| `/resultats/2025/` (nova) | 386 KB | 42,0 KB | **26,5 KB** | 4.642 | 3 / 548 |
+
+Rang de les edicions amb dades (2023–2026): 357–386 KB crus, 38,9–42,0 KB gzip, 24,5–26,5 KB brotli, 4.290–4.642 nodes. Les categories masculina/femenina es construeixen al client en triar-les (uns 50 KB crus més al DOM, sense cost a la càrrega inicial). Lighthouse al preview: accessibilitat, bones pràctiques i SEO a 100. La comprovació de mides (`scripts/mides-resultats.mjs`) forma part de `npm run build`.
+
 ### Troballes i decisió
 
-1. **`/resultats/`**: 2,4 MB d'HTML i 31.000 nodes del DOM. S'aborda ara amb el change `resultats-per-edicio` (#1).
+1. **`/resultats/`**: 2,4 MB d'HTML i 31.000 nodes del DOM. **Fet** amb el change `resultats-per-edicio` (#1): índex de 2,2 KB brotli i 24,5–26,5 KB per edició.
 2. **Iframe de Wikiloc**: 29 peticions de tercers en 17 dominis (Facebook, Pinterest, Spotify, Reddit, OpenAI…) en una pàgina que només en fa 10 de pròpies. És el motiu més fort per a la façana click-to-load (#16) i afecta privacitat (#19). **Pendent; prioritzat just després de resultats.**
 3. **`/imatges/`**: 841 KB de miniatures de galeria. Optimitzar mides i `srcset` (#13/#14). **Pendent.**
 4. **Beacon de Cloudflare Insights**: no es carrega al preview (16 → 14 peticions a la home); sembla que `PUBLIC_CF_BEACON_TOKEN` només està definit a Production. Revisar les variables d'entorn de Preview a Cloudflare Pages. **Operatiu; pendent de confirmació.**
