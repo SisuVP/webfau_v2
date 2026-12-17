@@ -64,9 +64,9 @@ Vegeu `proposal.md` i els specs `seguretat-contingut`, `capcaleres-seguretat` i 
 
 ### Pàgines legals
 
-- Crear pàgines estàtiques o documents `pagina` amb slugs `avis-legal`, `privacitat`, `cookies`. Si es gestionen a Sanity, evitar que apareguin automàticament al menú principal (`mostraAlMenu: false`) i enllaçar-les al footer.
-- El text legal és responsabilitat de l'organització; el codi i la docs han de deixar clar que és un esborrany pendent de revisió.
-- Enllaçar-les al footer i, si escau, afegir-les al sitemap.
+- `src/pages/avis-legal.astro`, `src/pages/privatitat.astro` i `src/pages/cookies.astro` són pàgines estàtiques amb el marc comú `PaginaLegal.astro`; s'enllacen des de la barra legal del footer de totes les pàgines.
+- El text legal és responsabilitat de l'organització: cada pàgina mostra un avís visible d'esborrany i cal completar NIF/domicili abans de publicar. Privacitat i Cookies identifiquen Cloudflare, CronoCheck, Sportmaniacs, Google Maps, Wikiloc, ICGC, Sanity i Facebook/Instagram, finalitats, base jurídica, drets i gestió de cookies.
+- Els embeds no essencials (Sportmaniacs legacy i fallback de Google Maps) es carreguen amb façana click-to-load; CronoCheck a Inscripcions és el contingut sol·licitat i es carrega directament.
 
 ## Risks / Trade-offs
 
