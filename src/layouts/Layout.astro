@@ -96,8 +96,15 @@ const imatgeOg = new URL(image ?? '/og-default.jpg', site).href;
         data-cf-beacon={`{"token": "${import.meta.env.PUBLIC_CF_BEACON_TOKEN}"}`}
       />
     )}
+    <slot name="head" />
   </head>
   <body class="bg-stone-950 font-sans text-stone-100 antialiased">
+    <a
+      href="#contingut"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-fau-500 focus:px-5 focus:py-2.5 focus:font-display focus:text-base focus:font-semibold focus:uppercase focus:tracking-wide focus:text-night-950"
+    >
+      Salta al contingut
+    </a>
     <slot />
   </body>
 </html>

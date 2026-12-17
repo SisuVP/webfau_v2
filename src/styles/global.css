@@ -15,6 +15,13 @@
   button:disabled {
     cursor: not-allowed;
   }
+  /* El header Ǹs fix: que els anchors (#curses, #contacte...) no quedin tapats. */
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+  main[tabindex="-1"]:focus {
+    outline: none;
+  }
 }
 
 @theme {
@@ -49,6 +56,7 @@
 .richtext-dark a { color: var(--color-fau-400); }
 
 /* Contingut de les pàgines legals (text semàntic, sense classes a cada node). */
+.legal { overflow-wrap: anywhere; }
 .legal h2 { font-family: var(--font-display); margin: 1.75rem 0 0.5rem; font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
 .legal h3 { margin: 1.25rem 0 0.25rem; font-size: 1rem; font-weight: 700; }
 .legal p, .legal li { margin: 0.6rem 0; font-size: 0.9375rem; line-height: 1.7; color: #44403c; }

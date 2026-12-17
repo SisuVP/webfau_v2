@@ -166,7 +166,7 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 ## Entorns
 
 - **Producció:** `https://cursadelfau.org` (Cloudflare Pages, branca `master`).
-- **Test/preview:** `https://test.cursadelfau.org` (mateix build, sense `noindex` actualment; pendent de `docs/REVISIO-2026-12.md`).
+- **Test/preview:** `https://test.cursadelfau.org` i previews `*.pages.dev` (mateix build; `functions/_middleware.js` hi afegeix `X-Robots-Tag: noindex, nofollow`; només el domini definitiu `cursadelfau.cat` queda indexable).
 - **Local:** `npm run dev` (port 4321) o `npm run preview` sobre `dist/`.
 
 Variables d'entorn:

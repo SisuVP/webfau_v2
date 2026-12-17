@@ -147,9 +147,18 @@ Referència del build de desembre de 2026: índex 12 KB; edicions de 319 a 387 K
 4. Rastrejar enllaços trencats després del canvi (Screaming Frog, lychee…).
 5. Enviar el sitemap a Search Console.
 
-## Entorn de test
+## Entorn de test i noindex
 
-`test.cursadelfau.org` ha de portar `X-Robots-Tag: noindex, nofollow` (regla de capçalera a Cloudflare) per evitar que Google indexi la web de proves. No bloquejar-lo a `robots.txt`, o el `noindex` no es veurà.
+`functions/_middleware.js` afegeix `X-Robots-Tag: noindex, nofollow` a totes les respostes HTML que no siguin del domini definitiu (`cursadelfau.cat` o `www.cursadelfau.cat`). Això cobreix `test.cursadelfau.org`, el futur `test.cursadelfau.cat`, els dominis antics durant la migració i els previews `*.pages.dev`. `public/_routes.json` exclou els fitxers estàtics (`/_astro/*`, imatges, sitemaps) perquè la funció només s'executi a les pàgines HTML.
+
+No bloquejar l'entorn de test a `robots.txt`, o el `noindex` no es veurà. Per comprovar-ho després de desplegar:
+
+```powershell
+curl.exe -sI https://test.cursadelfau.org/ | Select-String -Pattern 'x-robots-tag'
+curl.exe -sI https://test.cursadelfau.org/resultats/ | Select-String -Pattern 'x-robots-tag'
+```
+
+La resposta ha de portar `X-Robots-Tag: noindex, nofollow` al test i no portar-lo a `https://cursadelfau.cat/` (quan hi sigui desplegat).
 
 ## Secrets i accessos
 

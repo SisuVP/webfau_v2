@@ -22,7 +22,7 @@ const laCursa = [
       <p class="mt-3 text-sm">Més que una cursa de muntanya.<br />Maçanet de Cabrenys — Alt Empordà</p>
       <p class="mt-4 text-xs text-stone-400">Organitza: Club Excursionista Maçanetenc</p>
     </div>
-    <nav class="text-sm" aria-label="La cursa">
+    <nav class="min-w-0 text-sm" aria-label="La cursa">
       <p class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-white">La cursa</p>
       <ul class="mt-3 space-y-1">
         {laCursa.map((l) => (
@@ -30,7 +30,7 @@ const laCursa = [
         ))}
       </ul>
     </nav>
-    <nav class="text-sm" aria-label="Territori">
+    <nav class="min-w-0 text-sm" aria-label="Territori">
       <p class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-white">Territori</p>
       <ul class="mt-3 space-y-1">
         {territori.map((p) => (
@@ -38,10 +38,10 @@ const laCursa = [
         ))}
       </ul>
     </nav>
-    <nav class="text-sm" aria-label="Contacte">
+    <nav class="min-w-0 text-sm" aria-label="Contacte">
       <p class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-white">Contacte</p>
       <ul class="mt-3 space-y-1">
-        <li><a href="mailto:info.cursadelfau@gmail.com" class="transition hover:text-fau-400">info.cursadelfau@gmail.com</a></li>
+        <li><a href="mailto:info.cursadelfau@gmail.com" class="wrap-anywhere transition hover:text-fau-400">info.cursadelfau@gmail.com</a></li>
         <li><a href="https://www.facebook.com/CursaDelFau" target="_blank" rel="noopener noreferrer" class="transition hover:text-fau-400">Facebook</a></li>
         <li><a href="https://www.instagram.com/cursadelfau_org/" target="_blank" rel="noopener noreferrer" class="transition hover:text-fau-400">Instagram</a></li>
         <li><a href="/pagina/contacte/" class="font-semibold text-fau-400 transition hover:text-fau-300">Totes les dades de contacte</a></li>

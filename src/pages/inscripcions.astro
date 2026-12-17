@@ -98,7 +98,7 @@ const estat = estats[inscripcions.estat];
 >
   <Header />
   <div class="bg-stone-100 pt-24 text-stone-900">
-  <main class="mx-auto max-w-3xl px-4 py-10">
+  <main id="contingut" tabindex="-1" class="mx-auto max-w-3xl px-4 py-10">
     <p><a href="/" class="text-sm font-semibold text-fau-600 underline">← Inici</a></p>
     <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">
       Inscripcions{any ? <span class="text-stone-500"> · {any}</span> : null}
@@ -106,7 +106,7 @@ const estat = estats[inscripcions.estat];
     {dataCursa && <p class="mt-2 text-stone-600">Cursa: {dataCursa}</p>}
 
     <section class={`mt-6 rounded-lg border p-6 ${estat.classe}`} data-estat={inscripcions.estat}>
-      <p class="font-display text-xl font-bold uppercase tracking-wide">{estat.etiqueta}</p>
+      <h2 class="font-display text-xl font-bold uppercase tracking-wide">{estat.etiqueta}</h2>
       <p class="mt-2 text-sm leading-relaxed">{estat.missatge}</p>
       {inscripcions.estat === 'cursa-passada' ? (
         <div class="mt-4 flex flex-wrap items-center gap-3">
@@ -147,7 +147,7 @@ const estat = estats[inscripcions.estat];
 
     {potInscriure && pagina?.cos?.length ? (
       <div class="mt-6 rounded-lg border border-stone-200 bg-white p-8">
-        <PortableText value={pagina.cos} />
+        <PortableText value={pagina.cos} desplacamentEncapcalaments={-1} />
       </div>
     ) : null}
 

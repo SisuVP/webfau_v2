@@ -81,7 +81,8 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
 - `sanity/schemas/index.ts` — còpia antiga del model; **no és la font de veritat**.
 - `scripts/snapshot-resultats.mjs` — actualitza `resultatsSnapshots` a Sanity.
 - `scripts/mides-resultats.mjs` — pressupost de mides de les pàgines de resultats (s'executa a `npm run build`).
-- `public/` — `_headers`, `robots.txt`, icones i fitxers estàtics.
+- `functions/_middleware.js` — `X-Robots-Tag: noindex, nofollow` a test/previews (`functions/_lib/noindex.js`); només `.cat` és indexable.
+- `public/` — `_headers`, `_redirects`, `_routes.json`, `robots.txt`, icones i fitxers estàtics.
 - `e2e/` — tests de fum Playwright.
 - `docs/` — revisions, operacions i documentació de treball.
 - `.github/workflows/ci.yml` — CI (check + build + e2e).

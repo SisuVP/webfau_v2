@@ -18,7 +18,7 @@
 
 ## 3. Entorn de test
 
-- [ ] 3.1 Configurar a Cloudflare la capçalera `X-Robots-Tag: noindex, nofollow` per a `test.cursadelfau.org` (amb confirmació prèvia) i verificar amb `curl -I` que apareix a `/` i `/resultats/`
+- [ ] 3.1 Implementar `functions/_middleware.js` i `public/_routes.json` per afegir `X-Robots-Tag: noindex, nofollow` a tot host que no sigui `cursadelfau.cat`/`www.cursadelfau.cat` (test i previews) i verificar amb `curl -I` que apareix a `/` i `/resultats/`
 - [ ] 3.2 Després del cutover, crear `test.cursadelfau.cat` apuntant al mateix projecte Pages amb `noindex`, verificar que `robots.txt` no bloqueja el rastreig i mantenir `test.cursadelfau.org` amb `noindex` fins que el nou test estigui verificat
 
 ## 4. DNS i cutover

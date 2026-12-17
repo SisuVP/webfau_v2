@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/_astro/*",
+    "/favicon.ico",
+    "/favicon-32x32.png",
+    "/favicon-192x192.png",
+    "/apple-touch-icon.png",
+    "/logo-fau-blanc.png",
+    "/og-default.jpg",
+    "/robots.txt",
+    "/sitemap-index.xml",
+    "/sitemap-0.xml"
+  ]
+}

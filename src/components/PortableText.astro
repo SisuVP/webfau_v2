@@ -5,6 +5,8 @@ import { escapaAtribut } from '../lib/seguretat';
 
 interface Props {
   value?: Blocs;
+  /** Desplaçament dels nivells d'encapçalament del contingut (p. ex. -1 perquè un h3 passi a h2 en pàgines amb h1). */
+  desplacamentEncapcalaments?: number;
 }
 
 interface ImatgeBlok {
@@ -12,9 +14,20 @@ interface ImatgeBlok {
   alt?: string;
 }
 
-const { value = [] } = Astro.props;
+const { value = [], desplacamentEncapcalaments = 0 } = Astro.props;
 
-const html = toHTML(value, {
+const blocs =
+  desplacamentEncapcalaments === 0
+    ? value
+    : value.map((bloc) => {
+        const estil = 'style' in bloc ? bloc.style : undefined;
+        const coincidencia = typeof estil === 'string' ? estil.match(/^h([1-6])$/) : null;
+        if (!coincidencia) return bloc;
+        const nivell = Math.min(6, Math.max(2, Number(coincidencia[1]) + desplacamentEncapcalaments));
+        return { ...bloc, style: `h${nivell}` };
+      });
+
+const html = toHTML(blocs, {
   components: {
     marks: {
       // En aquesta web no fem servir codi inline als textos de Sanity. Una
