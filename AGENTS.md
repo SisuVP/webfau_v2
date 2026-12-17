@@ -100,9 +100,8 @@ Documentació de suport:
 El projecte usa OpenSpec (schema `spec-driven`, artífexs en català) per als canvis grans. Els canvis actius són a `openspec/changes/`:
 
 - `migracio-domini-redirects` — barra final, redirects de llegat, `noindex` a test i domini.
-- `inscripcions-estat` — camps d'inscripcions a Sanity, estat i CTA segons el cicle de l'edició.
 
-Specs consolidades a `openspec/specs/`: `resultats`, `seguretat-contingut`, `capcaleres-seguretat` i `legal-privacitat`. Els canvis completats són a `openspec/changes/archive/`.
+Specs consolidades a `openspec/specs/`: `resultats`, `inscripcions`, `seguretat-contingut`, `capcaleres-seguretat` i `legal-privacitat`. Els canvis completats són a `openspec/changes/archive/`.
 
 Abans d'implementar un canvi gran:
 

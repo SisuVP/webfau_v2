@@ -176,9 +176,9 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 
 ## Contingut i producte pendent (de la revisió d'octubre)
 
-- [ ] **28. Estat de les inscripcions**
-  - La pàgina d'inscripcions continua sent un iframe de CronoCheck de 480 px, sense enllaç directe ni estat obert/tancat.
-  - Afegir a `edicio` a Sanity: `inscripcionsUrl`, `inscripcionsInici`, `inscripcionsFi`, i mostrar estat + enllaç directe. Quan estigui tancat, prioritzar Resultats/Imatges.
+- [x] **28. Estat de les inscripcions** — **Fet (17/12/2026)**
+  - Nous camps a `edicio`: `inscripcionsUrl`, `inscripcionsInici`, `inscripcionsFi`, `inscripcionsEmbedUrl` i `previsualitzar` (vista prèvia de l'edició propera), desplegats a l'Studio.
+  - Nova pàgina `/inscripcions/` amb estat, dates, preus de referència i formulari de CronoCheck carregat directament només quan està oberta; quan no ho està no es carrega cap iframe. CTA de home i recorreguts adaptat (incloent Resultats/Imatges quan la cursa ha passat).
 
 - [ ] **29. Contingut que ajuda a convertir**
   - Info pràctica a la home (data, hora, lloc, pàrquing, recollida de dorsals).
@@ -256,7 +256,7 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 
 - [ ] Títol/descripció/JSON-LD dinàmics i OG per defecte.
 - [ ] Skip link, menú mòbil, `scroll-margin-top`, tabs accessibles i contrast.
-- [ ] Estat d'inscripcions i CTA de recorregut segons la data.
+- [x] Estat d'inscripcions i CTA de recorregut segons la data.
 
 ### Més endavant
 
