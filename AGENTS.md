@@ -99,7 +99,8 @@ El projecte usa OpenSpec (schema `spec-driven`, artífexs en català) per als ca
 
 - `migracio-domini-redirects` — barra final, redirects de llegat, `noindex` a test i domini.
 - `inscripcions-estat` — camps d'inscripcions a Sanity, estat i CTA segons el cicle de l'edició.
-- `seguretat-cms-capcaleres` — escapat/validació de contingut Sanity, façanes, capçaleres/CSP i pàgines legals.
+
+Specs consolidades a `openspec/specs/`: `resultats`, `seguretat-contingut`, `capcaleres-seguretat` i `legal-privacitat`. Els canvis completats són a `openspec/changes/archive/`.
 
 Abans d'implementar un canvi gran:
 
