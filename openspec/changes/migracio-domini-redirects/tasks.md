@@ -18,7 +18,7 @@
 
 ## 3. Entorn de test
 
-- [ ] 3.1 Implementar `functions/_middleware.js` i `public/_routes.json` per afegir `X-Robots-Tag: noindex, nofollow` a tot host que no sigui `cursadelfau.cat`/`www.cursadelfau.cat` (test i previews) i verificar amb `curl -I` que apareix a `/` i `/resultats/`
+- [x] 3.1 Implementar `functions/_middleware.js` i `public/_routes.json` per afegir `X-Robots-Tag: noindex, nofollow` a tot host que no sigui `cursadelfau.cat`/`www.cursadelfau.cat` (test i previews) i verificar amb `curl -I` que apareix a `/` i `/resultats/` — **Fet (17/12/2026)**: verificat a `test.cursadelfau.org` (també a `/resultats/2026/`, `/inscripcions/` i legals), amb CSP i `Permissions-Policy` intactes.
 - [ ] 3.2 Després del cutover, crear `test.cursadelfau.cat` apuntant al mateix projecte Pages amb `noindex`, verificar que `robots.txt` no bloqueja el rastreig i mantenir `test.cursadelfau.org` amb `noindex` fins que el nou test estigui verificat
 
 ## 4. DNS i cutover
