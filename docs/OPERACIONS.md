@@ -131,6 +131,12 @@ Referència del build de desembre de 2026: índex 12 KB; edicions de 319 a 387 K
 - Estats calculats en build: `cursa-passada` (si la data de la cursa ja ha passat), `propera` (abans d'inici), `tancada` (després de fi), `oberta` (dins del període) o `desconegut` (sense configurar). El formulari només es carrega a `/inscripcions/` quan l'estat és `oberta`; la home i les fitxes de recorregut adapten el CTA.
 - El rebuild programat als límits d'inici/fi s'ha de configurar a Cloudflare (cron o build hook); mentrestant, cada publicació a Sanity o un rebuild manual actualitza l'estat.
 
+### Vista prèvia d'una edició propera
+
+- Per veure com queda la web amb una edició `propera` (p. ex. 2027) sense canviar l'edició `actual`, activa el camp **`previsualitzar`** (bool) d'aquella edició a Sanity i publica. La web (home, programa, reglament, recorreguts i inscripcions) la tractarà com a edició actual.
+- Per deshabilitar la vista prèvia, desactiva `previsualitzar` i publica: la web torna immediatament a l'edició amb `estat: "actual"`. Els resultats i les imatges del menú continuen apuntant a l'última edició amb dades.
+- Quan l'edició sigui definitiva, fes el canvi de cicle normal (l'anterior `actual` → `historica`, la nova `actual`) i desactiva `previsualitzar`. No hi ha d'haver mai dues edicions `actual` alhora.
+
 ## Redirects i migració de domini
 
 `public/_redirects` ja està actiu amb els redirects 301 de `/privatitat/` → `/privacitat/` i `/pagina/inscripcions/` → `/inscripcions/`. `docs/redirects-migracio.txt` és l'esborrany dels redirects de la web antiga, encara **no actiu**. Per activar-lo:

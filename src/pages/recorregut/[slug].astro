@@ -97,7 +97,7 @@ const ed = await sanity.fetch<{
   inscripcionsInici?: string;
   inscripcionsFi?: string;
   inscripcionsEmbedUrl?: string;
-}>(`*[_type == "edicio" && estat == "actual"][0]{any, data, inscripcionsUrl, inscripcionsInici, inscripcionsFi, inscripcionsEmbedUrl}`);
+}>(queries.edicioInscripcions);
 const dataCursa = formataDataCursa(ed?.data);
 const inscripcions = estatInscripcions(
   {

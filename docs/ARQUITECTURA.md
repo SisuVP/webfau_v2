@@ -133,6 +133,10 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 - Enllaços a la darrera edició: el `Header`, el `Footer` i els botons de la home (`src/lib/enllacos.ts`, calculat una vegada per build) de Resultats i Imatges apunten directament a la pàgina de l'última edició disputada / amb fotografies. Els índexs `/resultats/` i `/imatges/` es mantenen i s'hi arriba des del qualificador «← Totes les edicions» de cada pàgina d'edició.
 - Les pàgines d'edició inclouen un selector d'anys per saltar entre edicions.
 
+### Edició actual i vista prèvia
+
+- Les queries `edicioActual` i `edicioInscripcions` (`src/lib/sanity.ts`) seleccionen l'edició amb `estat == "actual"` o, amb prioritat, una edició `propera` amb `previsualitzar == true`. Això permet veure com queda la web amb l'edició següent sense canviar l'estat de l'edició en curs; el camp `previsualitzar` es pot desactivar i tornar a activar des de Sanity (vegeu `docs/OPERACIONS.md`).
+
 ## Imatges i estils
 
 - Imatges remotes de `cdn.sanity.io` permeses a `astro.config.mjs` (`image.domains`).

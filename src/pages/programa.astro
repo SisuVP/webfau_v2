@@ -17,9 +17,13 @@ const edicio = await sanity.fetch<{ any?: number; programa?: Blocs }>(queries.ed
       <p><a href="/" class="text-sm font-semibold text-fau-600 underline">← Inici</a></p>
       <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">Programa {edicio?.any ?? ''}</h1>
       <div class="mt-6 rounded-lg bg-night-900 p-8 text-stone-100">
-        <div class="richtext richtext-dark text-sm leading-relaxed">
-          <PortableText value={edicio?.programa ?? []} />
-        </div>
+        {edicio?.programa?.length ? (
+          <div class="richtext richtext-dark text-sm leading-relaxed">
+            <PortableText value={edicio.programa} />
+          </div>
+        ) : (
+          <p class="text-sm text-stone-300">El programa d'aquesta edició es publicarà properament.</p>
+        )}
       </div>
     </main>
   </div>

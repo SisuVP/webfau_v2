@@ -23,6 +23,7 @@ Any de la cursa. La web agafa l'edició amb `estat == "actual"` per a home, prog
 | `any` | number (obligatori, min 2007) | Títol de secció, claus d'edició, preview |
 | `data` | date (obligatori) | Data de la cursa a home, JSON-LD, targeta |
 | `estat` | `propera` \| `actual` \| `historica` | Selecciona l'edició actual; filtra visibilitat de resultats |
+| `previsualitzar` | boolean | Només en edicions `propera`: si és `true`, la web la mostra com a edició actual (vista prèvia) sense canviar quin document té `estat: actual` |
 | `cartell` | image (hotspot) | Cartell de la home |
 | `heroFons` | image (hotspot) | Fons del hero; si és buit, fallback a la portada d'un recorregut |
 | `recorreguts` | array de referències a `recorregut` | Recorreguts de l'edició a la home |

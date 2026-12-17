@@ -13,6 +13,14 @@ export const edicio = defineType({
       type: 'string',
       options: {list: ['propera', 'actual', 'historica']},
     }),
+    defineField({
+      name: 'previsualitzar',
+      title: 'Mostrar com a edició actual (vista prèvia)',
+      description:
+        'Només per a una edició “propera”: si està activat, la web la mostrarà com a edició actual (home, programa, reglament, recorreguts i inscripcions) sense canviar l’estat de l’edició en curs. Desactiva’l per tornar a la edició actual.',
+      type: 'boolean',
+      initialValue: false,
+    }),
     defineField({name: 'cartell', title: 'Cartell', type: 'image', options: {hotspot: true}}),
     defineField({
       name: 'heroFons',

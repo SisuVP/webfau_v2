@@ -19,13 +19,18 @@ export function urlFor(source: any) {
   return builder.image(source);
 }
 
+// Edició actual: l'edició amb estat "actual" o, si està activada la vista
+// prèvia, una edició "propera" amb `previsualitzar: true` (té prioritat).
+const FILTRE_EDICIO_ACTUAL = `(estat == "actual" || (estat == "propera" && previsualitzar == true))`;
+const ORDRE_EDICIO_ACTUAL = `select((estat == "propera" && previsualitzar == true) => 0, 1) asc`;
+
 export const queries = {
-  edicioActual: `*[_type == "edicio" && estat == "actual"][0]{
+  edicioActual: `*[_type == "edicio" && ${FILTRE_EDICIO_ACTUAL}] | order(${ORDRE_EDICIO_ACTUAL})[0]{
     any, data, programa, reglament, "cartellUrl": cartell.asset->url, "heroFonsUrl": heroFons.asset->url,
     inscripcionsUrl, inscripcionsInici, inscripcionsFi, inscripcionsEmbedUrl,
     recorreguts[]->{nom, "slug": slug.current, distanciaKm, desnivell, preu, puntSortida, "imatgeUrl": imatge.asset->url}
   }`,
-  edicioInscripcions: `*[_type == "edicio" && estat == "actual"][0]{
+  edicioInscripcions: `*[_type == "edicio" && ${FILTRE_EDICIO_ACTUAL}] | order(${ORDRE_EDICIO_ACTUAL})[0]{
     any, data, inscripcionsUrl, inscripcionsInici, inscripcionsFi, inscripcionsEmbedUrl,
     recorreguts[]->{nom, "slug": slug.current, distanciaKm, preu}
   }`,
