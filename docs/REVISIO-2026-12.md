@@ -122,13 +122,14 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 
 ## P1 — Seguretat i compliment
 
-- [ ] **18. Endurir capçaleres**
-  - Afegir `Permissions-Policy` (camera/microphone/geolocation), valorar `Cross-Origin-Opener-Policy` i `Cross-Origin-Resource-Policy`.
-  - CSP: començar amb `Content-Security-Policy-Report-Only`, permetent només Sanity CDN, Cloudflare Insights i els dominis d'iframes reals; després passar-la a enforcing amb hashes/nonces per als pocs scripts inline que queden (JSON-LD i beacon).
+- [x] **18. Endurir capçaleres** — **Fet (17/12/2026)**
+  - `Permissions-Policy` (`camera=(), microphone=(), geolocation=()`) i **CSP enforcing** a `public/_headers`; es mantenen HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` i la cache immutable de `/_astro/*`.
+  - `script-src` estricte (`'self'` + beacon de Cloudflare, sense `unsafe-inline`): `vite.build.assetsInlineLimit: 0` fa que els scripts d'Astro surtin a fitxers externs; només queden blocs de dades JSON-LD/JSON. `style-src` admet `'unsafe-inline'` per Leaflet/atributs `style`.
+  - Validat amb Report-Only primer i enforcing després (0 violacions de CSP i 0 errors de consola a totes les rutes). Allowlists documentades a `docs/ARQUITECTURA.md` i procediment a `docs/OPERACIONS.md`. Pendents opcionals: `Cross-Origin-Opener-Policy`/`Cross-Origin-Resource-Policy` (no aplicats per no arriscar iframes).
 
-- [ ] **19. Pàgines legals i privacitat**
-  - No existeixen pàgines d'Avís legal, Privacitat ni Cookies.
-  - Amb iframes de Wikiloc/Google/Sportmaniacs/CronoCheck i fotos de menors, és important tenir-les i informar del consentiment de tercers.
+- [x] **19. Pàgines legals i privacitat** — **Fet (17/12/2026), text esborrany pendent de revisió de l'organització**
+  - Publicades `/avis-legal/`, `/privatitat/` i `/cookies/` (estàtiques, `PaginaLegal.astro`), enllaçades a la barra legal del footer de totes les pàgines.
+  - Privacitat i Cookies identifiquen els tercers (Cloudflare, CronoCheck, Sportmaniacs, Google Maps, Wikiloc, ICGC, Sanity, Facebook/Instagram), finalitats, base jurídica, drets i gestió de cookies. Queden pendents les dades identificatives (NIF/domicili) i la revisió legal.
 
 - [ ] **20. Webhook i backups**
   - Filtrar el webhook de Sanity per no rebildar amb esborranys (`!(_id in path("drafts.**"))`).
@@ -249,7 +250,7 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 - [ ] Partir `/resultats` per edició.
 - [ ] Optimitzar logos de patrocinadors i imatges PortableText.
 - [ ] Façanes click-to-load per als iframes.
-- [ ] Capçaleres de seguretat (Permissions-Policy, CSP Report-Only) i pàgines legals.
+- [x] Capçaleres de seguretat (Permissions-Policy, CSP enforcing) i pàgines legals.
 
 ### Setmana 3 — SEO, accessibilitat i producte
 

@@ -123,6 +123,7 @@ No inventar canvis de comportament fora dels specs sense actualitzar el change c
 - Idioma de la web i dels textos: **català**.
 - Imatges: passar sempre per `Imatge.astro` o generar `srcset` des de Sanity; no fer servir `<img>` amb URL de Sanity a pèl en codi nou.
 - Contingut: no hardcodejar dades d'edició, recorreguts o resultats si existeixen a Sanity.
+- **CSP enforcing** activa a `public/_headers`; qualsevol tercer nou (script, imatge, iframe, connexió) s'ha d'afegir a la directiva corresponent de la CSP, als dominis permesos d'iframe de `src/lib/seguretat.ts` si escau i a les pàgines legals. Els scripts inline executables no estan permesos: calen fitxers externs (els blocs JSON-LD/JSON de dades sí que es permeten).
 - Queries GROQ: centralitzades a `src/lib/sanity.ts`.
 - URL canònica: `Astro.site` (definit a `astro.config.mjs`; helper `src/lib/site.ts`); no duplicar el domini amb valors diferents.
 - Estils: Tailwind; evitar CSS inline nou.

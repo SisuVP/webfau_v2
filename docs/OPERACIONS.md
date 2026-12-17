@@ -44,6 +44,41 @@ Cal confirmació abans de desplegar canvis de schema, perquè afecten els editor
 
 Cada publicació a l'Studio regenera la web (~1 min).
 
+## Capçaleres de seguretat i CSP
+
+`public/_headers` (format Cloudflare Pages) defineix per a `/*`:
+
+- `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options` i `Referrer-Policy`.
+- `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+- `Content-Security-Policy` en mode **enforcing**. La política actual és:
+
+```text
+default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self';
+script-src 'self' https://static.cloudflareinsights.com;
+style-src 'self' 'unsafe-inline';
+img-src 'self' data: https://cdn.sanity.io https://geoserveis.icgc.cat https://tilemaps.icgc.cat;
+font-src 'self';
+connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com;
+frame-src https://cronocheck.com https://sportmaniacs.com https://www.google.com;
+upgrade-insecure-requests
+```
+
+- Per a `/_astro/*` es manté `Cache-Control: public, max-age=31536000, immutable`. Mai s'ha de cachejar l'HTML amb `immutable`.
+- Els scripts de component d'Astro surten com a fitxers externs perquè `astro.config.mjs` té `vite.build.assetsInlineLimit: 0`; d'aquesta manera `script-src` pot ser estricte sense hashes ni `unsafe-inline`. Només queden blocs de dades inline (`application/ld+json` i `application/json`), que no són codi executable.
+- `style-src` permet `'unsafe-inline'` perquè Leaflet i alguns components fan servir atributs `style`; és una excepció acceptada per als estils.
+
+### Com afegir un domini o servei de tercers
+
+1. **Identifica el tipus de recurs**: script, imatge, connexió (`fetch`/XHR/beacon), iframe, font, mitjà o formulari.
+2. **Actualitza la directiva corresponent** de `Content-Security-Policy` a `public/_headers` (p. ex. `img-src` per a imatges, `frame-src` per a iframes, `connect-src` per a peticions, `script-src` per a JS extern). Escriu el domini concret amb `https://` (evita `*` si no és imprescindible).
+3. **Si és un iframe**, afegeix el domini també a `DOMINIS_IFRAME_PERMESOS` de `src/lib/seguretat.ts`, valida la URL amb `urlIframePermesa` a la pàgina i, si ha de carregar-se després d'una acció de l'usuari, fes servir `FacanaEmbed.astro` (o `EmbedDirecte.astro` si és contingut directe sol·licitat, com CronoCheck).
+4. **Actualitza les pàgines legals**: Privacitat (destinatari, finalitat, base jurídica i enllaç a la seva política) i Cookies (taula de serveis i si instal·len cookies o emmagatzematge). Si és una xarxa social o un servei nou, revisa també `src/pages/cookies.astro`.
+5. **Si el tercer instal·la cookies o emmagatzematge**, valora si cal consentiment previ; per defecte, els embeds no essencials es carreguen amb façana click-to-load.
+6. **Valida-ho** abans i després de desplegar:
+   - `npm run build` i `npm run test:e2e` (el test `e2e/capcaleres.spec.ts` comprova la política i que no hi hagi scripts inline executables; `e2e/seguretat.spec.ts` valida la llista d'iframes).
+   - Al preview/test, comprova capçaleres amb `curl -I https://cursadelfau.org/` (o la URL de preview) i navega per home, resultats, recorreguts, localitzacions, inscripcions, imatges i pàgines legals recollint possibles violacions de CSP a la consola del navegador.
+   - Per provar una política nova sense risc, desplega-la primer com a `Content-Security-Policy-Report-Only` (només informa, no bloqueja), corregeix les violacions i passa-la a `Content-Security-Policy` quan estigui neta. Es pot comprovar un canvi a la CSP localment amb un servidor estàtic que afegeixi la capçalera, perquè `astro preview` no llegeix `_headers`.
+
 ## Backups de Sanity
 
 Abans de canvis d'esquema o operacions massives, exportar el dataset:

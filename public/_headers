@@ -1,13 +1,13 @@
 # Capçaleres de seguretat (format Cloudflare Pages / Netlify-style).
 # S'apliquen només si l'allotjament les respecta; si no, són ignorades.
 # HSTS sense includeSubDomains per no afectar subdominis que no controlem.
-/*
+/* 
   Strict-Transport-Security: max-age=63072000
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.sanity.io https://geoserveis.icgc.cat https://tilemaps.icgc.cat; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src https://cronocheck.com https://sportmaniacs.com https://www.google.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.sanity.io https://geoserveis.icgc.cat https://tilemaps.icgc.cat; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src https://cronocheck.com https://sportmaniacs.com https://www.google.com; upgrade-insecure-requests
 
 # Assets amb hash de contingut (Astro canvia el nom a cada build): es poden
 # cachejar per sempre. MAI aplicar-ho a l'HTML: si no, els canvis de contingut

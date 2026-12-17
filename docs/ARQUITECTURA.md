@@ -54,13 +54,16 @@ Conseqüències pràctiques:
 | `/imatges/[any]/` | `src/pages/imatges/[any].astro` | Galeries de fotos d'una edició (enllaços externs) |
 | `/programa/` | `src/pages/programa.astro` | Programa de l'edició actual (Portable Text) |
 | `/reglament/` | `src/pages/reglament.astro` | Reglament de l'edició actual (Portable Text) |
+| `/avis-legal/` | `src/pages/avis-legal.astro` | Avís legal (esborrany pendent de revisió) |
+| `/privatitat/` | `src/pages/privatitat.astro` | Política de privacitat (esborrany pendent de revisió) |
+| `/cookies/` | `src/pages/cookies.astro` | Política de cookies (esborrany pendent de revisió) |
 | `/404` | `src/pages/404.astro` | Pàgina no trobada (`noindex`) |
 
 Totes les rutes són estàtiques; `recorregut/[slug]`, `pagina/[slug]` i `resultats/[any]` generen les pàgines amb `getStaticPaths()` a partir de Sanity.
 
 ### Peu de pàgina
 
-- El footer té quatre blocs: marca i «Organitza: Club Excursionista Maçanetenc», **La cursa** (Recorreguts, Inscripcions, Programa, Reglament, Resultats i Imatges), **Territori** (les pàgines de Sanity amb `mostraAlMenu` excepte Contacte) i **Contacte** (correu, Facebook, Instagram i enllaç a la pàgina de contacte). Contacte no barreja amb Territori ni els canals directes amb La cursa.
+- El footer té quatre blocs: marca i «Organitza: Club Excursionista Maçanetenc», **La cursa** (Recorreguts, Inscripcions, Programa, Reglament, Resultats i Imatges), **Territori** (les pàgines de Sanity amb `mostraAlMenu` excepte Contacte) i **Contacte** (correu, Facebook, Instagram i enllaç a la pàgina de contacte). Contacte no barreja amb Territori ni els canals directes amb La cursa. A sota hi ha una barra amb l'any, l'organitzador i els enllaços legals (Avís legal, Privacitat i Cookies).
 
 ### Barra de navegació
 
@@ -134,7 +137,16 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 - `src/lib/site.ts` és la font única per construir URLs absolutes a partir d'`Astro.site`.
 - `src/lib/seguretat.ts` valida URLs de Sanity (enllaços `http(s)` i iframes `https` amb allowlist de dominis) i escapa atributs com l'`alt` de Portable Text. Wikiloc no és a l'allowlist: el mapa es dibuixa al propi lloc.
 - `public/robots.txt` apunta al sitemap de producció.
-- `public/_headers` defineix capçaleres de seguretat bàsiques i cache immutable per a `/_astro/*`. La CSP s'exclou deliberadament fins a provar-la a test.
+- `public/_headers` defineix les capçaleres de seguretat: HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` (`camera=(), microphone=(), geolocation=()`) i una **CSP enforcing** (`Content-Security-Policy`), a més de la cache immutable per a `/_astro/*`.
+- La CSP és estricta en scripts (`'self'` + `https://static.cloudflareinsights.com`, sense `unsafe-inline` ni `unsafe-eval`). Els scripts de component d'Astro s'emeten com a fitxers externs gràcies a `vite.build.assetsInlineLimit: 0` a `astro.config.mjs`; només resten blocs de dades inline (`application/ld+json` i `application/json`), que no són codi executable. `style-src` admet `'unsafe-inline'` perquè Leaflet i alguns components fan servir atributs `style`.
+- Allowlist actual de la CSP:
+  - `script-src`: `'self'`, `https://static.cloudflareinsights.com` (beacon de Cloudflare).
+  - `img-src`: `'self'`, `data:`, `https://cdn.sanity.io`, `https://geoserveis.icgc.cat`, `https://tilemaps.icgc.cat`.
+  - `connect-src`: `'self'`, `https://cloudflareinsights.com`, `https://static.cloudflareinsights.com`.
+  - `frame-src`: `https://cronocheck.com` (formulari d'inscripcions), `https://sportmaniacs.com` (iframe legacy de resultats), `https://www.google.com` (fallback de Localitzacions si falla el KML).
+  - `font-src 'self'`; `object-src 'none'`; `base-uri 'self'`; `frame-ancestors 'self'`; `form-action 'self'`; `upgrade-insecure-requests`.
+- En afegir un servei de tercers cal actualitzar alhora la CSP de `public/_headers`, la llista `DOMINIS_IFRAME_PERMESOS` de `src/lib/seguretat.ts` si és un iframe, i les pàgines legals (vegeu `docs/OPERACIONS.md`).
+- Les pàgines legals (`/avis-legal/`, `/privatitat/`, `/cookies/`) són estàtiques (`PaginaLegal.astro`), enllaçades des de la barra inferior del footer, i mostren un avís d'esborrany fins que l'organització en validi el text.
 - `docs/redirects-migracio.txt` és l'esborrany de redirects de la web antiga; **no està actiu** fins que es copiï a `public/_redirects`.
 
 ## Entorns

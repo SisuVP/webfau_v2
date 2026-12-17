@@ -80,10 +80,10 @@ Pàgines lliures (El Fau, Maçanet de Cabrenys, Localitzacions, Contacte, Palmar
 | `slug` | slug (source: titol) | URL `/pagina/[slug]/` |
 | `cos` | array `block` \| `image` | Contingut Portable Text (la marca «code» no es fa servir i es renderitza com a text normal); les imatges han de portar `alt` |
 | `embedUrl` | url | A Localitzacions, font del mapa propi (KML del My Maps en build) i de l'enllaç «Obre a Google Maps»; a la resta, iframe opcional amb façana click-to-load |
-
-A **Localitzacions**, el mapa propi tradueix els noms dels placemarks del Google My Maps: `Sortida - Arribada` (bandera), `Aparcament`, `Dutxes`, `Recollida de dorsals` (recollida el dia abans a la Seu del CEM, símbol vectorial del CEM) i `Cursa del Fau` (recollida el dia de la cursa al Camp de Futbol, icona de dorsal). Si s'afegeix un placemark nou amb un altre nom, surt amb icona de pin i el mateix nom. Els logos originals del CEM són a `docs/logos/`.
 | `mostraAlMenu` | boolean (initial: true) | Si true, apareix al menú/footer (`paginesMenu`) |
 | `ordre` | number | Ordre al menú |
+
+A **Localitzacions**, el mapa propi tradueix els noms dels placemarks del Google My Maps: `Sortida - Arribada` (bandera), `Aparcament`, `Dutxes`, `Recollida de dorsals` (recollida el dia abans a la Seu del CEM, símbol vectorial del CEM) i `Cursa del Fau` (recollida el dia de la cursa al Camp de Futbol, icona de dorsal). Si s'afegeix un placemark nou amb un altre nom, surt amb icona de pin i el mateix nom. Els logos originals del CEM són a `docs/logos/`.
 
 ---
 
@@ -115,6 +115,26 @@ Totes les consultes són a `src/lib/sanity.ts` (`queries`):
 - `paginaSlugs` — slugs de pàgines.
 - `paginaBySlug` — detall d'una pàgina.
 - `paginesMenu` — pàgines marcades per al menú/footer.
+
+## Pàgines legals
+
+Les pàgines **Avís legal** (`/avis-legal/`), **Política de privacitat** (`/privatitat/`) i **Política de cookies** (`/cookies/`) són pàgines estàtiques d'Astro (no són a Sanity):
+
+- `src/pages/avis-legal.astro`
+- `src/pages/privatitat.astro`
+- `src/pages/cookies.astro`
+- El marc comú (Layout, Header, Footer, títol i avís d'esborrany) és `src/components/PaginaLegal.astro`; l'estil del text és la classe `.legal` de `src/styles/global.css`.
+
+Com editar-les:
+
+1. El text és dins de cada pàgina `.astro`; els elements habituals són `<h2>`, `<p>`, `<ul>`, `<a href="...">`, i a Cookies una `<table>` dins d'un `<div class="overflow-x-auto">`.
+2. **Mentre no les revisi l'organització** han de mantenir l'avís d'esborrany de `PaginaLegal.astro`. Quan estiguin validades, es pot substituir per la data de darrera actualització. Cal omplir les dades identificatives pendents (NIF i domicili) a Avís legal i Privacitat.
+3. Si s'afegeix o es canvia un servei de tercers (script, imatge, iframe, analítica, xarxa social), cal actualitzar:
+   - la pàgina de **Privacitat** (responsable, finalitat, base jurídica, destinatari i enllaç a la seva política);
+   - la pàgina de **Cookies** (taula de serveis, si instal·len cookies o emmagatzematge i quan es carreguen);
+   - la CSP de `public/_headers` i, si és un iframe, `DOMINIS_IFRAME_PERMESOS` a `src/lib/seguretat.ts` (vegeu `docs/OPERACIONS.md`);
+   - el footer només si cal afegir un enllaç legal nou (la barra inferior enllaça les tres pàgines legals a través de `Footer.astro`).
+4. Les pàgines legals les enllaça el footer de totes les pàgines (`<nav aria-label="Legal">`), i hi ha tests a `e2e/legal.spec.ts` que comproven les URL, els títols, l'avís d'esborrany i que les polítiques esmentin els tercers.
 
 ## Camps candidats (no existeixen encara)
 
