@@ -139,10 +139,10 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 
 ## P1 — UX/UI i accessibilitat
 
-- [ ] **21. Navegació i focus**
-  - Afegir **skip link** (“Salta al contingut”) i `<main id="contingut">`.
-  - Afegir `scroll-margin-top` a `#curses`, `#programa`, `#sponsors`, `#contacte` i futurs anchors (el header és `fixed` i ara tapa el títol).
-  - Estils `focus-visible` clars; ara el cercador de resultats té `focus:outline-none` amb només canvi de border.
+- [x] **21. Navegació i focus** — **Fet (17/12/2026)**
+  - **Skip link** (“Salta al contingut”) a `Layout.astro` i `<main id="contingut" tabindex="-1">` a totes les pàgines.
+  - `html { scroll-padding-top: 4.5rem }` perquè els anchors no quedin tapats pel header fix.
+  - Cercador de resultats amb `focus-visible` d'alt contrast; també s'han corregit els noms accessibles de Contacte, els encapçalaments de Programa/Reglament/Palmarès (h3→h2), els desbordaments a 320/1024 px i els marcadors solapats de Localitzacions.
 
 - [ ] **22. Menú mòbil**
   - Tancar amb `Escape`, bloqueig de scroll del body, gestió de focus (tornar al botó) i actualitzar `aria-label` quan es tanca clicant un enllaç (ara queda “Tancar menú”).
@@ -169,8 +169,8 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 
 - [ ] **27. Detalls d'accessibilitat i motion**
   - `prefers-reduced-motion` per desactivar `hover:-translate-y-1`, `scale-105` i animacions.
-  - Footer: `md:grid-cols-2 lg:grid-cols-4`, `break-all` a l'email i més padding/tap targets als enllaços.
-  - Bons estats buits a `programa` i `reglament` si Sanity no retorna contingut.
+  - Footer: `md:grid-cols-2 lg:grid-cols-4`, `break-all` a l'email i més padding/tap targets als enllaços. *(Fet el 17/12/2026: `min-w-0` i `wrap-anywhere` a l'email per evitar el desbordament a 1024 px; resta pendent el padding/tap targets.)*
+  - Bons estats buits a `programa` i `reglament` si Sanity no retorna contingut. *(Fet.)*
 
 ---
 

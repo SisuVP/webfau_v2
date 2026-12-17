@@ -31,6 +31,21 @@ test('localitzacions: mapa propi amb els punts del My Maps i text normal', async
   await expect(mapa).toHaveAttribute('role', 'region');
   await expect(mapa).toHaveAttribute('tabindex', '0');
   await expect(mapa.locator('.leaflet-marker-icon.mapa-icona-icon')).toHaveCount(5);
+  // Els marcadors que se superposen es separen en la vista inicial perquè
+  // siguin objectius tàctils accessibles.
+  const solapats = await mapa.locator('.leaflet-marker-icon.mapa-icona-icon').evaluateAll((els) => {
+    const caixes = els.map((el) => el.getBoundingClientRect());
+    let total = 0;
+    for (let i = 0; i < caixes.length; i++) {
+      for (let j = i + 1; j < caixes.length; j++) {
+        const a = caixes[i];
+        const b = caixes[j];
+        if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) total++;
+      }
+    }
+    return total;
+  });
+  expect(solapats).toBe(0);
   await expect.poll(() => peticions.some((u) => u.includes('mapa-base/wmts/orto/'))).toBe(true);
   await expect.poll(() => peticions.some((u) => u.includes('mapfactory/wmts/toponimia/'))).toBe(true);
 

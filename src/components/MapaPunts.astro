@@ -111,6 +111,7 @@ const id = `mapa-${nom
 
     const mapa = creaMapa(el);
     const limits: [number, number][] = [];
+    const marcadors: { p: Punt; marcador: L.Marker; linia?: L.Polyline }[] = [];
 
     for (const p of punts) {
       limits.push([p.lat, p.lon]);
@@ -122,15 +123,75 @@ const id = `mapa-${nom
         popupAnchor: [0, -16],
       });
       const titol = p.detall ? `${p.etiqueta} · ${p.detall}` : p.etiqueta;
-      L.marker([p.lat, p.lon], { icon: icona, title: titol, alt: titol })
+      const marcador = L.marker([p.lat, p.lon], { icon: icona, title: titol, alt: titol })
         .addTo(mapa)
         .bindPopup(`${escapaHtml(p.etiqueta)}${p.detall ? `<br>${escapaHtml(p.detall)}` : ''}`);
+      marcadors.push({ p, marcador });
     }
+
+    // Separa els marcadors que se superposen en la vista actual (perquè es
+    // puguin tocar amb el dit) i els uneix amb una línia al punt real. En fer
+    // zoom, quan ja no es toquen, tornen a la seva posició exacta.
+    const recoloca = () => {
+      for (const m of marcadors) {
+        m.marcador.setLatLng([m.p.lat, m.p.lon]);
+        if (m.linia) {
+          m.linia.remove();
+          m.linia = undefined;
+        }
+      }
+
+      const posicions = marcadors.map((m) => mapa.latLngToContainerPoint([m.p.lat, m.p.lon]));
+      const offsets = marcadors.map(() => ({ x: 0, y: 0 }));
+      const minDistancia = 46;
+
+      for (let iteracio = 0; iteracio < 10; iteracio++) {
+        let mogut = false;
+        for (let i = 0; i < marcadors.length; i++) {
+          for (let j = i + 1; j < marcadors.length; j++) {
+            let dx = posicions[i].x + offsets[i].x - (posicions[j].x + offsets[j].x);
+            let dy = posicions[i].y + offsets[i].y - (posicions[j].y + offsets[j].y);
+            let distancia = Math.hypot(dx, dy);
+            if (distancia >= minDistancia) continue;
+            if (distancia < 0.01) {
+              dx = 1;
+              dy = 0;
+              distancia = 1;
+            }
+            const desplacament = (minDistancia - distancia) / 2;
+            const ux = dx / distancia;
+            const uy = dy / distancia;
+            offsets[i].x += ux * desplacament;
+            offsets[i].y += uy * desplacament;
+            offsets[j].x -= ux * desplacament;
+            offsets[j].y -= uy * desplacament;
+            mogut = true;
+          }
+        }
+        if (!mogut) break;
+      }
+
+      marcadors.forEach((m, i) => {
+        const o = offsets[i];
+        if (Math.abs(o.x) < 0.5 && Math.abs(o.y) < 0.5) return;
+        const desti = mapa.containerPointToLatLng([posicions[i].x + o.x, posicions[i].y + o.y]);
+        m.marcador.setLatLng(desti);
+        m.linia = L.polyline(
+          [
+            [m.p.lat, m.p.lon],
+            [desti.lat, desti.lng],
+          ],
+          { color: '#0b100e', weight: 2, opacity: 0.55, interactive: false },
+        ).addTo(mapa);
+      });
+    };
 
     if (limits.length === 1) {
       mapa.setView(limits[0], 15);
     } else {
       mapa.fitBounds(L.latLngBounds(limits), { padding: [40, 40], maxZoom: 16 });
     }
+    recoloca();
+    mapa.on('zoomend resize', recoloca);
   }
 </script>
