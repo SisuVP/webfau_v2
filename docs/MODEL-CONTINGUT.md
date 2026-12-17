@@ -118,17 +118,17 @@ Totes les consultes són a `src/lib/sanity.ts` (`queries`):
 
 ## Pàgines legals
 
-Les pàgines **Avís legal** (`/avis-legal/`), **Política de privacitat** (`/privatitat/`) i **Política de cookies** (`/cookies/`) són pàgines estàtiques d'Astro (no són a Sanity):
+Les pàgines **Avís legal** (`/avis-legal/`), **Política de privacitat** (`/privacitat/`) i **Política de cookies** (`/cookies/`) són pàgines estàtiques d'Astro (no són a Sanity):
 
 - `src/pages/avis-legal.astro`
-- `src/pages/privatitat.astro`
+- `src/pages/privacitat.astro`
 - `src/pages/cookies.astro`
 - El marc comú (Layout, Header, Footer, títol i avís d'esborrany) és `src/components/PaginaLegal.astro`; l'estil del text és la classe `.legal` de `src/styles/global.css`.
 
 Com editar-les:
 
 1. El text és dins de cada pàgina `.astro`; els elements habituals són `<h2>`, `<p>`, `<ul>`, `<a href="...">`, i a Cookies una `<table>` dins d'un `<div class="overflow-x-auto">`.
-2. **Mentre no les revisi l'organització** han de mantenir l'avís d'esborrany de `PaginaLegal.astro`. Quan estiguin validades, es pot substituir per la data de darrera actualització. Les dades identificatives del Club Excursionista Maçanetenc (NIF G17822032, C/ Rectoria 16, 17720 Maçanet de Cabrenys) i el correu `info@clubexcursionistamassanetenc.cat` ja són a Avís legal i Privacitat; si canvien, cal actualitzar-les totes dues pàgines.
+2. **Mentre no les revisi l'organització** han de mantenir l'avís d'esborrany de `PaginaLegal.astro`. Quan estiguin validades, es pot substituir per la data de darrera actualització. Les dades identificatives del Club Excursionista Maçanetenc (CIF G17822032, C/ Rectoria 16, 17720 Maçanet de Cabrenys) i el correu `info@clubexcursionistamassanetenc.cat` ja són a Avís legal i Privacitat; si canvien, cal actualitzar-les totes dues pàgines.
 3. Si s'afegeix o es canvia un servei de tercers (script, imatge, iframe, analítica, xarxa social), cal actualitzar:
    - la pàgina de **Privacitat** (responsable, finalitat, base jurídica, destinatari i enllaç a la seva política);
    - la pàgina de **Cookies** (taula de serveis, si instal·len cookies o emmagatzematge i quan es carreguen);

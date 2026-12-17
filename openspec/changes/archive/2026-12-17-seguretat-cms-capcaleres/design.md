@@ -64,8 +64,8 @@ Vegeu `proposal.md` i els specs `seguretat-contingut`, `capcaleres-seguretat` i 
 
 ### Pàgines legals
 
-- `src/pages/avis-legal.astro`, `src/pages/privatitat.astro` i `src/pages/cookies.astro` són pàgines estàtiques amb el marc comú `PaginaLegal.astro`; s'enllacen des de la barra legal del footer de totes les pàgines.
-- El text legal és responsabilitat de l'organització: cada pàgina mostra un avís visible d'esborrany i cal completar NIF/domicili abans de publicar. Privacitat i Cookies identifiquen Cloudflare, CronoCheck, Sportmaniacs, Google Maps, Wikiloc, ICGC, Sanity i Facebook/Instagram, finalitats, base jurídica, drets i gestió de cookies.
+- `src/pages/avis-legal.astro`, `src/pages/privacitat.astro` i `src/pages/cookies.astro` són pàgines estàtiques amb el marc comú `PaginaLegal.astro`; s'enllacen des de la barra legal del footer de totes les pàgines.
+- El text legal és responsabilitat de l'organització: cada pàgina mostra un avís visible d'esborrany i cal completar CIF/domicili abans de publicar. Privacitat i Cookies identifiquen Cloudflare, CronoCheck, Sportmaniacs, Google Maps, Wikiloc, ICGC, Sanity i Facebook/Instagram, finalitats, base jurídica, drets i gestió de cookies.
 - Els embeds no essencials (Sportmaniacs legacy i fallback de Google Maps) es carreguen amb façana click-to-load; CronoCheck a Inscripcions és el contingut sol·licitat i es carrega directament.
 
 ## Risks / Trade-offs

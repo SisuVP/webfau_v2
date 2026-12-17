@@ -55,7 +55,7 @@ Conseqüències pràctiques:
 | `/programa/` | `src/pages/programa.astro` | Programa de l'edició actual (Portable Text) |
 | `/reglament/` | `src/pages/reglament.astro` | Reglament de l'edició actual (Portable Text) |
 | `/avis-legal/` | `src/pages/avis-legal.astro` | Avís legal (esborrany pendent de revisió) |
-| `/privatitat/` | `src/pages/privatitat.astro` | Política de privacitat (esborrany pendent de revisió) |
+| `/privacitat/` | `src/pages/privacitat.astro` | Política de privacitat (esborrany pendent de revisió) |
 | `/cookies/` | `src/pages/cookies.astro` | Política de cookies (esborrany pendent de revisió) |
 | `/404` | `src/pages/404.astro` | Pàgina no trobada (`noindex`) |
 
@@ -146,7 +146,7 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
   - `frame-src`: `https://cronocheck.com` (formulari d'inscripcions), `https://sportmaniacs.com` (iframe legacy de resultats), `https://www.google.com` (fallback de Localitzacions si falla el KML).
   - `font-src 'self'`; `object-src 'none'`; `base-uri 'self'`; `frame-ancestors 'self'`; `form-action 'self'`; `upgrade-insecure-requests`.
 - En afegir un servei de tercers cal actualitzar alhora la CSP de `public/_headers`, la llista `DOMINIS_IFRAME_PERMESOS` de `src/lib/seguretat.ts` si és un iframe, i les pàgines legals (vegeu `docs/OPERACIONS.md`).
-- Les pàgines legals (`/avis-legal/`, `/privatitat/`, `/cookies/`) són estàtiques (`PaginaLegal.astro`), enllaçades des de la barra inferior del footer, i mostren un avís d'esborrany fins que l'organització en validi el text.
+- Les pàgines legals (`/avis-legal/`, `/privacitat/`, `/cookies/`) són estàtiques (`PaginaLegal.astro`), enllaçades des de la barra inferior del footer, i mostren un avís d'esborrany fins que l'organització en validi el text.
 - `docs/redirects-migracio.txt` és l'esborrany de redirects de la web antiga; **no està actiu** fins que es copiï a `public/_redirects`.
 
 ## Entorns

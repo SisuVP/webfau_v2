@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 const pagines = [
   { ruta: '/avis-legal/', titol: 'Avís legal', enllac: 'Avís legal' },
-  { ruta: '/privatitat/', titol: 'Política de privacitat', enllac: 'Privacitat' },
+  { ruta: '/privacitat/', titol: 'Política de privacitat', enllac: 'Privacitat' },
   { ruta: '/cookies/', titol: 'Política de cookies', enllac: 'Cookies' },
 ];
 
@@ -29,7 +29,7 @@ test('pàgines legals amb URL pròpia i enllaçades des del footer de totes les 
 });
 
 test('les polítiques identifiquen els tercers i com exercir els drets', async ({ page }) => {
-  await page.goto('/privatitat/');
+  await page.goto('/privacitat/');
   const text = await page.locator('main').innerText();
   for (const tercer of [
     'Cloudflare',
