@@ -1,0 +1,4 @@
+# Redirects actius (Cloudflare Pages). Els redirects de llegat de la web antiga
+# són a docs/redirects-migracio.txt i s'afegiran quan s'activi la migració.
+/privatitat/  /privacitat/  301
+/privatitat   /privacitat/  301
