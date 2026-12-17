@@ -48,6 +48,22 @@
 .richtext a { color: var(--color-fau-600); text-decoration: underline; }
 .richtext-dark a { color: var(--color-fau-400); }
 
+/* Contingut de les pàgines legals (text semàntic, sense classes a cada node). */
+.legal h2 { font-family: var(--font-display); margin: 1.75rem 0 0.5rem; font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.legal h3 { margin: 1.25rem 0 0.25rem; font-size: 1rem; font-weight: 700; }
+.legal p, .legal li { margin: 0.6rem 0; font-size: 0.9375rem; line-height: 1.7; color: #44403c; }
+.legal ul, .legal ol { margin: 0.5rem 0; padding-left: 1.35rem; }
+.legal ul { list-style: disc; }
+.legal ol { list-style: decimal; }
+.legal li { margin: 0.25rem 0; }
+.legal a { color: var(--color-fau-600); font-weight: 600; text-decoration: underline; }
+.legal a:hover { color: var(--color-fau-400); }
+.legal strong { color: #1c1917; font-weight: 700; }
+.legal table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; text-align: left; }
+.legal th, .legal td { border: 1px solid #e7e5e4; padding: 0.5rem 0.75rem; vertical-align: top; color: #44403c; }
+.legal th { background: #f5f5f4; color: #1c1917; font-weight: 700; }
+.legal code { border-radius: 0.25rem; background: #f5f5f4; padding: 0.1rem 0.3rem; font-size: 0.85em; }
+
 /* Etiqueta del mapa del recorregut. Leaflet injecta els seus estils fora de
    cap capa, així que cal més especificitat per sobreescriure els del tooltip. */
 div.leaflet-tooltip.mapa-etiqueta {

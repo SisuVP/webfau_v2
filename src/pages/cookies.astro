@@ -1,0 +1,115 @@
+---
+import PaginaLegal from '../components/PaginaLegal.astro';
+---
+
+<PaginaLegal
+  titol="Política de cookies"
+  descripcio="Quines cookies i serveis de tercers utilitza la web de la Cursa del Fau i com gestionar-les al teu navegador."
+>
+  <h2>Què són les cookies</h2>
+  <p>
+    Les cookies són petits fitxers que els llocs web guarden al navegador per recordar informació o
+    mesurar l'ús del servei. També existeixen tecnologies similars, com l'emmagatzematge local del
+    navegador.
+  </p>
+
+  <h2>Cookies pròpies</h2>
+  <p>
+    Aquesta web <strong>no utilitza cookies pròpies de primera part</strong> ni emmagatzematge local per
+    identificar-te o fer-te seguiment. No hi ha publicitat ni perfilat comercial.
+  </p>
+
+  <h2>Serveis de tercers</h2>
+  <div class="overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Servei</th>
+          <th>Quan es carrega</th>
+          <th>Cookies o emmagatzematge</th>
+          <th>Finalitat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cloudflare</strong> (allotjament i seguretat)</td>
+          <td>Sempre</td>
+          <td>Pot establir cookies tècniques estrictament necessàries (per exemple, protecció davant de bots, com <code>__cf_bm</code>)</td>
+          <td>Seguretat, disponibilitat i bon funcionament del lloc</td>
+        </tr>
+        <tr>
+          <td><strong>Cloudflare Web Analytics</strong></td>
+          <td>Si el beacon està activat a l'entorn</td>
+          <td>Sense cookies ni emmagatzematge local</td>
+          <td>Estadístiques agregades de visites</td>
+        </tr>
+        <tr>
+          <td><strong>CronoCheck</strong></td>
+          <td>En obrir la pàgina d'inscripcions (el formulari s'hi incrusta directament)</td>
+          <td>Pot instal·lar cookies pròpies necessàries per al formulari i la sessió d'inscripció</td>
+          <td>Tramitar la inscripció a la cursa</td>
+        </tr>
+        <tr>
+          <td><strong>Google Maps</strong></td>
+          <td>Només si es mostra el mapa alternatiu de Google (ara el mapa és propi) o en obrir l'enllaç</td>
+          <td>Pot instal·lar cookies pròpies</td>
+          <td>Mostrar el mapa de localitzacions</td>
+        </tr>
+        <tr>
+          <td><strong>Sportmaniacs</strong></td>
+          <td>Només en edicions amb iframe de resultats, després de clicar la façana</td>
+          <td>Pot instal·lar cookies pròpies</td>
+          <td>Mostrar la classificació</td>
+        </tr>
+        <tr>
+          <td><strong>Wikiloc, Facebook, Instagram</strong></td>
+          <td>Només quan obres els enllaços externs</td>
+          <td>No es carreguen al nostre lloc; al seu web apliquen les seves polítiques</td>
+          <td>Veure el mapa complet o les xarxes socials</td>
+        </tr>
+        <tr>
+          <td><strong>ICGC i Sanity</strong></td>
+          <td>En carregar mapes o imatges</td>
+          <td>Peticions tècniques sense cookies pròpies de la web; poden registrar IP als seus servidors</td>
+          <td>Cartografia dels mapes i imatges del contingut</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Els serveis de tercers només es carreguen quan són necessaris per al contingut que has demanat o
+    després d'una acció teva (clicar una façana o un enllaç). L'excepció és el formulari de CronoCheck:
+    en visitar la pàgina d'inscripcions el formulari és el contingut principal i es carrega directament,
+    perquè és el servei que has sol·licitat.
+  </p>
+
+  <h2>Com gestionar les cookies</h2>
+  <ul>
+    <li>
+      Pots bloquejar o eliminar les cookies des de la configuració de privacitat del teu navegador
+      (Chrome, Firefox, Safari, Edge...). Normalment es troba a <em>Configuració</em> →
+      <em>Privacitat i seguretat</em> → <em>Cookies i dades del lloc</em>.
+    </li>
+    <li>
+      També pots navegar en mode privat o de navegació privada perquè les cookies es facin servir només
+      durant la sessió.
+    </li>
+    <li>
+      Si bloqueges totes les cookies de tercers, el formulari d'inscripció, els mapes o els resultats
+      incrustats podrien no funcionar correctament.
+    </li>
+  </ul>
+
+  <h2>Consentiment</h2>
+  <p>
+    Com que no fem servir cookies pròpies no necessàries ni publicitàries, no et mostrem un banner de
+    consentiment. Els recursos de tercers no essencials s'activen només amb la teva acció, d'acord amb
+    la <a href="/privatitat/">política de privacitat</a> i l'<a href="/avis-legal/">avís legal</a>.
+  </p>
+
+  <h2>Actualitzacions</h2>
+  <p>
+    Aquesta política es pot actualitzar si canvien els serveis o la normativa. La versió vigent és la
+    que es publica en aquesta pàgina.
+  </p>
+</PaginaLegal>

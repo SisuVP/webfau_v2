@@ -19,7 +19,12 @@ export default defineConfig({
     domains: ['cdn.sanity.io'],
   },
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    build: {
+      // Els scripts de component han de sortir a fitxers externs (/_astro/*.js):
+      // així la CSP pot ser estricta sense hashes per pàgina ni inline.
+      assetsInlineLimit: 0,
+    },
   },
 
   integrations: [sitemap()]

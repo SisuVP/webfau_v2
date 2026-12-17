@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  titol: string;
+  descripcio: string;
+}
+
+const { titol, descripcio } = Astro.props;
+---
+
+<Layout title={`${titol} — Cursa del Fau`} description={descripcio}>
+  <Header />
+  <div class="bg-stone-100 pt-24 text-stone-900">
+  <main class="mx-auto max-w-3xl px-4 py-10">
+    <p><a href="/" class="text-sm font-semibold text-fau-600 underline">← Inici</a></p>
+    <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">{titol}</h1>
+
+    <div class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+      <strong>Esborrany.</strong> Aquest text és un esborrany pendent de revisió legal per part de
+      l'organització abans de la publicació definitiva. Cal completar les dades identificatives que
+      s'indiquen i validar-ne el contingut.
+    </div>
+
+    <div class="legal mt-6 rounded-lg border border-stone-200 bg-white p-8">
+      <slot />
+    </div>
+  </main>
+  </div>
+  <Footer />
+</Layout>
