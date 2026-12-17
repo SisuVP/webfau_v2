@@ -58,11 +58,9 @@ Vegeu `proposal.md` i els specs `seguretat-contingut`, `capcaleres-seguretat` i 
 
 ### Capçaleres i CSP
 
-- `public/_headers`: afegir `Permissions-Policy: camera=(), microphone=(), geolocation=()`; mantenir la resta.
-- CSP en dues fases:
-  1. `Content-Security-Policy-Report-Only` a `public/_headers` (o regla de Cloudflare per a test) amb `default-src 'self'`, `img-src 'self' data: https://cdn.sanity.io`, `script-src 'self' https://static.cloudflareinsights.com` + hashes si cal, `frame-src` amb allowlist, `connect-src 'self' https://*.sanity.io https://cloudflareinsights.com`, `style-src 'self' 'unsafe-inline'` (Tailwind/estils inline poden requerir-ho), `font-src 'self'`.
-  2. Recollir violacions a test, ajustar i passar a enforcing.
-- Alternativa per evitar hashes: moure els pocs scripts inline (menú, resultats) a mòduls externs i deixar JSON-LD (tipus no executable) fora de `script-src`; si cal, calcular hashes en una integració de build. Decidir segons el resultat de Report-Only.
+- `public/_headers`: `Permissions-Policy: camera=(), microphone=(), geolocation=()` i `Content-Security-Policy` enforcing amb allowlists tancades (script-src self + beacon de Cloudflare; img-src self, data:, cdn.sanity.io i teseles ICGC; connect-src self + cloudflareinsights.com; frame-src cronocheck.com, sportmaniacs.com i www.google.com; style-src self + unsafe-inline per Leaflet/atributs style). Es mantenen HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy i la cache immutable de `/_astro/*`.
+- Per evitar `unsafe-inline` a `script-src`, `astro.config.mjs` defineix `vite.build.assetsInlineLimit: 0`: tots els scripts de component surten a fitxers externs a `/_astro/*.js`. Els únics blocs inline que queden són dades JSON-LD/JSON, no executables. Estils: `'unsafe-inline'` es manté perquè Leaflet i components posen atributs `style`.
+- Fases: primera passada amb `Content-Security-Policy-Report-Only` al preview recollint `securitypolicyviolation` (0 violacions), i després canvi a enforcing validat amb 0 violacions de CSP, 0 errors de consola i l'E2E complet. Cada tercer nou s'afegeix a `_headers` + `DOMINIS_IFRAME_PERMESOS` + pàgines legals (procediment a `docs/OPERACIONS.md`).
 
 ### Pàgines legals
 

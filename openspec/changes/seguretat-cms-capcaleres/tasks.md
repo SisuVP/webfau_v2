@@ -19,14 +19,14 @@
 
 ## 3. Capçaleres de seguretat i CSP
 
-- [ ] 3.1 Afegir `Permissions-Policy` a `public/_headers` i verificar amb `curl -I` al preview/test que les capçaleres existents i la cache immutable es mantenen
-- [ ] 3.2 Desplegar `Content-Security-Policy-Report-Only` amb la política restrictiva a test i recollir les violacions navegant per home, resultats, recorreguts, pàgines i imatges
-- [ ] 3.3 Resoldre les violacions (moure scripts inline a fitxers o afegir hashes) i verificar que les funcionalitats de menú, resultats, façanes i beacon funcionen
-- [ ] 3.4 Activar la CSP en mode enforcing a test, verificar zero errors de consola i documentar la política i les allowlists a `docs/ARQUITECTURA.md`
+- [x] 3.1 Afegir `Permissions-Policy` a `public/_headers` i verificar amb `curl -I` al preview/test que les capçaleres existents i la cache immutable es mantenen
+- [x] 3.2 Desplegar `Content-Security-Policy-Report-Only` amb la política restrictiva al preview i recollir les violacions navegant per home, resultats, recorreguts, pàgines i imatges (0 violacions inesperades)
+- [x] 3.3 Resoldre les violacions: `vite.build.assetsInlineLimit: 0` fa externs els scripts d'Astro (sense inline executables) i s'ajusten les allowlists de la CSP; verificar que menú, resultats, mapes, façanes i beacon funcionen
+- [x] 3.4 Activar la CSP en mode enforcing al preview/test, verificar zero errors de consola (17 rutes + E2E 22/22) i documentar la política i les allowlists a `docs/ARQUITECTURA.md`
 
 ## 4. Pàgines legals i documentació
 
-- [ ] 4.1 Crear les pàgines d'Avís legal, Política de privacitat i Política de cookies (contingut esborrany marcat per a revisió) i verificar que es generen amb URL pròpia
-- [ ] 4.2 Enllaçar les tres pàgines al footer de totes les pàgines i verificar que els enllaços funcionen i tenen contrast i focus visibles
-- [ ] 4.3 Documentar a `docs/MODEL-CONTINGUT.md` i `docs/OPERACIONS.md` com editar el contingut legal, els tercers usats i com afegir dominis a l'allowlist
-- [ ] 4.4 Executar `npm run check`, `npm run build` i `npm run test:e2e`, i revisar les capçaleres finals a test
+- [x] 4.1 Crear les pàgines d'Avís legal, Política de privacitat i Política de cookies (contingut esborrany marcat per a revisió) i verificar que es generen amb URL pròpia
+- [x] 4.2 Enllaçar les tres pàgines al footer de totes les pàgines i verificar que els enllaços funcionen i tenen contrast i focus visibles
+- [x] 4.3 Documentar a `docs/MODEL-CONTINGUT.md` i `docs/OPERACIONS.md` com editar el contingut legal, els tercers usats i com afegir dominis a l'allowlist
+- [x] 4.4 Executar `npm run check`, `npm run build` i `npm run test:e2e`, i revisar les capçaleres finals a test/preview
