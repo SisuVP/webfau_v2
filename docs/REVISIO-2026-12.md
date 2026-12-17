@@ -129,7 +129,7 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 
 - [x] **19. Pàgines legals i privacitat** — **Fet (17/12/2026), text esborrany pendent de revisió de l'organització**
   - Publicades `/avis-legal/`, `/privatitat/` i `/cookies/` (estàtiques, `PaginaLegal.astro`), enllaçades a la barra legal del footer de totes les pàgines.
-  - Privacitat i Cookies identifiquen els tercers (Cloudflare, CronoCheck, Sportmaniacs, Google Maps, Wikiloc, ICGC, Sanity, Facebook/Instagram), finalitats, base jurídica, drets i gestió de cookies. Queden pendents les dades identificatives (NIF/domicili) i la revisió legal.
+  - Privacitat i Cookies identifiquen els tercers (Cloudflare, CronoCheck, Sportmaniacs, Google Maps, Wikiloc, ICGC, Sanity, Facebook/Instagram), finalitats, base jurídica, drets i gestió de cookies. Dades identificatives del Club Excursionista Maçanetenc (NIF G17822032) i correu `info@clubexcursionistamassanetenc.cat` posades; queda pendent la revisió legal del text per treure l'avís d'esborrany.
 
 - [ ] **20. Webhook i backups**
   - Filtrar el webhook de Sanity per no rebildar amb esborranys (`!(_id in path("drafts.**"))`).

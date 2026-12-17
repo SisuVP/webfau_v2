@@ -40,7 +40,7 @@ test('les polítiques identifiquen els tercers i com exercir els drets', async (
     'ICGC',
     'Facebook',
     'Instagram',
-    'info.cursadelfau@gmail.com',
+    'info@clubexcursionistamassanetenc.cat',
   ]) {
     expect(text).toContain(tercer);
   }
