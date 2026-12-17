@@ -146,7 +146,7 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
   - `frame-src`: `https://cronocheck.com` (formulari d'inscripcions), `https://sportmaniacs.com` (iframe legacy de resultats), `https://www.google.com` (fallback de Localitzacions si falla el KML).
   - `font-src 'self'`; `object-src 'none'`; `base-uri 'self'`; `frame-ancestors 'self'`; `form-action 'self'`; `upgrade-insecure-requests`.
 - En afegir un servei de tercers cal actualitzar alhora la CSP de `public/_headers`, la llista `DOMINIS_IFRAME_PERMESOS` de `src/lib/seguretat.ts` si és un iframe, i les pàgines legals (vegeu `docs/OPERACIONS.md`).
-- Les pàgines legals (`/avis-legal/`, `/privacitat/`, `/cookies/`) són estàtiques (`PaginaLegal.astro`), enllaçades des de la barra inferior del footer, i mostren un avís d'esborrany fins que l'organització en validi el text.
+- Les pàgines legals (`/avis-legal/`, `/privacitat/`, `/cookies/`) són estàtiques (`PaginaLegal.astro`), enllaçades des de la barra inferior del footer, i mostren un avís d'esborrany fins que l'organització en validi el text. A més, hi ha un avís amb enllaç a la política de privacitat als punts on es recullen dades: el formulari d'inscripcions (Inscripcions) i els canals de contacte (Contacte).
 - `public/_redirects` conté de moment el redirect 301 de l'antic `/privatitat/` cap a `/privacitat/`. `docs/redirects-migracio.txt` és l'esborrany de redirects de la web antiga; **no està actiu** fins que es copiï a `public/_redirects`.
 
 ## Entorns

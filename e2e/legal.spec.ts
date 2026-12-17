@@ -51,3 +51,15 @@ test('les polítiques identifiquen els tercers i com exercir els drets', async (
   expect(textCookies).toContain('CronoCheck');
   expect(textCookies).toMatch(/Com gestionar les cookies/i);
 });
+
+test('avis de privacitat als punts de recollida de dades', async ({ page }) => {
+  await page.goto('/pagina/inscripcions/');
+  const enllacInscripcions = page.locator('main').getByRole('link', { name: /política de privacitat/i });
+  await expect(enllacInscripcions).toHaveAttribute('href', '/privacitat/');
+  await expect(enllacInscripcions).toBeVisible();
+
+  await page.goto('/pagina/contacte/');
+  const enllacContacte = page.locator('main').getByRole('link', { name: /política de privacitat/i });
+  await expect(enllacContacte).toHaveAttribute('href', '/privacitat/');
+  await expect(enllacContacte).toBeVisible();
+});
