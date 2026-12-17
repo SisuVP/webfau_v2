@@ -4,7 +4,6 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PortableText from '../../components/PortableText.astro';
 import FacanaEmbed from '../../components/FacanaEmbed.astro';
-import EmbedDirecte from '../../components/EmbedDirecte.astro';
 import MapaPunts from '../../components/MapaPunts.astro';
 import Icona from '../../components/Icona.astro';
 import { sanity, queries, type Blocs } from '../../lib/sanity';
@@ -14,7 +13,8 @@ import { carregaPuntsMyMaps } from '../../lib/localitzacions';
 export async function getStaticPaths() {
   try {
     const slugs = await sanity.fetch<{ slug: string }[]>(queries.paginaSlugs);
-    return slugs.map((s) => ({ params: { slug: s.slug } }));
+    // Inscripcions té pàgina pròpia (/inscripcions/); la ruta antiga fa redirect 301.
+    return slugs.filter((s) => s.slug !== 'inscripcions').map((s) => ({ params: { slug: s.slug } }));
   } catch {
     return [];
   }
@@ -127,13 +127,6 @@ const canals = [
         </div>
         <MapaPunts nom={pagina.titol} punts={puntsLocalitzacions} />
       </section>
-    ) : embedSegur && slug === 'inscripcions' ? (
-      <div class="mt-6">
-        <p class="mb-4 rounded-lg border border-stone-200 bg-white px-4 py-3 text-sm leading-relaxed text-stone-600">
-          El formulari d'inscripció és de CronoCheck. Les dades que hi facilitis es tractaran per gestionar la teva inscripció i la teva participació a la cursa; pots consultar-ne els detalls a la <a href="/privacitat/" class="font-semibold text-fau-600 underline hover:text-fau-400">política de privacitat</a>.
-        </p>
-        <EmbedDirecte url={embedSegur} titol={pagina.titol} alcada={480} />
-      </div>
     ) : (
       embedSegur && (
         <FacanaEmbed

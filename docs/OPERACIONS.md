@@ -125,9 +125,15 @@ Referència del build de desembre de 2026: índex 12 KB; edicions de 319 a 387 K
    - publicar a Sanity (dispara rebuild).
 4. Verificar que només hi ha **una** edició `actual` i que la home, programa, reglament i JSON-LD mostren l'any correcte.
 
+### Inscripcions (CronoCheck)
+
+- Els camps `inscripcionsUrl`, `inscripcionsInici`, `inscripcionsFi` i `inscripcionsEmbedUrl` (opcional) es configuren a l'edició `actual` de Sanity. Les URL han de ser `https` i el domini de l'iframe ha de ser a l'allowlist (CronoCheck).
+- Estats calculats en build: `cursa-passada` (si la data de la cursa ja ha passat), `propera` (abans d'inici), `tancada` (després de fi), `oberta` (dins del període) o `desconegut` (sense configurar). El formulari només es carrega a `/inscripcions/` quan l'estat és `oberta`; la home i les fitxes de recorregut adapten el CTA.
+- El rebuild programat als límits d'inici/fi s'ha de configurar a Cloudflare (cron o build hook); mentrestant, cada publicació a Sanity o un rebuild manual actualitza l'estat.
+
 ## Redirects i migració de domini
 
-`docs/redirects-migracio.txt` és un esborrany **no actiu**. Per activar-lo:
+`public/_redirects` ja està actiu amb els redirects 301 de `/privatitat/` → `/privacitat/` i `/pagina/inscripcions/` → `/inscripcions/`. `docs/redirects-migracio.txt` és l'esborrany dels redirects de la web antiga, encara **no actiu**. Per activar-lo:
 
 1. Comprovar que cada destí existeix al build (`dist/`).
 2. Revisar el bloc `PENDENT` i decidir 301/302.

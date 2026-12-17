@@ -1,0 +1,191 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PortableText from '../components/PortableText.astro';
+import EmbedDirecte from '../components/EmbedDirecte.astro';
+import Icona from '../components/Icona.astro';
+import { sanity, queries, type Blocs } from '../lib/sanity';
+import {
+  estatInscripcions,
+  formataDataCursa,
+  formataDataHora,
+  type EstatInscripcions,
+} from '../lib/inscripcions';
+import { enllacosEdicioActual } from '../lib/enllacos';
+
+type RecorregutInscripcions = { nom?: string; agent?: string; distanciaKm?: number; preu?: number };
+type EdicioInscripcions = {
+  any?: number;
+  data?: string;
+  inscripcionsUrl?: string;
+  inscripcionsInici?: string;
+  inscripcionsFi?: string;
+  inscripcionsEmbedUrl?: string;
+  recorreguts?: RecorregutInscripcions[];
+};
+
+let ed: EdicioInscripcions | null = null;
+let pagina: { titol?: string; cos?: Blocs } | null = null;
+try {
+  ed = await sanity.fetch<EdicioInscripcions>(queries.edicioInscripcions);
+} catch (err) {
+  console.warn('[inscripcions] No s’han pogut carregar les dades de Sanity:', err instanceof Error ? err.message : err);
+}
+try {
+  pagina = await sanity.fetch(queries.paginaBySlug, { slug: 'inscripcions' });
+} catch {
+  // El text introductori és opcional
+}
+
+const enllacos = await enllacosEdicioActual();
+const inscripcions = estatInscripcions(
+  {
+    any: ed?.any,
+    data: ed?.data,
+    inscripcionsUrl: ed?.inscripcionsUrl,
+    inscripcionsInici: ed?.inscripcionsInici,
+    inscripcionsFi: ed?.inscripcionsFi,
+    inscripcionsEmbedUrl: ed?.inscripcionsEmbedUrl,
+  },
+  new Date(),
+);
+const any = ed?.any;
+const dataCursa = formataDataCursa(ed?.data);
+const inici = formataDataHora(inscripcions.inici);
+const fi = formataDataHora(inscripcions.fi);
+const potInscriure = inscripcions.estat === 'oberta';
+const mostrarPreus = inscripcions.estat !== 'cursa-passada' && (ed?.recorreguts?.length ?? 0) > 0;
+
+const estats: Record<EstatInscripcions, { etiqueta: string; missatge: string; classe: string }> = {
+  oberta: {
+    etiqueta: 'Inscripcions obertes',
+    missatge: `El període d'inscripcions és obert${inici ? ` del ${inici}` : ''}${fi ? ` al ${fi}` : ''}.`,
+    classe: 'border-emerald-300 bg-emerald-50 text-emerald-950',
+  },
+  propera: {
+    etiqueta: 'Inscripcions encara no obertes',
+    missatge: inici
+      ? `Les inscripcions s'obriran el ${inici}.`
+      : 'Encara no hi ha dates d’inscripció publicades.',
+    classe: 'border-amber-300 bg-amber-50 text-amber-950',
+  },
+  tancada: {
+    etiqueta: 'Inscripcions tancades',
+    missatge: fi
+      ? `El període d'inscripcions va acabar el ${fi}.`
+      : 'El període d’inscripcions ha finalitzat.',
+    classe: 'border-stone-300 bg-stone-50 text-stone-800',
+  },
+  'cursa-passada': {
+    etiqueta: 'Cursa celebrada',
+    missatge: `La cursa${any ? ` ${any}` : ''} ja s'ha celebrat. Consulta els resultats i les fotografies.`,
+    classe: 'border-stone-300 bg-stone-50 text-stone-800',
+  },
+  desconegut: {
+    etiqueta: 'Informació d’inscripcions',
+    missatge:
+      'En aquests moments no hi ha inscripcions obertes disponibles. Si tens dubtes, consulta la pàgina oficial del proveïdor o escriu-nos.',
+    classe: 'border-stone-300 bg-stone-50 text-stone-800',
+  },
+};
+const estat = estats[inscripcions.estat];
+---
+
+<Layout
+  title={`Inscripcions${any ? ` ${any}` : ''} — Cursa del Fau`}
+  description={`Informació i estat de les inscripcions de la Cursa del Fau${any ? ` ${any}` : ''}.`}
+>
+  <Header />
+  <div class="bg-stone-100 pt-24 text-stone-900">
+  <main class="mx-auto max-w-3xl px-4 py-10">
+    <p><a href="/" class="text-sm font-semibold text-fau-600 underline">← Inici</a></p>
+    <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">
+      Inscripcions{any ? <span class="text-stone-500"> · {any}</span> : null}
+    </h1>
+    {dataCursa && <p class="mt-2 text-stone-600">Cursa: {dataCursa}</p>}
+
+    <section class={`mt-6 rounded-lg border p-6 ${estat.classe}`} data-estat={inscripcions.estat}>
+      <p class="font-display text-xl font-bold uppercase tracking-wide">{estat.etiqueta}</p>
+      <p class="mt-2 text-sm leading-relaxed">{estat.missatge}</p>
+      {inscripcions.estat === 'cursa-passada' ? (
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <a href={enllacos.resultats} class="font-display inline-block rounded-full bg-fau-500 px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400">
+            Resultats
+          </a>
+          <a href={enllacos.imatges} class="font-display inline-block rounded-full border border-night-950 px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-night-950 transition hover:bg-night-950 hover:text-white">
+            Imatges
+          </a>
+        </div>
+      ) : (
+        (inscripcions.url || inscripcions.estat === 'desconegut') && (
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            {inscripcions.url && (
+              <a
+                href={inscripcions.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={
+                  potInscriure
+                    ? 'font-display inline-flex items-center gap-2 rounded-full bg-fau-500 px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400'
+                    : 'font-display inline-flex items-center gap-2 rounded-full border border-night-950 px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-night-950 transition hover:bg-night-950 hover:text-white'
+                }
+              >
+                {potInscriure ? 'Inscriu-te a CronoCheck' : "Pàgina oficial d'inscripcions"}
+                <Icona nom="extern" class="h-4 w-4" />
+              </a>
+            )}
+            {!inscripcions.url && (
+              <a href="/pagina/contacte/" class="font-display inline-block rounded-full border border-night-950 px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-night-950 transition hover:bg-night-950 hover:text-white">
+                Contacta'ns
+              </a>
+            )}
+          </div>
+        )
+      )}
+    </section>
+
+    {potInscriure && pagina?.cos?.length ? (
+      <div class="mt-6 rounded-lg border border-stone-200 bg-white p-8">
+        <PortableText value={pagina.cos} />
+      </div>
+    ) : null}
+
+    {potInscriure && inscripcions.embedUrl && (
+      <section class="mt-6">
+        <h2 class="font-display text-xl font-bold uppercase tracking-wide">Formulari d'inscripció</h2>
+        <EmbedDirecte
+          class="mt-4"
+          url={inscripcions.embedUrl}
+          titol={`Inscripcions${any ? ` ${any}` : ''}`}
+          alcada={480}
+        />
+      </section>
+    )}
+
+    {mostrarPreus && (
+      <section class="mt-6 rounded-lg border border-stone-200 bg-white p-6">
+        <h2 class="font-display text-xl font-bold uppercase tracking-wide">Preus de referència</h2>
+        <ul class="mt-4 space-y-2">
+          {(ed?.recorreguts ?? [])
+            .filter((r) => r && r.nom)
+            .map((r) => (
+              <li class="flex items-baseline justify-between gap-4 border-b border-dashed border-stone-200 pb-2 text-sm">
+                <span class="font-medium">{r.nom}</span>
+                <span class="font-bold text-fau-600">{r.preu != null ? `${r.preu} €` : '—'}</span>
+              </li>
+            ))}
+        </ul>
+        <p class="mt-3 text-xs text-stone-500">
+          El preu vigent és el que confirmi CronoCheck en formalitzar la inscripció.
+        </p>
+      </section>
+    )}
+
+    <p class="mt-6 text-xs leading-relaxed text-stone-600">
+      Les inscripcions es gestionen amb CronoCheck. Les dades que hi facilitis es tractaran per gestionar la teva inscripció i la teva participació a la cursa; pots consultar-ne els detalls a la <a href="/privacitat/" class="font-semibold text-fau-600 underline hover:text-fau-400">política de privacitat</a>.
+    </p>
+  </main>
+  </div>
+  <Footer />
+</Layout>

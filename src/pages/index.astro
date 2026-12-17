@@ -8,6 +8,7 @@ import Imatge from '../components/Imatge.astro';
 import { sanity, queries, type Blocs } from '../lib/sanity';
 import { siteUrl } from '../lib/site';
 import { enllacosEdicioActual } from '../lib/enllacos';
+import { estatInscripcions } from '../lib/inscripcions';
 
 const enllacos = await enllacosEdicioActual();
 
@@ -31,7 +32,18 @@ type Sponsor = {
   colorHex?: string;
 };
 
-let edicio: { any?: number; data?: string; programa?: Blocs; reglament?: Blocs; cartellUrl?: string; heroFonsUrl?: string } | null = null;
+let edicio: {
+  any?: number;
+  data?: string;
+  programa?: Blocs;
+  reglament?: Blocs;
+  cartellUrl?: string;
+  heroFonsUrl?: string;
+  inscripcionsUrl?: string;
+  inscripcionsInici?: string;
+  inscripcionsFi?: string;
+  inscripcionsEmbedUrl?: string;
+} | null = null;
 let recorreguts: Recorregut[] = [];
 let sponsors: Sponsor[] = [];
 
@@ -78,6 +90,18 @@ const heroFons = edicio?.heroFonsUrl ?? recorreguts.find((r) => r.imatgeUrl)?.im
 // Es calcula al build i es revalida al navegador per si el build ha quedat desfasat.
 const llindarCursa = edicio?.data ? new Date(`${edicio.data}T12:00:00`) : null;
 const cursaPassadaBuild = llindarCursa ? Date.now() >= llindarCursa.getTime() : false;
+const inscripcions = estatInscripcions(
+  {
+    any: edicio?.any,
+    data: edicio?.data,
+    inscripcionsUrl: edicio?.inscripcionsUrl,
+    inscripcionsInici: edicio?.inscripcionsInici,
+    inscripcionsFi: edicio?.inscripcionsFi,
+    inscripcionsEmbedUrl: edicio?.inscripcionsEmbedUrl,
+  },
+  new Date(),
+);
+const ctaInscripcions = inscripcions.estat === 'oberta' ? "Inscriu-t'hi" : "Informació d'inscripcions";
 const ogImage = edicio?.cartellUrl ?? heroFons;
 
 const SITE = siteUrl(Astro.site);
@@ -130,7 +154,7 @@ const jsonLd = {
               '@type': 'Offer',
               price: r.preu,
               priceCurrency: 'EUR',
-              url: `${SITE}/pagina/inscripcions/`,
+              url: `${SITE}/inscripcions/`,
             },
           }
         : {}),
@@ -168,8 +192,8 @@ const jsonLd = {
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3" data-cta data-llindar={llindarCursa?.toISOString() ?? ''}>
           <div data-cta-pre class={`flex flex-wrap justify-center gap-3 ${cursaPassadaBuild ? 'hidden' : ''}`}>
-            <a href="/pagina/inscripcions/" class="rounded-full bg-fau-500 px-8 py-3 font-display text-lg font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400">
-              Inscripcions
+            <a href="/inscripcions/" class="rounded-full bg-fau-500 px-8 py-3 font-display text-lg font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400">
+              {ctaInscripcions}
             </a>
             <a href="#curses" class="rounded-full border border-white/30 px-8 py-3 font-display text-lg font-semibold uppercase tracking-wide text-white transition hover:border-fau-400 hover:text-fau-400">
               Recorreguts
@@ -237,7 +261,8 @@ const jsonLd = {
             </div>
             <div class="p-6">
             <h3 class="font-display text-2xl font-semibold">{r.nom}</h3>
-            <p class="mt-1 text-3xl font-extrabold text-fau-400">{r.preu}€</p>
+            <p class="mt-1 text-3xl font-extrabold text-fau-400">{r.preu != null ? `${r.preu}€` : '—'}</p>
+            <p class="-mt-1 text-[11px] font-semibold uppercase tracking-widest text-stone-400">Preu de referència</p>
             <ul class="mt-4 space-y-2 text-sm text-stone-300">
               <li>• {r.distanciaKm} km circular</li>
               <li>• {r.desnivell} m positius</li>
@@ -248,7 +273,7 @@ const jsonLd = {
                 Informació →
               </a>
             ) : (
-              <a href="/pagina/inscripcions/" aria-label={`Informació: ${r.nom}`} class="mt-6 inline-block font-display text-sm font-semibold uppercase tracking-widest text-fau-400 underline-offset-4 hover:underline">
+              <a href="/inscripcions/" aria-label={`Informació: ${r.nom}`} class="mt-6 inline-block font-display text-sm font-semibold uppercase tracking-widest text-fau-400 underline-offset-4 hover:underline">
                 Informació →
               </a>
             )}

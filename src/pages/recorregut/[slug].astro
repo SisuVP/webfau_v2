@@ -9,6 +9,8 @@ import MapaRecorregut from '../../components/MapaRecorregut.astro';
 import { sanity, queries, type Blocs } from '../../lib/sanity';
 import { carregaTraca, generaSvgPerfil, puntAKm, simplificaTraca } from '../../lib/perfil';
 import { urlExternaSegura } from '../../lib/seguretat';
+import { estatInscripcions, formataDataCursa } from '../../lib/inscripcions';
+import { enllacosEdicioActual } from '../../lib/enllacos';
 import { siteUrl } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -87,22 +89,42 @@ if (gpxSegur) {
 }
 const enllacWikiloc = urlExternaSegura(r.mapaEmbedUrl, `mapa ${r.nom}`);
 
+// Estat de les inscripcions i data de la cursa (es resol un sol cop per build).
+const ed = await sanity.fetch<{
+  any?: number;
+  data?: string;
+  inscripcionsUrl?: string;
+  inscripcionsInici?: string;
+  inscripcionsFi?: string;
+  inscripcionsEmbedUrl?: string;
+}>(`*[_type == "edicio" && estat == "actual"][0]{any, data, inscripcionsUrl, inscripcionsInici, inscripcionsFi, inscripcionsEmbedUrl}`);
+const dataCursa = formataDataCursa(ed?.data);
+const inscripcions = estatInscripcions(
+  {
+    any: ed?.any,
+    data: ed?.data,
+    inscripcionsUrl: ed?.inscripcionsUrl,
+    inscripcionsInici: ed?.inscripcionsInici,
+    inscripcionsFi: ed?.inscripcionsFi,
+    inscripcionsEmbedUrl: ed?.inscripcionsEmbedUrl,
+  },
+  new Date(),
+);
+const enllacos = await enllacosEdicioActual();
+
 const fitxa: [string, string][] = [
+  ['Data', dataCursa || '—'],
   ['Distància', r.distanciaKm != null ? `${r.distanciaKm} km` : '—'],
   ['Desnivell +', r.desnivell != null ? `${r.desnivell} m` : '—'],
   ['Alçada min.–màx.', r.alcadaMin != null && r.alcadaMax != null ? `${r.alcadaMin} – ${r.alcadaMax} m` : '—'],
   ['Hora sortida', r.horaSortida ?? '—'],
   ['Temps màxim', r.tempsMaxim ?? '—'],
-  ['Preu', r.preu != null ? `${r.preu}€` : '—'],
+  ['Preu de referència', r.preu != null ? `${r.preu}€` : '—'],
 ];
 
 const SITE = siteUrl(Astro.site);
 
 // Data de l'edició per al startDate (obligatori a Rich Results)
-const ed = await sanity.fetch<{ data?: string; any?: number }>(`{
-  "data": *[_type == "edicio" && estat == "actual"][0].data,
-  "any": *[_type == "edicio" && estat == "actual"][0].any
-}`);
 const horaMatch = r.horaSortida?.match(/(\d{1,2})[:.](\d{2})/);
 const horaISO = horaMatch ? `${horaMatch[1].padStart(2, '0')}:${horaMatch[2]}:00` : '07:30:00';
 const iniciISO = ed?.data ? `${ed.data}T${horaISO}` : undefined;
@@ -299,12 +321,38 @@ const jsonLdRec = {
       </section>
     )}
 
-    <a
-      href="/pagina/inscripcions/"
-      class="font-display mt-8 inline-block rounded-full bg-fau-500 px-8 py-3 text-lg font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400"
-    >
-      Inscriu-t'hi
-    </a>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      {inscripcions.estat === 'cursa-passada' ? (
+        <>
+          <a
+            href={enllacos.resultats}
+            class="font-display inline-block rounded-full bg-fau-500 px-8 py-3 text-lg font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400"
+          >
+            Resultats
+          </a>
+          <a
+            href={enllacos.imatges}
+            class="font-display inline-block rounded-full border border-night-950 px-8 py-3 text-lg font-semibold uppercase tracking-wide text-night-950 transition hover:bg-night-950 hover:text-white"
+          >
+            Imatges
+          </a>
+        </>
+      ) : inscripcions.estat === 'oberta' ? (
+        <a
+          href="/inscripcions/"
+          class="font-display inline-block rounded-full bg-fau-500 px-8 py-3 text-lg font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400"
+        >
+          Inscriu-t'hi
+        </a>
+      ) : (
+        <a
+          href="/inscripcions/"
+          class="font-display inline-block rounded-full border border-night-950 px-8 py-3 text-lg font-semibold uppercase tracking-wide text-night-950 transition hover:bg-night-950 hover:text-white"
+        >
+          Informació d'inscripcions
+        </a>
+      )}
+    </div>
   </main>
   </div>
   <Footer />

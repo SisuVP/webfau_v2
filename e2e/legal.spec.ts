@@ -53,7 +53,7 @@ test('les polítiques identifiquen els tercers i com exercir els drets', async (
 });
 
 test('avis de privacitat als punts de recollida de dades', async ({ page }) => {
-  await page.goto('/pagina/inscripcions/');
+  await page.goto('/inscripcions/');
   const enllacInscripcions = page.locator('main').getByRole('link', { name: /política de privacitat/i });
   await expect(enllacInscripcions).toHaveAttribute('href', '/privacitat/');
   await expect(enllacInscripcions).toBeVisible();

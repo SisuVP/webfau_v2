@@ -28,6 +28,10 @@ Any de la cursa. La web agafa l'edició amb `estat == "actual"` per a home, prog
 | `recorreguts` | array de referències a `recorregut` | Recorreguts de l'edició a la home |
 | `programa` | array de `block` | Pàgina `/programa` |
 | `reglament` | array de `block` | Pàgina `/reglament` |
+| `inscripcionsUrl` | url | Enllaç directe a CronoCheck (només `https`) |
+| `inscripcionsInici` | datetime | Inici del període d'inscripcions (estat `propera`/`oberta`) |
+| `inscripcionsFi` | datetime | Fi del període d'inscripcions (estat `tancada`) |
+| `inscripcionsEmbedUrl` | url (opcional) | URL de l'iframe si difereix de l'enllaç directe |
 | `resultatsEmbed` | url | Iframe legacy de resultats |
 | `resultatsLinks` | array `{ titol, url }` | Enllaços externs / PDFs de classificacions |
 | `resultatsEvents` | array `{ nom, eventId }` | Events de l'API Sportmaniacs; `eventId` és l'UUID de l'event |
@@ -41,6 +45,7 @@ Notes:
 - `nom` de `resultatsEvents` i `resultatsSnapshots` s'ha de correspondre amb la distància (`24 km`, `18 km`, `9 km`) perquè l'aparellament amb `recorreguts` funcioni.
 - Cada edició amb resultats genera la seva pròpia URL (`/resultats/AAAA/`); el `nom` de cada distància també dona la clau d'URL (`?dist=24km`). Si canvieu el nom a l'Studio, canvieu la clau d'URL d'aquella distància.
 - `estat` s'ha de gestionar amb un protocol clar (vegeu `docs/OPERACIONS.md`): només una edició hauria de ser `actual`.
+- Les inscripcions són externes (CronoCheck): el formulari només s'incrusta a `/inscripcions/` quan l'estat calculat és `oberta`. El document `pagina` amb slug `inscripcions` es fa servir només com a text introductori quan està obert i no genera `/pagina/inscripcions/` (redirect 301).
 
 ---
 

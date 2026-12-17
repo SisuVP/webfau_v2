@@ -30,6 +30,30 @@ export const edicio = defineType({
     defineField({name: 'programa', title: 'Programa', type: 'array', of: [{type: 'block'}]}),
     defineField({name: 'reglament', title: 'Reglament', type: 'array', of: [{type: 'block'}]}),
     defineField({
+      name: 'inscripcionsUrl',
+      title: 'Inscripcions (URL del proveïdor)',
+      description: 'Enllaç directe a CronoCheck o al proveïdor extern, p. ex. https://cronocheck.com/fau2027/form',
+      type: 'url',
+    }),
+    defineField({
+      name: 'inscripcionsInici',
+      title: 'Inscripcions (inici)',
+      description: 'Data i hora d’obertura de les inscripcions (amb zona horària).',
+      type: 'datetime',
+    }),
+    defineField({
+      name: 'inscripcionsFi',
+      title: 'Inscripcions (fi)',
+      description: 'Data i hora de tancament de les inscripcions (amb zona horària).',
+      type: 'datetime',
+    }),
+    defineField({
+      name: 'inscripcionsEmbedUrl',
+      title: 'Inscripcions (URL incrustada)',
+      description: 'Opcional: només si el formulari incrustat té una URL diferent de l’enllaç directe.',
+      type: 'url',
+    }),
+    defineField({
       name: 'resultatsEmbed',
       title: 'Resultats (URL incrustada)',
       description: 'URL embed del cronometratge, ex. https://sportmaniacs.com/...',

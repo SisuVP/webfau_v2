@@ -58,6 +58,7 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `pagina/[slug].astro` — pàgines lliures de Sanity (portable text + embed opcional).
   - `resultats/index.astro` — índex d'edicions amb enllaços.
   - `resultats/[any].astro` — resultats d'una edició (snapshots JSON → API Sportmaniacs → iframe).
+  - `inscripcions.astro` — estat d'inscripcions, dates, enllaç a CronoCheck i formulari directe només si està obert.
   - `imatges/index.astro` — índex d'edicions amb galeries de fotos (sense miniatures).
   - `imatges/[any].astro` — galeries de fotos d'una edició.
   - `programa.astro`, `reglament.astro` — contingut de l'edició actual.
@@ -67,6 +68,7 @@ Variables d'entorn: copiar `.env.example` → `.env` i `studio/.env.example` →
   - `resultats.ts` — descàrrega i normalització de classificacions de Sportmaniacs (en build).
   - `resultats-edicio.ts` — metadades d'edicions, cascada snapshot/API i dades compactes per al client.
   - `resultats-client.ts` — menú de distàncies, tabs, cerca, paginació i URL de la pàgina de resultats.
+  - `inscripcions.ts` — estat de les inscripcions (cursa passada/propera/oberta/tancada/desconegut) i format de dates.
   - `perfil.ts` — parser del GPX, perfil SVG i traça simplificada per al mapa (en build).
   - `mapa.ts` — inicialització compartida de Leaflet + ICGC i selector de capa.
   - `localitzacions.ts` — punts del Google My Maps de Localitzacions via KML (en build).

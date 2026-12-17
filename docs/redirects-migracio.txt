@@ -31,7 +31,7 @@
 /index.php/macanet-de-cabrenys/     /pagina/macanet-de-cabrenys/ 301
 /index.php/localitzacions/          /pagina/localitzacions/     301
 /index.php/contact/                 /pagina/contacte/           301
-/index.php/inscripcions/            /pagina/inscripcions/       301
+/index.php/inscripcions/            /inscripcions/       301
 
 # --- Resultats i imatges ----------------------------------------------------
 # Des de desembre de 2026 els resultats tenen una pàgina per edició
@@ -69,6 +69,6 @@
 # més propera: es conserva l'usuari i part del valor dels enllaços, i no es
 # queda cachejat com un 301 equivocat.
 # Si es creen les pàgines: canviar el destí i el codi a 301.
-/index.php/inscrits/                /pagina/inscripcions/  302
-/index.php/samarreta-2026/          /pagina/inscripcions/  302
+/index.php/inscrits/                /inscripcions/  302
+/index.php/samarreta-2026/          /inscripcions/  302
 /index.php/declaracio-responsable/  /reglament/            302
