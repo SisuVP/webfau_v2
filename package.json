@@ -12,7 +12,8 @@
     "astro": "astro",
     "check": "astro check",
     "test:e2e": "playwright test",
-    "snapshot:resultats": "node scripts/snapshot-resultats.mjs"
+    "snapshot:resultats": "node scripts/snapshot-resultats.mjs",
+    "palmares:edicio": "node scripts/palmares-edicio.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

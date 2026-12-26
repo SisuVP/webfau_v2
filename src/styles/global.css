@@ -42,6 +42,12 @@
   letter-spacing: 0.01em;
 }
 
+/* Mateixa tipografia de títol sense forçar majúscules (dades literals). */
+.font-display-case {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
 .hero-gradient {
   background:
     linear-gradient(180deg, rgb(11 16 14 / 55%) 0%, rgb(11 16 14 / 35%) 45%, rgb(11 16 14 / 92%) 100%),

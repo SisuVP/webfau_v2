@@ -27,6 +27,7 @@ Editors → Sanity (producció)
       npm run build (Astro)
         ├─ queries GROQ (src/lib/sanity.ts, useCdn: false)
         ├─ Sportmaniacs API / snapshots JSON → src/lib/resultats-edicio.ts
+        ├─ src/data/palmares.json → validació i rànquing (src/lib/palmares.ts)
         ├─ GPX de Sanity → perfil SVG i traça del mapa (src/lib/perfil.ts)
         └─ imatges de Sanity optimitzades en build (sharp)
               │
@@ -47,7 +48,9 @@ Conseqüències pràctiques:
 | :-- | :-- | :-- |
 | `/` | `src/pages/index.astro` | Home: edició actual, recorreguts, patrocinadors, JSON-LD |
 | `/recorregut/[slug]/` | `src/pages/recorregut/[slug].astro` | Fitxa tècnica, perfil SVG i mapa propi des del GPX, avituallaments, talls |
-| `/pagina/[slug]/` | `src/pages/pagina/[slug].astro` | Pàgines lliures de Sanity (portable text + embed opcional; excepte `inscripcions`) |
+| `/pagina/[slug]/` | `src/pages/pagina/[slug].astro` | Pàgines lliures de Sanity (portable text + embed opcional; excepte `inscripcions` i `palmares`) |
+| `/palmares/` | `src/pages/palmares.astro` | Palmarès històric de podis per edició i distància (dades literals de `src/data/palmares.json`) |
+| `/ranking/` | `src/pages/ranking.astro` | Rànquing de podis top 20 M/F calculat a partir del palmarès |
 | `/inscripcions/` | `src/pages/inscripcions.astro` | Estat d'inscripcions, dates, preus de referència, enllaç directe a CronoCheck i formulari directe només quan està obert |
 | `/resultats/` | `src/pages/resultats/index.astro` | Índex d'edicions amb enllaços (sense taules) |
 | `/resultats/[any]/` | `src/pages/resultats/[any].astro` | Classificacions d'una edició per distància i categoria |
@@ -64,7 +67,7 @@ Totes les rutes són estàtiques; `recorregut/[slug]`, `pagina/[slug]` i `result
 
 ### Peu de pàgina
 
-- El footer té quatre blocs: marca i «Organitza: Club Excursionista Maçanetenc», **La cursa** (Recorreguts, Inscripcions, Programa, Reglament, Resultats i Imatges), **Territori** (les pàgines de Sanity amb `mostraAlMenu` excepte Contacte) i **Contacte** (correu, Facebook, Instagram i enllaç a la pàgina de contacte). Contacte no barreja amb Territori ni els canals directes amb La cursa. A sota hi ha una barra amb l'any, l'organitzador i els enllaços legals (Avís legal, Privacitat i Cookies).
+- El footer té quatre blocs: marca i «Organitza: Club Excursionista Maçanetenc», **La cursa** (Recorreguts, Inscripcions, Programa, Reglament, Resultats, Palmarès, Rànquing i Imatges), **Territori** (les pàgines de Sanity amb `mostraAlMenu` excepte Contacte) i **Contacte** (correu, Facebook, Instagram i enllaç a la pàgina de contacte). Contacte no barreja amb Territori ni els canals directes amb La cursa. A sota hi ha una barra amb l'any, l'organitzador i els enllaços legals (Avís legal, Privacitat i Cookies).
 
 ### Barra de navegació
 
@@ -98,6 +101,16 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 - L'estat es pot compartir a l'URL: `?dist=<clau>&cat=<general|masculina|femenina>`. Els enllaços antics `/resultats/#edicio-YYYY` redirigeixen a la pàgina de l'edició.
 - Els enllaços entre edicions fan servir `data-astro-prefetch` (estratègia `hover`, configurada a `astro.config.mjs`), així el canvi d'any és immediat sense fer servir una SPA.
 - `scripts/mides-resultats.mjs` s'executa dins de `npm run build` i fa fallar el build si l'índex supera 150 KB o una pàgina d'edició supera 600 KB.
+
+### Palmarès i rànquing de podis
+
+- La font és `src/data/palmares.json`, transcrit literalment dels PDF de `docs/` (2008–2026). No surt de Sanity: el document `pagina/palmares` queda com a llegat i deixa de generar ruta.
+- `/palmares/` mostra l'índex d'anys i les taules de podis absoluts M/F per edició i distància, amb les excepcions tal com figuren als PDF (2017 amb 8 i 14 km sense dades, 2020 amb podi virtual i Volta a l’Arnera provisional, 2021 amb temps pendents).
+- `/ranking/` mostra el top 20 M/F calculat a partir de les mateixes dades: agrupa per `corredorId`, exclou les proves amb `comptaRanking: false`, ordena per total de podis, primers llocs, segons llocs i col·lació catalana, i marca els podis virtuals amb `2020*`.
+- `src/lib/palmares.ts` valida la integritat de les dades i que el rànquing calculat fins a `finsA` (2026) coincideix amb `src/data/ranking-referencia.json`, transcrit del PDF. Si no coincideix, el build falla.
+- `scripts/palmares-edicio.mjs` (`npm run palmares:edicio <any>`) proposa un esborrany d'entrada per a una edició futura a partir dels resultats, només per stdout i sense escriure a Sanity ni al JSON.
+- Els noms, accents i noms de distància no es corregeixen ni s'unifiquen visiblement; els `corredorId`/mapa `corredors` només serveixen per agrupar variants internament.
+- `/pagina/palmares/` fa un redirect 301 a `/palmares/`; el document de Sanity no s'esborra.
 
 ### Inscripcions
 
@@ -161,7 +174,7 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
   - `font-src 'self'`; `object-src 'none'`; `base-uri 'self'`; `frame-ancestors 'self'`; `form-action 'self'`; `upgrade-insecure-requests`.
 - En afegir un servei de tercers cal actualitzar alhora la CSP de `public/_headers`, la llista `DOMINIS_IFRAME_PERMESOS` de `src/lib/seguretat.ts` si és un iframe, i les pàgines legals (vegeu `docs/OPERACIONS.md`).
 - Les pàgines legals (`/avis-legal/`, `/privacitat/`, `/cookies/`) són estàtiques (`PaginaLegal.astro`), enllaçades des de la barra inferior del footer, i mostren un avís d'esborrany fins que l'organització en validi el text. A més, hi ha un avís amb enllaç a la política de privacitat als punts on es recullen dades: el formulari d'inscripcions (Inscripcions) i els canals de contacte (Contacte).
-- `public/_redirects` conté de moment els redirects 301 de l'antic `/privatitat/` cap a `/privacitat/` i de `/pagina/inscripcions/` cap a `/inscripcions/`. `docs/redirects-migracio.txt` és l'esborrany de redirects de la web antiga; **no està actiu** fins que es copiï a `public/_redirects`.
+- `public/_redirects` conté de moment els redirects 301 de `/privatitat/` cap a `/privacitat/`, `/pagina/inscripcions/` cap a `/inscripcions/` i `/pagina/palmares/` cap a `/palmares/`. `docs/redirects-migracio.txt` és l'esborrany de redirects de la web antiga; **no està actiu** fins que es copiï a `public/_redirects`.
 
 ## Entorns
 

@@ -78,7 +78,7 @@ Distància/recorregut de la cursa.
 
 ## `pagina` — `studio/schemas/pagina.ts`
 
-Pàgines lliures (El Fau, Maçanet de Cabrenys, Localitzacions, Contacte, Palmarès…).
+Pàgines lliures (El Fau, Maçanet de Cabrenys, Localitzacions, Contacte…). `palmares` ja no és una pàgina activa: el document antic queda a Sanity com a llegat i `/pagina/palmares/` fa un redirect 301 a `/palmares/` (vegeu la secció «Palmarès i rànquing»).
 
 | Camp | Tipus | Ús a la web |
 | :-- | :-- | :-- |
@@ -141,6 +141,18 @@ Com editar-les:
    - la CSP de `public/_headers` i, si és un iframe, `DOMINIS_IFRAME_PERMESOS` a `src/lib/seguretat.ts` (vegeu `docs/OPERACIONS.md`);
    - el footer només si cal afegir un enllaç legal nou (la barra inferior enllaça les tres pàgines legals a través de `Footer.astro`).
 4. Les pàgines legals les enllaça el footer de totes les pàgines (`<nav aria-label="Legal">`), i hi ha tests a `e2e/legal.spec.ts` que comproven les URL, els títols, l'avís d'esborrany i que les polítiques esmentin els tercers.
+
+## Palmarès i rànquing de podis
+
+Les pàgines `/palmares/` i `/ranking/` no surten de Sanity: es generen en build a partir de:
+
+- `src/data/palmares.json` — transcripció literal dels PDF `docs/Palmares_Cursa_del_Fau_2008-2026.pdf` i `docs/Ranking_Podis_Cursa_del_Fau_2008-2026.pdf`, que són la font definitiva. Els noms, accents, noms de distància i temps no es corregeixen ni s'unifiquen visiblement.
+  - `corredors`: mapa intern `id → nom` (el nom del PDF de rànquing) per agrupar variants d'un mateix corredor sense canviar el text del palmarès.
+  - `edicions`: `any`, `roma` i `proves`. Cada prova té `id`, `etiqueta` (distància o títol especial com `Podi publicat` o `Volta a l’Arnera`), `tipus` (`oficial`, `virtual`, `provisional`, `sense-dades`), `nota`, `comptaRanking` i `podis` M/F amb `pos`, `corredorId`, `nom` (literal) i `temps` (`null` si no n'hi ha).
+  - Excepcions transcrites: 2017 amb 8 i 14 km `sense-dades`; 2020 amb el podi virtual (compta al rànquing i es marca `2020*`) i la Volta a l’Arnera provisional (no compta); 2021 amb temps `null`.
+- `src/data/ranking-referencia.json` — top 20 M/F transcrit del PDF de rànquing amb `finsA: 2026`. `validaPalmares()` (`src/lib/palmares.ts`) comprova al build la integritat de les dades i que el rànquing calculat fins a `finsA` coincideix amb aquesta referència.
+
+El rànquing es calcula a partir dels mateixos podis: agrupa per `corredorId`, exclou les proves amb `comptaRanking: false`, ordena per total de podis, primers llocs, segons llocs i nom, i en mostra les 20 primeres files per gènere. El document `pagina/palmares` de Sanity queda com a llegat: no genera ruta i `/pagina/palmares/` redirigeix 301 a `/palmares/`.
 
 ## Camps candidats (no existeixen encara)
 

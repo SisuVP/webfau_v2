@@ -13,8 +13,10 @@ import { carregaPuntsMyMaps } from '../../lib/localitzacions';
 export async function getStaticPaths() {
   try {
     const slugs = await sanity.fetch<{ slug: string }[]>(queries.paginaSlugs);
-    // Inscripcions té pàgina pròpia (/inscripcions/); la ruta antiga fa redirect 301.
-    return slugs.filter((s) => s.slug !== 'inscripcions').map((s) => ({ params: { slug: s.slug } }));
+    // Inscripcions té pàgina pròpia (/inscripcions/) i Palmarès també (/palmares/); les rutes antigues fan redirect 301.
+    return slugs
+      .filter((s) => s.slug !== 'inscripcions' && s.slug !== 'palmares')
+      .map((s) => ({ params: { slug: s.slug } }));
   } catch {
     return [];
   }
@@ -57,8 +59,6 @@ const descripcions: Record<string, string> = {
     'Com arribar a la Cursa del Fau: camp de futbol de Maçanet de Cabrenys, aparcaments i punts de referència.',
   'macanet-de-cabrenys':
     "Maçanet de Cabrenys, a l'Alt Empordà: el poble i la muntanya que acullen la Cursa del Fau.",
-  palmares:
-    'Palmarès de la Cursa del Fau: guanyadors i temps de les edicions disputades, any per any.',
 };
 const descripcio =
   descripcions[slug ?? ''] ??

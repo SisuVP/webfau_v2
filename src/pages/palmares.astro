@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { carregaPalmares, type Genere, type Podi } from '../lib/palmares';
+
+const { edicions } = carregaPalmares();
+const anys = [...edicions].sort((a, b) => a.any - b.any);
+const posicions = [1, 2, 3] as const;
+const generes: Genere[] = ['M', 'F'];
+
+const podiDe = (podis: Podi[], pos: number) => podis.find((p) => p.pos === pos);
+
+const textPodi = (podi: Podi | undefined) => {
+  if (!podi) return { nom: '—', temps: null };
+  if (podi.pendent) return { nom: 'Pendent', temps: '—' };
+  return { nom: podi.nom ?? '—', temps: podi.temps ?? '—' };
+};
+---
+
+<Layout
+  title="Palmarès — Cursa del Fau"
+  description="Palmarès de la Cursa del Fau: les tres primeres posicions absolutes masculines i femenines de cada distància i edició (2008–2026)."
+>
+  <Header />
+  <div class="bg-stone-100 pt-24 text-stone-900">
+    <main id="contingut" tabindex="-1" class="mx-auto max-w-5xl px-4 py-10">
+      <nav aria-label="Navegació" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
+        <a href="/" class="text-fau-600 underline">← Inici</a>
+        <a href="/resultats/" class="text-fau-600 underline">Resultats</a>
+        <a href="/ranking/" class="text-fau-600 underline">Rànquing de podis</a>
+      </nav>
+
+      <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">Palmarès</h1>
+      <p class="mt-2 max-w-3xl text-stone-600">
+        Les tres primeres posicions absolutes masculines i femenines de cada distància, amb els
+        temps disponibles.
+      </p>
+
+      <nav aria-label="Índex d'anys" class="mt-6">
+        <h2 class="font-display text-sm font-semibold uppercase tracking-widest text-stone-600">Edicions</h2>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {anys.map((e) => (
+            <li>
+              <a
+                href={`#any-${e.any}`}
+                class="inline-block rounded-full border border-stone-300 bg-white px-3 py-1 text-sm font-semibold text-stone-700 transition hover:border-fau-500 hover:text-fau-600"
+              >
+                {e.any}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {edicions.map((edicio) => (
+        <section id={`any-${edicio.any}`} class="mt-10 scroll-mt-24">
+          <h2 class="font-display text-2xl font-bold sm:text-3xl">
+            {edicio.any} · {edicio.roma} edició
+          </h2>
+
+          <div class="mt-4 space-y-6">
+            {edicio.proves.map((prova) =>
+              prova.tipus === 'sense-dades' ? (
+                <div class="rounded-lg border border-stone-200 bg-white px-3 py-2.5 shadow-sm sm:px-4 sm:py-3">
+                  <h3 class="font-display-case text-base font-bold text-night-950">{prova.etiqueta}</h3>
+                  <p class="mt-1 text-sm text-stone-600">—</p>
+                </div>
+              ) : (
+                <div class="overflow-x-auto rounded-lg border border-stone-200 bg-white shadow-sm">
+                  <table class="w-full border-collapse text-left align-top text-xs sm:text-sm">
+                    <caption class="border-b border-stone-200 bg-stone-50 px-3 py-2 text-left font-display-case text-base font-bold text-night-950 sm:px-4 sm:py-3">
+                      {prova.etiqueta}
+                      {prova.nota && (
+                        <>
+                          {' '}
+                          <span class="font-sans text-xs font-normal tracking-normal text-stone-600">
+                            {prova.nota}
+                          </span>
+                        </>
+                      )}
+                    </caption>
+                    <thead>
+                      <tr class="border-b border-stone-200 text-xs font-semibold uppercase tracking-wide text-stone-500">
+                        <th scope="col" class="px-2 py-2 sm:px-4">
+                          <span class="sr-only">Gènere</span>
+                        </th>
+                        <th scope="col" class="px-2 py-2 sm:px-4">1r lloc</th>
+                        <th scope="col" class="px-2 py-2 sm:px-4">2n lloc</th>
+                        <th scope="col" class="px-2 py-2 sm:px-4">3r lloc</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {generes.map((genere) => (
+                        <tr class="border-t border-stone-100 first:border-t-0">
+                          <th scope="row" class="whitespace-nowrap px-2 py-3 align-top font-semibold text-stone-600 sm:px-4">
+                            {genere === 'M' ? 'Masculí' : 'Femení'}
+                          </th>
+                          {posicions.map((pos) => {
+                            const { nom, temps } = textPodi(podiDe(prova.podis[genere], pos));
+                            return (
+                              <td class="px-2 py-3 align-top sm:px-4">
+                                <span class="block font-medium text-night-950">{nom}</span>
+                                {temps !== null && (
+                                  <span class="mt-0.5 block tabular-nums text-stone-600">{temps}</span>
+                                )}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ),
+            )}
+          </div>
+        </section>
+      ))}
+    </main>
+  </div>
+  <Footer />
+</Layout>

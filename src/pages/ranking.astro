@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { calculaRanking, type FilaRanking } from '../lib/palmares';
+
+const masculi = calculaRanking('M');
+const femeni = calculaRanking('F');
+
+const seccions: { id: string; titol: string; files: FilaRanking[] }[] = [
+  { id: 'podis-masculins', titol: 'Podis masculins', files: masculi },
+  { id: 'podis-femenins', titol: 'Podis femenins', files: femeni },
+];
+---
+
+<Layout
+  title="Rànquing de podis — Cursa del Fau"
+  description="Rànquing dels corredors i corredores amb més podis absoluts a la Cursa del Fau (2008–2026)."
+>
+  <Header />
+  <div class="bg-stone-100 pt-24 text-stone-900">
+    <main id="contingut" tabindex="-1" class="mx-auto max-w-6xl px-4 py-10">
+      <nav aria-label="Navegació" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
+        <a href="/" class="text-fau-600 underline">← Inici</a>
+        <a href="/resultats/" class="text-fau-600 underline">Resultats</a>
+        <a href="/palmares/" class="text-fau-600 underline">Palmarès</a>
+      </nav>
+
+      <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">Rànquing de podis</h1>
+      <p class="mt-2 max-w-3xl text-stone-600">
+        Els 20 corredors i corredores amb més podis absoluts a la Cursa del Fau.
+      </p>
+
+      {seccions.map((seccio) => (
+        <section aria-labelledby={seccio.id} class="mt-10">
+          <h2 id={seccio.id} class="font-display text-2xl font-bold sm:text-3xl">{seccio.titol}</h2>
+          <div class="mt-4 overflow-x-auto rounded-lg border border-stone-200 bg-white shadow-sm">
+            <table class="w-full min-w-[720px] border-collapse text-left align-top text-sm">
+              <caption class="sr-only">
+                {seccio.titol}: lloc, corredor, nombre de podis i detall de cada podi
+              </caption>
+              <thead>
+                <tr class="border-b border-stone-200 bg-stone-50 text-xs font-semibold uppercase tracking-wide text-stone-600">
+                  <th scope="col" class="px-4 py-3 text-right">Lloc</th>
+                  <th scope="col" class="px-4 py-3">Corredor</th>
+                  <th scope="col" class="px-4 py-3 text-right">Podis</th>
+                  <th scope="col" class="px-4 py-3">Any · distància · posició</th>
+                </tr>
+              </thead>
+              <tbody>
+                {seccio.files.map((fila) => (
+                  <tr class="border-t border-stone-100 odd:bg-white even:bg-stone-50/60">
+                    <td class="px-4 py-3 text-right font-semibold tabular-nums text-stone-600">{fila.posicio}</td>
+                    <th scope="row" class="px-4 py-3 align-top font-semibold text-night-950">{fila.nom}</th>
+                    <td class="px-4 py-3 text-right font-semibold tabular-nums text-stone-900">{fila.podis}</td>
+                    <td class="px-4 py-3 align-top text-stone-600">{fila.detall.join(' / ')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+
+      <div class="mt-6 space-y-1 text-xs leading-relaxed text-stone-600">
+        <p>2020* indica un podi de l’edició virtual sense distància assignada.</p>
+        <p>
+          Desempat per primers llocs, segons llocs i ordre alfabètic. El recompte exclou els resultats
+          provisionals de la Volta a l’Arnera i els podis pendents dels 8 i 14 km del 2017.
+        </p>
+      </div>
+    </main>
+  </div>
+  <Footer />
+</Layout>

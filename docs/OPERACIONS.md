@@ -137,9 +137,26 @@ Referència del build de desembre de 2026: índex 12 KB; edicions de 319 a 387 K
 - Per deshabilitar la vista prèvia, desactiva `previsualitzar` i publica: la web torna immediatament a l'edició amb `estat: "actual"`. Els resultats i les imatges del menú continuen apuntant a l'última edició amb dades.
 - Quan l'edició sigui definitiva, fes el canvi de cicle normal (l'anterior `actual` → `historica`, la nova `actual`) i desactiva `previsualitzar`. No hi ha d'haver mai dues edicions `actual` alhora.
 
+## Palmarès i rànquing de podis
+
+Les dades són a `src/data/palmares.json` (transcripció literal dels PDF de `docs/`) i el rànquing es calcula a `src/lib/palmares.ts`. Per afegir una edició nova:
+
+1. Generar un esborrany a partir dels resultats publicats (només imprimeix JSON, no escriu res):
+
+   ```powershell
+   npm run palmares:edicio 2026
+   ```
+
+2. Revisar l'esborrany: noms i distàncies literals, `corredorId` (afegir les variants al mapa `corredors` si cal), posicions i temps. Si hi ha un PDF definitiu nou, transcriure'n els valors literals.
+3. Afegir l'entrada a `edicions` de `src/data/palmares.json`. El rànquing es recalcula sol.
+4. Si es vol validar el rànquing fins a la nova edició, actualitzar `src/data/ranking-referencia.json` i el camp `finsA` amb el top 20 del PDF nou; si no, la referència històrica (fins a 2026) continua validant sense bloquejar l'edició nova.
+5. Executar `npm run check`, `npm run build` (valida dades i referència) i `npm run test:e2e`.
+
+No s'ha d'escriure res a Sanity. El document antic `pagina/palmares` queda com a llegat: no genera ruta i `/pagina/palmares/` fa un redirect 301 a `/palmares/` des de `public/_redirects`. No cal esborrar el document; si mai es vol retirar, cal confirmació i exportació prèvia del dataset.
+
 ## Redirects i migració de domini
 
-`public/_redirects` ja està actiu amb els redirects 301 de `/privatitat/` → `/privacitat/` i `/pagina/inscripcions/` → `/inscripcions/`. `docs/redirects-migracio.txt` és l'esborrany dels redirects de la web antiga, encara **no actiu**. Per activar-lo:
+`public/_redirects` ja està actiu amb els redirects 301 de `/privatitat/` → `/privacitat/`, `/pagina/inscripcions/` → `/inscripcions/` i `/pagina/palmares/` → `/palmares/`. `docs/redirects-migracio.txt` és l'esborrany dels redirects de la web antiga, encara **no actiu**. Per activar-lo:
 
 1. Comprovar que cada destí existeix al build (`dist/`).
 2. Revisar el bloc `PENDENT` i decidir 301/302.

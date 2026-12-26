@@ -1,0 +1,387 @@
+{
+  "finsA": 2026,
+  "masculi": [
+    {
+      "posicio": 1,
+      "nom": "Miquel Cruz",
+      "podis": 8,
+      "detall": [
+        "2016 · 21 km · 1r",
+        "2017 · 21 km · 2n",
+        "2018 · 21 km · 3r",
+        "2019 · 25 km · 3r",
+        "2021 · 24 km · 1r",
+        "2022 · 18 km · 1r",
+        "2023 · 24 km · 3r",
+        "2026 · 18 km · 2n"
+      ]
+    },
+    {
+      "posicio": 2,
+      "nom": "Josep Pagès Puigdevall",
+      "podis": 7,
+      "detall": [
+        "2018 · 15 km · 3r",
+        "2021 · 24 km · 3r",
+        "2022 · 24 km · 1r",
+        "2023 · 24 km · 2n",
+        "2024 · 9 km · 3r",
+        "2025 · 18 km · 1r",
+        "2026 · 9 km · 1r"
+      ]
+    },
+    {
+      "posicio": 3,
+      "nom": "Josep Manuel Garrote Arjona",
+      "podis": 4,
+      "detall": [
+        "2010 · 21 km · 2n",
+        "2011 · 21 km · 2n",
+        "2018 · 15 km · 1r",
+        "2020* · 2n"
+      ]
+    },
+    {
+      "posicio": 4,
+      "nom": "David Gómez Villanueva",
+      "podis": 4,
+      "detall": [
+        "2008 · 21 km · 3r",
+        "2009 · 21 km · 2n",
+        "2014 · 21 km · 3r",
+        "2025 · 18 km · 3r"
+      ]
+    },
+    {
+      "posicio": 5,
+      "nom": "Víctor da Costa Mendoza",
+      "podis": 3,
+      "detall": [
+        "2015 · 15 km · 1r",
+        "2023 · 24 km · 1r",
+        "2024 · 24 km · 2n"
+      ]
+    },
+    {
+      "posicio": 6,
+      "nom": "Pau Serra i Escandell",
+      "podis": 3,
+      "detall": [
+        "2023 · 18 km · 1r",
+        "2024 · 9 km · 2n",
+        "2025 · 9 km · 2n"
+      ]
+    },
+    {
+      "posicio": 7,
+      "nom": "Gerard Gríful Carbó",
+      "podis": 3,
+      "detall": [
+        "2022 · 18 km · 3r",
+        "2025 · 9 km · 3r",
+        "2026 · 9 km · 2n"
+      ]
+    },
+    {
+      "posicio": 8,
+      "nom": "Diego Cardozo Machado",
+      "podis": 2,
+      "detall": [
+        "2012 · 21 km · 1r",
+        "2013 · 21 km · 1r"
+      ]
+    },
+    {
+      "posicio": 9,
+      "nom": "Samuel Dávila",
+      "podis": 2,
+      "detall": [
+        "2017 · 21 km · 1r",
+        "2018 · 21 km · 1r"
+      ]
+    },
+    {
+      "posicio": 10,
+      "nom": "Sergio Crespo Aibar",
+      "podis": 2,
+      "detall": [
+        "2019 · 15 km · 1r",
+        "2021 · 9 km · 1r"
+      ]
+    },
+    {
+      "posicio": 11,
+      "nom": "Artur Roig Rodero",
+      "podis": 2,
+      "detall": [
+        "2013 · 21 km · 2n",
+        "2014 · 21 km · 1r"
+      ]
+    },
+    {
+      "posicio": 12,
+      "nom": "Adán Casado Momblan",
+      "podis": 2,
+      "detall": [
+        "2011 · 21 km · 3r",
+        "2016 · 15 km · 1r"
+      ]
+    },
+    {
+      "posicio": 13,
+      "nom": "Jonathan Genthon",
+      "podis": 2,
+      "detall": [
+        "2017 · 21 km · 3r",
+        "2018 · 8 km · 1r"
+      ]
+    },
+    {
+      "posicio": 14,
+      "nom": "Roberto Sancho Martínez",
+      "podis": 2,
+      "detall": [
+        "2012 · 21 km · 2n",
+        "2018 · 21 km · 2n"
+      ]
+    },
+    {
+      "posicio": 15,
+      "nom": "David Anchuela Ortega",
+      "podis": 2,
+      "detall": [
+        "2016 · 15 km · 3r",
+        "2018 · 15 km · 2n"
+      ]
+    },
+    {
+      "posicio": 16,
+      "nom": "Kilian Barbeta Molinos",
+      "podis": 2,
+      "detall": [
+        "2022 · 9 km · 2n",
+        "2023 · 9 km · 3r"
+      ]
+    },
+    {
+      "posicio": 17,
+      "nom": "Andreu Cufí",
+      "podis": 1,
+      "detall": [
+        "2024 · 24 km · 1r"
+      ]
+    },
+    {
+      "posicio": 18,
+      "nom": "David Garcia Sánchez",
+      "podis": 1,
+      "detall": [
+        "2025 · 9 km · 1r"
+      ]
+    },
+    {
+      "posicio": 19,
+      "nom": "Desi Mateos Sánchez",
+      "podis": 1,
+      "detall": [
+        "2019 · 25 km · 1r"
+      ]
+    },
+    {
+      "posicio": 20,
+      "nom": "Dídac Cuadros",
+      "podis": 1,
+      "detall": [
+        "2009 · 21 km · 1r"
+      ]
+    }
+  ],
+  "femeni": [
+    {
+      "posicio": 1,
+      "nom": "Alba Segura Golferichs",
+      "podis": 4,
+      "detall": [
+        "2013 · 21 km · 1a",
+        "2015 · 21 km · 1a",
+        "2016 · 21 km · 2a",
+        "2020* · 1a"
+      ]
+    },
+    {
+      "posicio": 2,
+      "nom": "Abril Torrent Joven",
+      "podis": 3,
+      "detall": [
+        "2021 · 24 km · 1a",
+        "2024 · 24 km · 1a",
+        "2025 · 24 km · 2a"
+      ]
+    },
+    {
+      "posicio": 3,
+      "nom": "Cristina Domínguez Gómez",
+      "podis": 3,
+      "detall": [
+        "2019 · 15 km · 3a",
+        "2023 · 9 km · 1a",
+        "2024 · 18 km · 2a"
+      ]
+    },
+    {
+      "posicio": 4,
+      "nom": "Montse Rivera Torrescusa",
+      "podis": 3,
+      "detall": [
+        "2014 · 21 km · 1a",
+        "2016 · 15 km · 3a",
+        "2021 · 24 km · 2a"
+      ]
+    },
+    {
+      "posicio": 5,
+      "nom": "Núria Puig Rich",
+      "podis": 3,
+      "detall": [
+        "2012 · 21 km · 3a",
+        "2017 · 21 km · 1a",
+        "2019 · 25 km · 2a"
+      ]
+    },
+    {
+      "posicio": 6,
+      "nom": "Aina Cusí Batlle",
+      "podis": 2,
+      "detall": [
+        "2021 · 9 km · 1a",
+        "2022 · 18 km · 1a"
+      ]
+    },
+    {
+      "posicio": 7,
+      "nom": "Anna Puigbert Aymà",
+      "podis": 2,
+      "detall": [
+        "2016 · 15 km · 1a",
+        "2019 · 15 km · 1a"
+      ]
+    },
+    {
+      "posicio": 8,
+      "nom": "Alba Figueras Rafart",
+      "podis": 2,
+      "detall": [
+        "2023 · 18 km · 2a",
+        "2024 · 18 km · 1a"
+      ]
+    },
+    {
+      "posicio": 9,
+      "nom": "Fina Soler Felip",
+      "podis": 2,
+      "detall": [
+        "2012 · 21 km · 1a",
+        "2013 · 21 km · 2a"
+      ]
+    },
+    {
+      "posicio": 10,
+      "nom": "Paloma Lobera Grau",
+      "podis": 2,
+      "detall": [
+        "2009 · 21 km · 2a",
+        "2022 · 24 km · 1a"
+      ]
+    },
+    {
+      "posicio": 11,
+      "nom": "Bruna Miralpeix Busquets",
+      "podis": 2,
+      "detall": [
+        "2023 · 9 km · 3a",
+        "2024 · 9 km · 1a"
+      ]
+    },
+    {
+      "posicio": 12,
+      "nom": "Emma Bonnemort",
+      "podis": 2,
+      "detall": [
+        "2025 · 24 km · 3a",
+        "2026 · 24 km · 1a"
+      ]
+    },
+    {
+      "posicio": 13,
+      "nom": "Evelyn Garcia Bassa",
+      "podis": 2,
+      "detall": [
+        "2009 · 21 km · 3a",
+        "2010 · 21 km · 1a"
+      ]
+    },
+    {
+      "posicio": 14,
+      "nom": "Laia Vila Morales",
+      "podis": 2,
+      "detall": [
+        "2025 · 9 km · 1a",
+        "2026 · 9 km · 3a"
+      ]
+    },
+    {
+      "posicio": 15,
+      "nom": "Olga Llaona Caball",
+      "podis": 2,
+      "detall": [
+        "2015 · 15 km · 1a",
+        "2016 · 21 km · 3a"
+      ]
+    },
+    {
+      "posicio": 16,
+      "nom": "Laia Calderó Breuer",
+      "podis": 2,
+      "detall": [
+        "2018 · 15 km · 2a",
+        "2019 · 15 km · 2a"
+      ]
+    },
+    {
+      "posicio": 17,
+      "nom": "Adeline Caroline",
+      "podis": 2,
+      "detall": [
+        "2017 · 21 km · 2a",
+        "2019 · 25 km · 3a"
+      ]
+    },
+    {
+      "posicio": 18,
+      "nom": "Cristina Ferrer Mileo",
+      "podis": 2,
+      "detall": [
+        "2024 · 24 km · 2a",
+        "2026 · 18 km · 3a"
+      ]
+    },
+    {
+      "posicio": 19,
+      "nom": "M. Àngels Carreras Barcons",
+      "podis": 2,
+      "detall": [
+        "2022 · 18 km · 3a",
+        "2024 · 9 km · 2a"
+      ]
+    },
+    {
+      "posicio": 20,
+      "nom": "Miriam Casellas Gibert",
+      "podis": 2,
+      "detall": [
+        "2014 · 21 km · 3a",
+        "2015 · 21 km · 2a"
+      ]
+    }
+  ]
+}
