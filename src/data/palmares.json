@@ -1,158 +1,4 @@
 {
-  "corredors": {
-    "abril-torrent-joven": "Abril Torrent Joven",
-    "adan-casado-momblan": "Adán Casado Momblan",
-    "adeline-caroline": "Adeline Caroline",
-    "adriana-grosu": "Adriana Grosu",
-    "agata-dobromilska": "Agata Dobromilska",
-    "agathe-delaunois": "Agathe Delaunois",
-    "aina-cusi-batlle": "Aina Cusí Batlle",
-    "alba-figueras-rafart": "Alba Figueras Rafart",
-    "alba-segura-golferichs": "Alba Segura Golferichs",
-    "albert-cuadros-baserba": "Albert Cuadros Baserba",
-    "aleix-perez-gotanegra": "Aleix Perez Gotanegra",
-    "alex-rosello-gargallo": "Àlex Roselló Gargallo",
-    "andrea-caireta": "Andrea Caireta",
-    "andreu-cufi": "Andreu Cufí",
-    "anna-laredo": "Anna Laredo",
-    "anna-puigbert-ayma": "Anna Puigbert Aymà",
-    "anna-rodriguez-pinos": "Anna Rodriguez Pinos",
-    "antoni-gran-sanchez": "Antoni Gran Sánchez",
-    "ariadna-montero-blesa": "Ariadna Montero Blesa",
-    "artur-roig-rodero": "Artur Roig Rodero",
-    "bea-prior": "Bea Prior",
-    "bea-soqueiro-gamboa": "Bea Soqueiro Gamboa",
-    "bernat-perramon": "Bernat Perramon",
-    "berta-bover": "Berta Bover",
-    "bruna-miralpeix-busquets": "Bruna Miralpeix Busquets",
-    "bruno-villan": "Bruno Villan",
-    "caitlin-fielder": "Caitlin Fielder",
-    "carles-artigas-meleiro": "Carles Artigas Meleiro",
-    "carmen-oliveras": "Carmen Oliveras",
-    "carolina-ballesta-frutos": "Carolina Ballesta Frutos",
-    "carolina-pena": "Carolina Peña",
-    "cristina-bataller-agusti": "Cristina Bataller Agusti",
-    "cristina-dominguez-gomez": "Cristina Domínguez Gómez",
-    "cristina-ferrer-mileo": "Cristina Ferrer Mileo",
-    "cristina-sole-marce": "Cristina Solé Marcé",
-    "dani-pages-aguilar": "Dani Pagès Aguilar",
-    "david-anchuela-ortega": "David Anchuela Ortega",
-    "david-buenavida-salgado": "David Buenavida Salgado",
-    "david-garcia-sanchez": "David Garcia Sánchez",
-    "david-gomez-villanueva": "David Gómez Villanueva",
-    "david-patino-ubia": "David Patiño Ubia",
-    "delphine-wallyn": "Delphine Wallyn",
-    "desi-mateos-sanchez": "Desi Mateos Sánchez",
-    "didac-cuadros": "Dídac Cuadros",
-    "diego-cardozo-machado": "Diego Cardozo Machado",
-    "dolors-morcillo-lopez": "Dolors Morcillo López",
-    "elena-adan-hidalgo": "Elena Adan Hidalgo",
-    "elies-ballester-tataret": "Elies Ballester Tataret",
-    "emma-bonnemort": "Emma Bonnemort",
-    "eric-plana-mallen": "Eric Plana Mallen",
-    "eugenia-miro-figueras": "Eugènia Miró Figueras",
-    "eunice-rojas": "Eunice Rojas",
-    "eva-montero": "Eva Montero",
-    "evelyn-garcia-bassa": "Evelyn Garcia Bassa",
-    "fina-soler-felip": "Fina Soler Felip",
-    "gemma-avelli-teixidor": "Gemma Avelli Teixidor",
-    "gerard-badia-arderiu": "Gerard Badia Arderiu",
-    "gerard-fiol": "Gerard Fiol",
-    "gerard-griful-carbo": "Gerard Gríful Carbó",
-    "guillem-quadrado-bernal": "Guillem Quadrado Bernal",
-    "hamal-villar-lazaro": "Hamal Villar Lázaro",
-    "hector-jimenez-carmona": "Héctor Jiménez Carmona",
-    "heura-pinol-granadino": "Heura Piñol Granadino",
-    "imma-boada-oriols": "Imma Boada Oriols",
-    "irene-puertollano-martin": "Irene Puertollano Martin",
-    "itziar-roji-llinas": "Itziar Roji Llinas",
-    "ivet-moreta-suner": "Ivet Moreta Suñer",
-    "jacob-cortes-roca": "Jacob Cortés Roca",
-    "jana-casellas-punset": "Jana Casellas Punset",
-    "jana-crespo-romero": "Jana Crespo Romero",
-    "jeremy-kieffel": "Jeremy Kieffel",
-    "jesus-yllarramendi": "Jesus Yllarramendi",
-    "joan-comas-tubert": "Joan Comas Tubert",
-    "jonathan-genthon": "Jonathan Genthon",
-    "jordi-aubeso": "Jordi Aubeso",
-    "jordi-gou": "Jordi Gou",
-    "jordi-montselvatge": "Jordi Montselvatge",
-    "jordi-sole-vera": "Jordi Solé Vera",
-    "jose-luis-cruz-infantes": "José Luis Cruz Infantes",
-    "jose-luis-vazquez-balboa": "José Luis Vázquez Balboa",
-    "josep-manuel-garrote-arjona": "Josep Manuel Garrote Arjona",
-    "josep-pages-puigdevall": "Josep Pagès Puigdevall",
-    "juan-diego-martin-marin": "Juan Diego Martín Marín",
-    "just-sociats": "Just Sociats",
-    "kilian-barbeta-molinos": "Kilian Barbeta Molinos",
-    "laetitia-seignovert": "Laetitia Seignovert",
-    "laia-caldero-breuer": "Laia Calderó Breuer",
-    "laia-vila-morales": "Laia Vila Morales",
-    "laura-lozano-gonzalez": "Laura Lozano Gonzalez",
-    "lidia-verges-garcia": "Lídia Vergés Garcia",
-    "lloya-taggart": "Lloya Taggart",
-    "loreto-diez": "Loreto Diez",
-    "luisa-perales-mantecon": "Luisa Perales Mantecón",
-    "m-angels-carreras-barcons": "M. Àngels Carreras Barcons",
-    "maite-rios-campoy": "Maite Rios Campoy",
-    "mar-gomez": "Mar Gomez",
-    "marc-busquets-i-junca": "Marc Busquets i Juncà",
-    "marc-costa-puigpelat": "Marc Costa Puigpelat",
-    "marc-olivet-pou": "Marc Olivet Pou",
-    "marc-perez-bautista": "Marc Pérez Bautista",
-    "marili-yamilet-banegas": "Marili Yamilet Banegas",
-    "mariona-badia-hernanz": "Mariona Badia Hernanz",
-    "marta-agusti": "Marta Agusti",
-    "marta-garcia-esteve": "Marta Garcia Esteve",
-    "marta-morera-i-blanch": "Marta Morera i Blanch",
-    "marti-lagresa-cumbriu": "Martí Lagresa Cumbriu",
-    "marti-puig-sanchez": "Martí Puig Sánchez",
-    "miguel-calvente": "Miguel Calvente",
-    "miquel-antonio-bonet": "Miquel Antonio Bonet",
-    "miquel-cruz": "Miquel Cruz",
-    "mireia-clotet-jordan": "Mireia Clotet Jordan",
-    "miriam-casellas-gibert": "Miriam Casellas Gibert",
-    "miriam-moreno-castillo": "Miriam Moreno Castillo",
-    "montse-arbusa": "Montse Arbusà",
-    "montse-rivera-torrescusa": "Montse Rivera Torrescusa",
-    "nerea-tenorio": "Nerea Tenorio",
-    "nuria-arenas-pijoan": "Núria Arenas Pijoan",
-    "nuria-galbany": "Núria Galbany",
-    "nuria-puig-rich": "Núria Puig Rich",
-    "olga-llaona-caball": "Olga Llaona Caball",
-    "oscar-sole": "Òscar Solé",
-    "paloma-lobera-grau": "Paloma Lobera Grau",
-    "pau-campayo": "Pau Campayo",
-    "pau-serra-i-escandell": "Pau Serra i Escandell",
-    "paula-aza": "Paula Aza",
-    "pol-ortiz-moreno": "Pol Ortiz Moreno",
-    "quim-costa-llansana": "Quim Costa Llansana",
-    "rafael-pares-teixido": "Rafael Parés Teixidó",
-    "ramon-puig-valls": "Ramon Puig Valls",
-    "raquel-bosch-jimenez": "Raquel Bosch Jiménez",
-    "roberto-sancho-martinez": "Roberto Sancho Martínez",
-    "rosa-velasco-rotllan": "Rosa Velasco Rotllan",
-    "ruben-lopez": "Rubén López",
-    "samuel-davila": "Samuel Dávila",
-    "sara-guerrero-cancio": "Sara Guerrero Cancio",
-    "sebastien-sotoca": "Sébastien Sotoca",
-    "sergi-baneras-batlle": "Sergi Bañeras Batlle",
-    "sergi-comerma": "Sergi Comerma",
-    "sergi-quintana-carbo": "Sergi Quintana Carbó",
-    "sergio-crespo-aibar": "Sergio Crespo Aibar",
-    "sonia-basses": "Sonia Basses",
-    "sonia-grau": "Sonia Grau",
-    "stephanie-martin": "Stéphanie Martin",
-    "tatiana-quesada": "Tatiana Quesada",
-    "thomas-villard-pages": "Thomas Villard Pagès",
-    "timothe-chanu": "Timothé Chanu",
-    "tonino-trepat-munoz": "Tonino Trepat Muñoz",
-    "toti-bes": "Toti Bes",
-    "valentina-bayona": "Valentina Bayona",
-    "victor-da-costa-mendoza": "Víctor da Costa Mendoza",
-    "xavier-llorente": "Xavier Llorente",
-    "yayza-martinez": "Yayza Martinez"
-  },
   "edicions": [
     {
       "any": 2008,
@@ -168,40 +14,34 @@
               {
                 "pos": 1,
                 "nom": "Toti Bes",
-                "temps": "01:46:31",
-                "corredorId": "toti-bes"
+                "temps": "01:46:31"
               },
               {
                 "pos": 2,
                 "nom": "Just Sociats",
-                "temps": "01:46:32",
-                "corredorId": "just-sociats"
+                "temps": "01:46:32"
               },
               {
                 "pos": 3,
                 "nom": "David Gomez",
-                "temps": "01:56:02",
-                "corredorId": "david-gomez-villanueva"
+                "temps": "01:56:02"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Valentina Bayona",
-                "temps": "03:03:37",
-                "corredorId": "valentina-bayona"
+                "temps": "03:03:37"
               },
               {
                 "pos": 2,
                 "nom": "Yayza Martinez",
-                "temps": "03:52:58",
-                "corredorId": "yayza-martinez"
+                "temps": "03:52:58"
               },
               {
                 "pos": 3,
                 "nom": "Eunice Rojas",
-                "temps": "03:56:59",
-                "corredorId": "eunice-rojas"
+                "temps": "03:56:59"
               }
             ]
           },
@@ -223,40 +63,34 @@
               {
                 "pos": 1,
                 "nom": "Dídac Cuadros",
-                "temps": "01:46:18",
-                "corredorId": "didac-cuadros"
+                "temps": "01:46:18"
               },
               {
                 "pos": 2,
                 "nom": "David Gómez",
-                "temps": "01:52:09",
-                "corredorId": "david-gomez-villanueva"
+                "temps": "01:52:09"
               },
               {
                 "pos": 3,
                 "nom": "Jordi Montselvatge",
-                "temps": "01:53:53",
-                "corredorId": "jordi-montselvatge"
+                "temps": "01:53:53"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Eva Montero",
-                "temps": "02:27:55",
-                "corredorId": "eva-montero"
+                "temps": "02:27:55"
               },
               {
                 "pos": 2,
                 "nom": "Paloma Lobera Grau",
-                "temps": "02:31:04",
-                "corredorId": "paloma-lobera-grau"
+                "temps": "02:31:04"
               },
               {
                 "pos": 3,
                 "nom": "Evelyn Garcia Bassa",
-                "temps": "02:33:50",
-                "corredorId": "evelyn-garcia-bassa"
+                "temps": "02:33:50"
               }
             ]
           },
@@ -278,40 +112,34 @@
               {
                 "pos": 1,
                 "nom": "Juan Diego Martín Marín",
-                "temps": "02:00:40",
-                "corredorId": "juan-diego-martin-marin"
+                "temps": "02:00:40"
               },
               {
                 "pos": 2,
                 "nom": "Josep Manuel Garrote Arjona",
-                "temps": "02:06:19",
-                "corredorId": "josep-manuel-garrote-arjona"
+                "temps": "02:06:19"
               },
               {
                 "pos": 3,
                 "nom": "Bernat Perramon",
-                "temps": "02:09:09",
-                "corredorId": "bernat-perramon"
+                "temps": "02:09:09"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Evelyn Garcia Bassa",
-                "temps": "02:37:07",
-                "corredorId": "evelyn-garcia-bassa"
+                "temps": "02:37:07"
               },
               {
                 "pos": 2,
                 "nom": "Andrea Caireta",
-                "temps": "02:57:13",
-                "corredorId": "andrea-caireta"
+                "temps": "02:57:13"
               },
               {
                 "pos": 3,
                 "nom": "Sonia Basses",
-                "temps": "03:11:28",
-                "corredorId": "sonia-basses"
+                "temps": "03:11:28"
               }
             ]
           },
@@ -333,40 +161,34 @@
               {
                 "pos": 1,
                 "nom": "Rafael Parés Teixidó",
-                "temps": "01:51:16",
-                "corredorId": "rafael-pares-teixido"
+                "temps": "01:51:16"
               },
               {
                 "pos": 2,
                 "nom": "Josep Manuel Garrote Arjona",
-                "temps": "01:58:07",
-                "corredorId": "josep-manuel-garrote-arjona"
+                "temps": "01:58:07"
               },
               {
                 "pos": 3,
                 "nom": "Adán Casado Momblan",
-                "temps": "02:00:46",
-                "corredorId": "adan-casado-momblan"
+                "temps": "02:00:46"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Carmen Oliveras",
-                "temps": "02:11:22",
-                "corredorId": "carmen-oliveras"
+                "temps": "02:11:22"
               },
               {
                 "pos": 2,
                 "nom": "Luisa Perales Mantecón",
-                "temps": "02:32:35",
-                "corredorId": "luisa-perales-mantecon"
+                "temps": "02:32:35"
               },
               {
                 "pos": 3,
                 "nom": "Adriana Grosu",
-                "temps": "02:42:01",
-                "corredorId": "adriana-grosu"
+                "temps": "02:42:01"
               }
             ]
           },
@@ -388,40 +210,34 @@
               {
                 "pos": 1,
                 "nom": "Diego Cardozo",
-                "temps": "01:52:03",
-                "corredorId": "diego-cardozo-machado"
+                "temps": "01:52:03"
               },
               {
                 "pos": 2,
                 "nom": "Roberto Sancho Martínez",
-                "temps": "01:53:37",
-                "corredorId": "roberto-sancho-martinez"
+                "temps": "01:53:37"
               },
               {
                 "pos": 3,
                 "nom": "Jordi Aubeso",
-                "temps": "01:57:20",
-                "corredorId": "jordi-aubeso"
+                "temps": "01:57:20"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Fina Soler Felip",
-                "temps": "02:23:58",
-                "corredorId": "fina-soler-felip"
+                "temps": "02:23:58"
               },
               {
                 "pos": 2,
                 "nom": "Marta Garcia Esteve",
-                "temps": "02:45:03",
-                "corredorId": "marta-garcia-esteve"
+                "temps": "02:45:03"
               },
               {
                 "pos": 3,
                 "nom": "Núria Puig Rich",
-                "temps": "02:52:43",
-                "corredorId": "nuria-puig-rich"
+                "temps": "02:52:43"
               }
             ]
           },
@@ -443,40 +259,34 @@
               {
                 "pos": 1,
                 "nom": "Diego Cardozo Machado",
-                "temps": "01:50:00",
-                "corredorId": "diego-cardozo-machado"
+                "temps": "01:50:00"
               },
               {
                 "pos": 2,
                 "nom": "Artur Roig Rodero",
-                "temps": "01:51:28",
-                "corredorId": "artur-roig-rodero"
+                "temps": "01:51:28"
               },
               {
                 "pos": 3,
                 "nom": "Carles Artigas Meleiro",
-                "temps": "01:56:17",
-                "corredorId": "carles-artigas-meleiro"
+                "temps": "01:56:17"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Alba Segura Golferichs",
-                "temps": "02:23:53",
-                "corredorId": "alba-segura-golferichs"
+                "temps": "02:23:53"
               },
               {
                 "pos": 2,
                 "nom": "Fina Soler Felip",
-                "temps": "02:26:16",
-                "corredorId": "fina-soler-felip"
+                "temps": "02:26:16"
               },
               {
                 "pos": 3,
                 "nom": "Dolors Morcillo López",
-                "temps": "02:30:05",
-                "corredorId": "dolors-morcillo-lopez"
+                "temps": "02:30:05"
               }
             ]
           },
@@ -498,40 +308,34 @@
               {
                 "pos": 1,
                 "nom": "Artur Roig Rodero",
-                "temps": "01:55:03",
-                "corredorId": "artur-roig-rodero"
+                "temps": "01:55:03"
               },
               {
                 "pos": 2,
                 "nom": "Albert Cuadros Baserba",
-                "temps": "01:55:03",
-                "corredorId": "albert-cuadros-baserba"
+                "temps": "01:55:03"
               },
               {
                 "pos": 3,
                 "nom": "David Gómez Villanueva",
-                "temps": "01:55:21",
-                "corredorId": "david-gomez-villanueva"
+                "temps": "01:55:21"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Montse Rivera Torrescusa",
-                "temps": "02:32:27",
-                "corredorId": "montse-rivera-torrescusa"
+                "temps": "02:32:27"
               },
               {
                 "pos": 2,
                 "nom": "Lídia Vergés Garcia",
-                "temps": "02:32:27",
-                "corredorId": "lidia-verges-garcia"
+                "temps": "02:32:27"
               },
               {
                 "pos": 3,
                 "nom": "Miriam Casellas Gibert",
-                "temps": "02:33:42",
-                "corredorId": "miriam-casellas-gibert"
+                "temps": "02:33:42"
               }
             ]
           },
@@ -553,40 +357,34 @@
               {
                 "pos": 1,
                 "nom": "Joan Comas Tubert",
-                "temps": "01:51:09",
-                "corredorId": "joan-comas-tubert"
+                "temps": "01:51:09"
               },
               {
                 "pos": 2,
                 "nom": "Antoni Gran Sánchez",
-                "temps": "01:55:07",
-                "corredorId": "antoni-gran-sanchez"
+                "temps": "01:55:07"
               },
               {
                 "pos": 3,
                 "nom": "David Buenavida Salgado",
-                "temps": "01:55:23",
-                "corredorId": "david-buenavida-salgado"
+                "temps": "01:55:23"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Alba Segura Golferichs",
-                "temps": "02:35:57",
-                "corredorId": "alba-segura-golferichs"
+                "temps": "02:35:57"
               },
               {
                 "pos": 2,
                 "nom": "Miriam Casellas Gibert",
-                "temps": "02:40:20",
-                "corredorId": "miriam-casellas-gibert"
+                "temps": "02:40:20"
               },
               {
                 "pos": 3,
                 "nom": "Marta Morera i Blanch",
-                "temps": "02:43:10",
-                "corredorId": "marta-morera-i-blanch"
+                "temps": "02:43:10"
               }
             ]
           },
@@ -602,40 +400,34 @@
               {
                 "pos": 1,
                 "nom": "Víctor Da Costa Mendoza",
-                "temps": "01:17:35",
-                "corredorId": "victor-da-costa-mendoza"
+                "temps": "01:17:35"
               },
               {
                 "pos": 2,
                 "nom": "Sébastien Sotoca",
-                "temps": "01:19:10",
-                "corredorId": "sebastien-sotoca"
+                "temps": "01:19:10"
               },
               {
                 "pos": 3,
                 "nom": "Àlex Roselló Gargallo",
-                "temps": "01:23:55",
-                "corredorId": "alex-rosello-gargallo"
+                "temps": "01:23:55"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Olga Llaona Caball",
-                "temps": "01:56:30",
-                "corredorId": "olga-llaona-caball"
+                "temps": "01:56:30"
               },
               {
                 "pos": 2,
                 "nom": "Stéphanie Martin",
-                "temps": "01:58:53",
-                "corredorId": "stephanie-martin"
+                "temps": "01:58:53"
               },
               {
                 "pos": 3,
                 "nom": "Delphine Wallyn",
-                "temps": "02:04:48",
-                "corredorId": "delphine-wallyn"
+                "temps": "02:04:48"
               }
             ]
           },
@@ -657,40 +449,34 @@
               {
                 "pos": 1,
                 "nom": "Miquel Cruz",
-                "temps": "01:58:51",
-                "corredorId": "miquel-cruz"
+                "temps": "01:58:51"
               },
               {
                 "pos": 2,
                 "nom": "Héctor Jiménez Carmona",
-                "temps": "02:02:48",
-                "corredorId": "hector-jimenez-carmona"
+                "temps": "02:02:48"
               },
               {
                 "pos": 3,
                 "nom": "José Luis Cruz Infantes",
-                "temps": "02:03:13",
-                "corredorId": "jose-luis-cruz-infantes"
+                "temps": "02:03:13"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Imma Boada Oriols",
-                "temps": "02:27:22",
-                "corredorId": "imma-boada-oriols"
+                "temps": "02:27:22"
               },
               {
                 "pos": 2,
                 "nom": "Alba Segura",
-                "temps": "02:28:53",
-                "corredorId": "alba-segura-golferichs"
+                "temps": "02:28:53"
               },
               {
                 "pos": 3,
                 "nom": "Olga Llaona Caball",
-                "temps": "03:07:44",
-                "corredorId": "olga-llaona-caball"
+                "temps": "03:07:44"
               }
             ]
           },
@@ -706,40 +492,34 @@
               {
                 "pos": 1,
                 "nom": "Adán Casado",
-                "temps": "01:24:10",
-                "corredorId": "adan-casado-momblan"
+                "temps": "01:24:10"
               },
               {
                 "pos": 2,
                 "nom": "David Patiño Ubia",
-                "temps": "01:36:31",
-                "corredorId": "david-patino-ubia"
+                "temps": "01:36:31"
               },
               {
                 "pos": 3,
                 "nom": "David Anchuela Ortega",
-                "temps": "01:36:42",
-                "corredorId": "david-anchuela-ortega"
+                "temps": "01:36:42"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Anna Puigbert Aymà",
-                "temps": "01:39:09",
-                "corredorId": "anna-puigbert-ayma"
+                "temps": "01:39:09"
               },
               {
                 "pos": 2,
                 "nom": "Eugènia Miró Figueras",
-                "temps": "01:40:31",
-                "corredorId": "eugenia-miro-figueras"
+                "temps": "01:40:31"
               },
               {
                 "pos": 3,
                 "nom": "Montse Rivera Torrescusa",
-                "temps": "01:51:53",
-                "corredorId": "montse-rivera-torrescusa"
+                "temps": "01:51:53"
               }
             ]
           },
@@ -761,40 +541,34 @@
               {
                 "pos": 1,
                 "nom": "Samuel Dávila",
-                "temps": "01:54:10",
-                "corredorId": "samuel-davila"
+                "temps": "01:54:10"
               },
               {
                 "pos": 2,
                 "nom": "Miquel Cruz",
-                "temps": "01:56:43",
-                "corredorId": "miquel-cruz"
+                "temps": "01:56:43"
               },
               {
                 "pos": 3,
                 "nom": "Jonathan Genthon",
-                "temps": "02:01:08",
-                "corredorId": "jonathan-genthon"
+                "temps": "02:01:08"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Núria Puig",
-                "temps": "02:37:12",
-                "corredorId": "nuria-puig-rich"
+                "temps": "02:37:12"
               },
               {
                 "pos": 2,
                 "nom": "Adeline Caroline",
-                "temps": "02:39:34",
-                "corredorId": "adeline-caroline"
+                "temps": "02:39:34"
               },
               {
                 "pos": 3,
                 "nom": "Tatiana Quesada",
-                "temps": "02:46:47",
-                "corredorId": "tatiana-quesada"
+                "temps": "02:46:47"
               }
             ]
           },
@@ -838,40 +612,34 @@
               {
                 "pos": 1,
                 "nom": "Samuel Davila",
-                "temps": "01:57:28",
-                "corredorId": "samuel-davila"
+                "temps": "01:57:28"
               },
               {
                 "pos": 2,
                 "nom": "Robert Sancho Martínez",
-                "temps": "02:08:54",
-                "corredorId": "roberto-sancho-martinez"
+                "temps": "02:08:54"
               },
               {
                 "pos": 3,
                 "nom": "Miquel Cruz",
-                "temps": "02:12:46",
-                "corredorId": "miquel-cruz"
+                "temps": "02:12:46"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Caitlin Fielder",
-                "temps": "02:38:45",
-                "corredorId": "caitlin-fielder"
+                "temps": "02:38:45"
               },
               {
                 "pos": 2,
                 "nom": "Cristina Bataller Agusti",
-                "temps": "03:06:17",
-                "corredorId": "cristina-bataller-agusti"
+                "temps": "03:06:17"
               },
               {
                 "pos": 3,
                 "nom": "Gemma Avelli Teixidor",
-                "temps": "03:11:50",
-                "corredorId": "gemma-avelli-teixidor"
+                "temps": "03:11:50"
               }
             ]
           },
@@ -887,40 +655,34 @@
               {
                 "pos": 1,
                 "nom": "Jose Manuel Garrote Arjona",
-                "temps": "01:35:45",
-                "corredorId": "josep-manuel-garrote-arjona"
+                "temps": "01:35:45"
               },
               {
                 "pos": 2,
                 "nom": "David Anchuela Ortega",
-                "temps": "01:37:33",
-                "corredorId": "david-anchuela-ortega"
+                "temps": "01:37:33"
               },
               {
                 "pos": 3,
                 "nom": "Josep Pages Puigdevall",
-                "temps": "01:37:38",
-                "corredorId": "josep-pages-puigdevall"
+                "temps": "01:37:38"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Berta Bover",
-                "temps": "01:50:54",
-                "corredorId": "berta-bover"
+                "temps": "01:50:54"
               },
               {
                 "pos": 2,
                 "nom": "Laia Caldero Breuer",
-                "temps": "01:57:43",
-                "corredorId": "laia-caldero-breuer"
+                "temps": "01:57:43"
               },
               {
                 "pos": 3,
                 "nom": "Laura Lozano Gonzalez",
-                "temps": "01:58:04",
-                "corredorId": "laura-lozano-gonzalez"
+                "temps": "01:58:04"
               }
             ]
           },
@@ -936,40 +698,34 @@
               {
                 "pos": 1,
                 "nom": "Jonathan Genthon",
-                "temps": "00:40:16",
-                "corredorId": "jonathan-genthon"
+                "temps": "00:40:16"
               },
               {
                 "pos": 2,
                 "nom": "Marc Olivet Pou",
-                "temps": "00:49:28",
-                "corredorId": "marc-olivet-pou"
+                "temps": "00:49:28"
               },
               {
                 "pos": 3,
                 "nom": "Miguel Calvente",
-                "temps": "00:50:45",
-                "corredorId": "miguel-calvente"
+                "temps": "00:50:45"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Anna Rodriguez Pinos",
-                "temps": "01:01:25",
-                "corredorId": "anna-rodriguez-pinos"
+                "temps": "01:01:25"
               },
               {
                 "pos": 2,
                 "nom": "Mireia Clotet Jordan",
-                "temps": "01:03:51",
-                "corredorId": "mireia-clotet-jordan"
+                "temps": "01:03:51"
               },
               {
                 "pos": 3,
                 "nom": "Agathe Delaunois",
-                "temps": "01:04:59",
-                "corredorId": "agathe-delaunois"
+                "temps": "01:04:59"
               }
             ]
           },
@@ -991,40 +747,34 @@
               {
                 "pos": 1,
                 "nom": "Desi Mateos Sánchez",
-                "temps": "02:35:33",
-                "corredorId": "desi-mateos-sanchez"
+                "temps": "02:35:33"
               },
               {
                 "pos": 2,
                 "nom": "Quim Costa Llansana",
-                "temps": "02:36:57",
-                "corredorId": "quim-costa-llansana"
+                "temps": "02:36:57"
               },
               {
                 "pos": 3,
                 "nom": "Miquel Cruz",
-                "temps": "02:37:38",
-                "corredorId": "miquel-cruz"
+                "temps": "02:37:38"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Marili Yamilet Banegas",
-                "temps": "03:22:12",
-                "corredorId": "marili-yamilet-banegas"
+                "temps": "03:22:12"
               },
               {
                 "pos": 2,
                 "nom": "Núria Puig Rich",
-                "temps": "03:37:07",
-                "corredorId": "nuria-puig-rich"
+                "temps": "03:37:07"
               },
               {
                 "pos": 3,
                 "nom": "Adeline Caroline",
-                "temps": "03:38:12",
-                "corredorId": "adeline-caroline"
+                "temps": "03:38:12"
               }
             ]
           },
@@ -1040,40 +790,34 @@
               {
                 "pos": 1,
                 "nom": "Sergio Crespo Aibar",
-                "temps": "01:26:57",
-                "corredorId": "sergio-crespo-aibar"
+                "temps": "01:26:57"
               },
               {
                 "pos": 2,
                 "nom": "Lloya Taggart",
-                "temps": "01:27:22",
-                "corredorId": "lloya-taggart"
+                "temps": "01:27:22"
               },
               {
                 "pos": 3,
                 "nom": "Martí Puig Sánchez",
-                "temps": "01:29:23",
-                "corredorId": "marti-puig-sanchez"
+                "temps": "01:29:23"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Anna Puigbert Aymà",
-                "temps": "01:45:46",
-                "corredorId": "anna-puigbert-ayma"
+                "temps": "01:45:46"
               },
               {
                 "pos": 2,
                 "nom": "Laia Calderó Breuer",
-                "temps": "01:57:25",
-                "corredorId": "laia-caldero-breuer"
+                "temps": "01:57:25"
               },
               {
                 "pos": 3,
                 "nom": "Cristina Domínguez Gómez",
-                "temps": "02:02:20",
-                "corredorId": "cristina-dominguez-gomez"
+                "temps": "02:02:20"
               }
             ]
           },
@@ -1089,40 +833,34 @@
               {
                 "pos": 1,
                 "nom": "José Luis Vázquez Balboa",
-                "temps": "00:46:29",
-                "corredorId": "jose-luis-vazquez-balboa"
+                "temps": "00:46:29"
               },
               {
                 "pos": 2,
                 "nom": "Pol Ortiz Moreno",
-                "temps": "00:57:58",
-                "corredorId": "pol-ortiz-moreno"
+                "temps": "00:57:58"
               },
               {
                 "pos": 3,
                 "nom": "Sergi Quintana Carbó",
-                "temps": "00:59:49",
-                "corredorId": "sergi-quintana-carbo"
+                "temps": "00:59:49"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Carolina Peña",
-                "temps": "01:02:44",
-                "corredorId": "carolina-pena"
+                "temps": "01:02:44"
               },
               {
                 "pos": 2,
                 "nom": "Rosa Velasco Rotllan",
-                "temps": "01:06:16",
-                "corredorId": "rosa-velasco-rotllan"
+                "temps": "01:06:16"
               },
               {
                 "pos": 3,
                 "nom": "Jana Crespo Romero",
-                "temps": "01:06:27",
-                "corredorId": "jana-crespo-romero"
+                "temps": "01:06:27"
               }
             ]
           },
@@ -1144,40 +882,34 @@
               {
                 "pos": 1,
                 "nom": "Xavier Llorente",
-                "temps": null,
-                "corredorId": "xavier-llorente"
+                "temps": null
               },
               {
                 "pos": 2,
                 "nom": "José Garrote",
-                "temps": null,
-                "corredorId": "josep-manuel-garrote-arjona"
+                "temps": null
               },
               {
                 "pos": 3,
                 "nom": "Òscar Solé",
-                "temps": null,
-                "corredorId": "oscar-sole"
+                "temps": null
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Alba Segura",
-                "temps": null,
-                "corredorId": "alba-segura-golferichs"
+                "temps": null
               },
               {
                 "pos": 2,
                 "nom": "Nerea Tenorio",
-                "temps": null,
-                "corredorId": "nerea-tenorio"
+                "temps": null
               },
               {
                 "pos": 3,
                 "nom": "Montse Arbusà",
-                "temps": null,
-                "corredorId": "montse-arbusa"
+                "temps": null
               }
             ]
           },
@@ -1193,8 +925,7 @@
               {
                 "pos": 1,
                 "nom": "Miquel Cruz",
-                "temps": "00:32:58",
-                "corredorId": "miquel-cruz"
+                "temps": "00:32:58"
               },
               {
                 "pos": 2,
@@ -1211,8 +942,7 @@
               {
                 "pos": 1,
                 "nom": "Montse Arbusà",
-                "temps": "00:53:44",
-                "corredorId": "montse-arbusa"
+                "temps": "00:53:44"
               },
               {
                 "pos": 2,
@@ -1244,40 +974,34 @@
               {
                 "pos": 1,
                 "nom": "Miquel Cruz",
-                "temps": "02:08:18",
-                "corredorId": "miquel-cruz"
+                "temps": "02:08:18"
               },
               {
                 "pos": 2,
                 "nom": "Jesus Yllarramendi",
-                "temps": "02:08:38",
-                "corredorId": "jesus-yllarramendi"
+                "temps": "02:08:38"
               },
               {
                 "pos": 3,
                 "nom": "Josep Pagès",
-                "temps": "02:09:10",
-                "corredorId": "josep-pages-puigdevall"
+                "temps": "02:09:10"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Abril Torrent",
-                "temps": "02:39:56",
-                "corredorId": "abril-torrent-joven"
+                "temps": "02:39:56"
               },
               {
                 "pos": 2,
                 "nom": "Montse Rivera",
-                "temps": "02:48:06",
-                "corredorId": "montse-rivera-torrescusa"
+                "temps": "02:48:06"
               },
               {
                 "pos": 3,
                 "nom": "Nerea Tenorio",
-                "temps": "02:57:04",
-                "corredorId": "nerea-tenorio"
+                "temps": "02:57:04"
               }
             ]
           },
@@ -1293,40 +1017,34 @@
               {
                 "pos": 1,
                 "nom": "Sergi Crespo",
-                "temps": "00:46:04",
-                "corredorId": "sergio-crespo-aibar"
+                "temps": "00:46:04"
               },
               {
                 "pos": 2,
                 "nom": "Jeremy Kieffel",
-                "temps": null,
-                "corredorId": "jeremy-kieffel"
+                "temps": null
               },
               {
                 "pos": 3,
                 "nom": "Gerard Fiol",
-                "temps": null,
-                "corredorId": "gerard-fiol"
+                "temps": null
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Aina Cusí",
-                "temps": "00:55:15",
-                "corredorId": "aina-cusi-batlle"
+                "temps": "00:55:15"
               },
               {
                 "pos": 2,
                 "nom": "Núria Galbany",
-                "temps": null,
-                "corredorId": "nuria-galbany"
+                "temps": null
               },
               {
                 "pos": 3,
                 "nom": "Sonia Grau",
-                "temps": null,
-                "corredorId": "sonia-grau"
+                "temps": null
               }
             ]
           },
@@ -1348,40 +1066,34 @@
               {
                 "pos": 1,
                 "nom": "Josep Pagès Puigdevall",
-                "temps": "02:00:38",
-                "corredorId": "josep-pages-puigdevall"
+                "temps": "02:00:38"
               },
               {
                 "pos": 2,
                 "nom": "Marc Pérez Bautista",
-                "temps": "02:06:12",
-                "corredorId": "marc-perez-bautista"
+                "temps": "02:06:12"
               },
               {
                 "pos": 3,
                 "nom": "Ramon Puig Valls",
-                "temps": "02:20:50",
-                "corredorId": "ramon-puig-valls"
+                "temps": "02:20:50"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Paloma Lobera",
-                "temps": "02:33:45",
-                "corredorId": "paloma-lobera-grau"
+                "temps": "02:33:45"
               },
               {
                 "pos": 2,
                 "nom": "Laetitia Seignovert",
-                "temps": "02:37:47",
-                "corredorId": "laetitia-seignovert"
+                "temps": "02:37:47"
               },
               {
                 "pos": 3,
                 "nom": "Raquel Bosch Jiménez",
-                "temps": "02:46:06",
-                "corredorId": "raquel-bosch-jimenez"
+                "temps": "02:46:06"
               }
             ]
           },
@@ -1397,40 +1109,34 @@
               {
                 "pos": 1,
                 "nom": "Miquel Cruz",
-                "temps": "01:44:33",
-                "corredorId": "miquel-cruz"
+                "temps": "01:44:33"
               },
               {
                 "pos": 2,
                 "nom": "Eric Plana Mallen",
-                "temps": "01:56:11",
-                "corredorId": "eric-plana-mallen"
+                "temps": "01:56:11"
               },
               {
                 "pos": 3,
                 "nom": "Gerard Gríful Carbó",
-                "temps": "01:56:44",
-                "corredorId": "gerard-griful-carbo"
+                "temps": "01:56:44"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Aina Cusí Batlle",
-                "temps": "01:59:26",
-                "corredorId": "aina-cusi-batlle"
+                "temps": "01:59:26"
               },
               {
                 "pos": 2,
                 "nom": "Cristina Solé Marcé",
-                "temps": "02:22:45",
-                "corredorId": "cristina-sole-marce"
+                "temps": "02:22:45"
               },
               {
                 "pos": 3,
                 "nom": "M. Àngels Carreras Barcons",
-                "temps": "02:32:46",
-                "corredorId": "m-angels-carreras-barcons"
+                "temps": "02:32:46"
               }
             ]
           },
@@ -1446,40 +1152,34 @@
               {
                 "pos": 1,
                 "nom": "Martí Lagresa Cumbriu",
-                "temps": "00:52:18",
-                "corredorId": "marti-lagresa-cumbriu"
+                "temps": "00:52:18"
               },
               {
                 "pos": 2,
                 "nom": "Kilian Barbeta Molinos",
-                "temps": "00:52:51",
-                "corredorId": "kilian-barbeta-molinos"
+                "temps": "00:52:51"
               },
               {
                 "pos": 3,
                 "nom": "Bruno Villan",
-                "temps": "00:54:46",
-                "corredorId": "bruno-villan"
+                "temps": "00:54:46"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Irene Puertollano Martin",
-                "temps": "01:05:27",
-                "corredorId": "irene-puertollano-martin"
+                "temps": "01:05:27"
               },
               {
                 "pos": 2,
                 "nom": "Mariona Badia Hernanz",
-                "temps": "01:06:30",
-                "corredorId": "mariona-badia-hernanz"
+                "temps": "01:06:30"
               },
               {
                 "pos": 3,
                 "nom": "Rosa Velasco Rotllan",
-                "temps": "01:12:36",
-                "corredorId": "rosa-velasco-rotllan"
+                "temps": "01:12:36"
               }
             ]
           },
@@ -1501,40 +1201,34 @@
               {
                 "pos": 1,
                 "nom": "Victor da Costa Mendoza",
-                "temps": "02:10:32",
-                "corredorId": "victor-da-costa-mendoza"
+                "temps": "02:10:32"
               },
               {
                 "pos": 2,
                 "nom": "Josep Pagès Puigdevall",
-                "temps": "02:11:20",
-                "corredorId": "josep-pages-puigdevall"
+                "temps": "02:11:20"
               },
               {
                 "pos": 3,
                 "nom": "Miquel Cruz",
-                "temps": "02:17:31",
-                "corredorId": "miquel-cruz"
+                "temps": "02:17:31"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Bea Prior",
-                "temps": "03:10:23",
-                "corredorId": "bea-prior"
+                "temps": "03:10:23"
               },
               {
                 "pos": 2,
                 "nom": "Itziar Roji Llinas",
-                "temps": "03:24:05",
-                "corredorId": "itziar-roji-llinas"
+                "temps": "03:24:05"
               },
               {
                 "pos": 3,
                 "nom": "Loreto Diez",
-                "temps": "03:27:52",
-                "corredorId": "loreto-diez"
+                "temps": "03:27:52"
               }
             ]
           },
@@ -1550,40 +1244,34 @@
               {
                 "pos": 1,
                 "nom": "Pau Serra i Escandell",
-                "temps": "01:54:04",
-                "corredorId": "pau-serra-i-escandell"
+                "temps": "01:54:04"
               },
               {
                 "pos": 2,
                 "nom": "Miquel Antonio Bonet",
-                "temps": "01:56:11",
-                "corredorId": "miquel-antonio-bonet"
+                "temps": "01:56:11"
               },
               {
                 "pos": 3,
                 "nom": "Thomas Villard Pagès",
-                "temps": "01:59:59",
-                "corredorId": "thomas-villard-pages"
+                "temps": "01:59:59"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Marta Agusti",
-                "temps": "02:12:00",
-                "corredorId": "marta-agusti"
+                "temps": "02:12:00"
               },
               {
                 "pos": 2,
                 "nom": "Alba Figueras Rafart",
-                "temps": "02:29:31",
-                "corredorId": "alba-figueras-rafart"
+                "temps": "02:29:31"
               },
               {
                 "pos": 3,
                 "nom": "Elena Adan Hidalgo",
-                "temps": "02:34:22",
-                "corredorId": "elena-adan-hidalgo"
+                "temps": "02:34:22"
               }
             ]
           },
@@ -1599,40 +1287,34 @@
               {
                 "pos": 1,
                 "nom": "Jordi Solé Vera",
-                "temps": "00:50:24",
-                "corredorId": "jordi-sole-vera"
+                "temps": "00:50:24"
               },
               {
                 "pos": 2,
                 "nom": "Dani Pagès Aguilar",
-                "temps": "00:51:31",
-                "corredorId": "dani-pages-aguilar"
+                "temps": "00:51:31"
               },
               {
                 "pos": 3,
                 "nom": "Kilian Barbeta Molinos",
-                "temps": "00:52:17",
-                "corredorId": "kilian-barbeta-molinos"
+                "temps": "00:52:17"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Cristina Dominguez Gomez",
-                "temps": "00:58:57",
-                "corredorId": "cristina-dominguez-gomez"
+                "temps": "00:58:57"
               },
               {
                 "pos": 2,
                 "nom": "Paula Aza",
-                "temps": "01:01:27",
-                "corredorId": "paula-aza"
+                "temps": "01:01:27"
               },
               {
                 "pos": 3,
                 "nom": "Bruna Miralpeix",
-                "temps": "01:06:11",
-                "corredorId": "bruna-miralpeix-busquets"
+                "temps": "01:06:11"
               }
             ]
           },
@@ -1654,40 +1336,34 @@
               {
                 "pos": 1,
                 "nom": "Andreu Cufí",
-                "temps": "02:16:20",
-                "corredorId": "andreu-cufi"
+                "temps": "02:16:20"
               },
               {
                 "pos": 2,
                 "nom": "Victor da Costa Mendoza",
-                "temps": "02:16:49",
-                "corredorId": "victor-da-costa-mendoza"
+                "temps": "02:16:49"
               },
               {
                 "pos": 3,
                 "nom": "Jordi Gou",
-                "temps": "02:27:34",
-                "corredorId": "jordi-gou"
+                "temps": "02:27:34"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Abril Torrent Joven",
-                "temps": "02:57:32",
-                "corredorId": "abril-torrent-joven"
+                "temps": "02:57:32"
               },
               {
                 "pos": 2,
                 "nom": "Cristina Ferrer Mileo",
-                "temps": "03:19:00",
-                "corredorId": "cristina-ferrer-mileo"
+                "temps": "03:19:00"
               },
               {
                 "pos": 3,
                 "nom": "Gemma Avellí Teixidor",
-                "temps": "03:27:31",
-                "corredorId": "gemma-avelli-teixidor"
+                "temps": "03:27:31"
               }
             ]
           },
@@ -1703,40 +1379,34 @@
               {
                 "pos": 1,
                 "nom": "Rubén López",
-                "temps": "01:46:42",
-                "corredorId": "ruben-lopez"
+                "temps": "01:46:42"
               },
               {
                 "pos": 2,
                 "nom": "Tonino Trepat Muñoz",
-                "temps": "01:47:56",
-                "corredorId": "tonino-trepat-munoz"
+                "temps": "01:47:56"
               },
               {
                 "pos": 3,
                 "nom": "Aleix Perez Gotanegra",
-                "temps": "01:51:02",
-                "corredorId": "aleix-perez-gotanegra"
+                "temps": "01:51:02"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Alba Figueras Rafart",
-                "temps": "02:18:50",
-                "corredorId": "alba-figueras-rafart"
+                "temps": "02:18:50"
               },
               {
                 "pos": 2,
                 "nom": "Cristina Domínguez Gomez",
-                "temps": "02:19:52",
-                "corredorId": "cristina-dominguez-gomez"
+                "temps": "02:19:52"
               },
               {
                 "pos": 3,
                 "nom": "Miriam Moreno Castillo",
-                "temps": "02:23:39",
-                "corredorId": "miriam-moreno-castillo"
+                "temps": "02:23:39"
               }
             ]
           },
@@ -1752,40 +1422,34 @@
               {
                 "pos": 1,
                 "nom": "Marc Busquets i Juncà",
-                "temps": "00:49:28",
-                "corredorId": "marc-busquets-i-junca"
+                "temps": "00:49:28"
               },
               {
                 "pos": 2,
                 "nom": "Pau Serra i Escandell",
-                "temps": "00:49:28",
-                "corredorId": "pau-serra-i-escandell"
+                "temps": "00:49:28"
               },
               {
                 "pos": 3,
                 "nom": "Josep Pagès Puigdevall",
-                "temps": "00:49:41",
-                "corredorId": "josep-pages-puigdevall"
+                "temps": "00:49:41"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Bruna Miralpeix Busquets",
-                "temps": "00:59:45",
-                "corredorId": "bruna-miralpeix-busquets"
+                "temps": "00:59:45"
               },
               {
                 "pos": 2,
                 "nom": "M.Àngels Carreras Barcons",
-                "temps": "01:10:03",
-                "corredorId": "m-angels-carreras-barcons"
+                "temps": "01:10:03"
               },
               {
                 "pos": 3,
                 "nom": "Núria Arenas Pijoan",
-                "temps": "01:10:46",
-                "corredorId": "nuria-arenas-pijoan"
+                "temps": "01:10:46"
               }
             ]
           },
@@ -1807,40 +1471,34 @@
               {
                 "pos": 1,
                 "nom": "Elies Ballester Tataret",
-                "temps": "02:23:09",
-                "corredorId": "elies-ballester-tataret"
+                "temps": "02:23:09"
               },
               {
                 "pos": 2,
                 "nom": "Jacob Cortés Roca",
-                "temps": "02:25:38",
-                "corredorId": "jacob-cortes-roca"
+                "temps": "02:25:38"
               },
               {
                 "pos": 3,
                 "nom": "Marc Costa Puigpelat",
-                "temps": "02:29:49",
-                "corredorId": "marc-costa-puigpelat"
+                "temps": "02:29:49"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Sara Guerrero Cancio",
-                "temps": "03:00:32",
-                "corredorId": "sara-guerrero-cancio"
+                "temps": "03:00:32"
               },
               {
                 "pos": 2,
                 "nom": "Abril Torrent Joven",
-                "temps": "03:12:03",
-                "corredorId": "abril-torrent-joven"
+                "temps": "03:12:03"
               },
               {
                 "pos": 3,
                 "nom": "Emma Bonnemort",
-                "temps": "03:20:34",
-                "corredorId": "emma-bonnemort"
+                "temps": "03:20:34"
               }
             ]
           },
@@ -1856,40 +1514,34 @@
               {
                 "pos": 1,
                 "nom": "Josep Pagès Puigdevall",
-                "temps": "01:46:08",
-                "corredorId": "josep-pages-puigdevall"
+                "temps": "01:46:08"
               },
               {
                 "pos": 2,
                 "nom": "Gerard Badia Arderiu",
-                "temps": "01:51:11",
-                "corredorId": "gerard-badia-arderiu"
+                "temps": "01:51:11"
               },
               {
                 "pos": 3,
                 "nom": "David Gómez Villanueva",
-                "temps": "01:52:08",
-                "corredorId": "david-gomez-villanueva"
+                "temps": "01:52:08"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Agata Dobromilska",
-                "temps": "02:23:28",
-                "corredorId": "agata-dobromilska"
+                "temps": "02:23:28"
               },
               {
                 "pos": 2,
                 "nom": "Maite Rios Campoy",
-                "temps": "02:24:22",
-                "corredorId": "maite-rios-campoy"
+                "temps": "02:24:22"
               },
               {
                 "pos": 3,
                 "nom": "Laura Lozano Gonzalez",
-                "temps": "02:28:52",
-                "corredorId": "laura-lozano-gonzalez"
+                "temps": "02:28:52"
               }
             ]
           },
@@ -1905,40 +1557,34 @@
               {
                 "pos": 1,
                 "nom": "David Garcia Sánchez",
-                "temps": "00:50:07",
-                "corredorId": "david-garcia-sanchez"
+                "temps": "00:50:07"
               },
               {
                 "pos": 2,
                 "nom": "Pau Serra",
-                "temps": "00:50:57",
-                "corredorId": "pau-serra-i-escandell"
+                "temps": "00:50:57"
               },
               {
                 "pos": 3,
                 "nom": "Gerard Gríful Carbó",
-                "temps": "00:53:03",
-                "corredorId": "gerard-griful-carbo"
+                "temps": "00:53:03"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Laia Vila Morales",
-                "temps": "01:13:22",
-                "corredorId": "laia-vila-morales"
+                "temps": "01:13:22"
               },
               {
                 "pos": 2,
                 "nom": "Mar Gomez",
-                "temps": "01:14:56",
-                "corredorId": "mar-gomez"
+                "temps": "01:14:56"
               },
               {
                 "pos": 3,
                 "nom": "Ariadna Montero Blesa",
-                "temps": "01:15:40",
-                "corredorId": "ariadna-montero-blesa"
+                "temps": "01:15:40"
               }
             ]
           },
@@ -1960,40 +1606,34 @@
               {
                 "pos": 1,
                 "nom": "Guillem Quadrado Bernal",
-                "temps": "02:31:56",
-                "corredorId": "guillem-quadrado-bernal"
+                "temps": "02:31:56"
               },
               {
                 "pos": 2,
                 "nom": "Sergi Bañeras Batlle",
-                "temps": "02:33:50",
-                "corredorId": "sergi-baneras-batlle"
+                "temps": "02:33:50"
               },
               {
                 "pos": 3,
                 "nom": "Hamal Villar Lázaro",
-                "temps": "02:35:52",
-                "corredorId": "hamal-villar-lazaro"
+                "temps": "02:35:52"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Emma Bonnemort",
-                "temps": "03:07:02",
-                "corredorId": "emma-bonnemort"
+                "temps": "03:07:02"
               },
               {
                 "pos": 2,
                 "nom": "Anna Laredo",
-                "temps": "03:16:23",
-                "corredorId": "anna-laredo"
+                "temps": "03:16:23"
               },
               {
                 "pos": 3,
                 "nom": "Heura Piñol Granadino",
-                "temps": "03:17:01",
-                "corredorId": "heura-pinol-granadino"
+                "temps": "03:17:01"
               }
             ]
           },
@@ -2009,40 +1649,34 @@
               {
                 "pos": 1,
                 "nom": "Timothé Chanu",
-                "temps": "01:54:53",
-                "corredorId": "timothe-chanu"
+                "temps": "01:54:53"
               },
               {
                 "pos": 2,
                 "nom": "Miquel Cruz",
-                "temps": "01:55:17",
-                "corredorId": "miquel-cruz"
+                "temps": "01:55:17"
               },
               {
                 "pos": 3,
                 "nom": "Sergi Comerma",
-                "temps": "01:57:28",
-                "corredorId": "sergi-comerma"
+                "temps": "01:57:28"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Carolina Ballesta Frutos",
-                "temps": "02:20:41",
-                "corredorId": "carolina-ballesta-frutos"
+                "temps": "02:20:41"
               },
               {
                 "pos": 2,
                 "nom": "Bea Soqueiro Gamboa",
-                "temps": "02:22:43",
-                "corredorId": "bea-soqueiro-gamboa"
+                "temps": "02:22:43"
               },
               {
                 "pos": 3,
                 "nom": "Cristina Ferrer Mileo",
-                "temps": "02:22:50",
-                "corredorId": "cristina-ferrer-mileo"
+                "temps": "02:22:50"
               }
             ]
           },
@@ -2058,40 +1692,34 @@
               {
                 "pos": 1,
                 "nom": "Josep Pagès Puigdevall",
-                "temps": "00:48:49",
-                "corredorId": "josep-pages-puigdevall"
+                "temps": "00:48:49"
               },
               {
                 "pos": 2,
                 "nom": "Gerard Gríful Carbó",
-                "temps": "00:51:18",
-                "corredorId": "gerard-griful-carbo"
+                "temps": "00:51:18"
               },
               {
                 "pos": 3,
                 "nom": "Pau Campayo",
-                "temps": "00:51:30",
-                "corredorId": "pau-campayo"
+                "temps": "00:51:30"
               }
             ],
             "F": [
               {
                 "pos": 1,
                 "nom": "Jana Casellas Punset",
-                "temps": "01:08:00",
-                "corredorId": "jana-casellas-punset"
+                "temps": "01:08:00"
               },
               {
                 "pos": 2,
                 "nom": "Ivet Moreta Suñer",
-                "temps": "01:11:34",
-                "corredorId": "ivet-moreta-suner"
+                "temps": "01:11:34"
               },
               {
                 "pos": 3,
                 "nom": "Laia Vila Morales",
-                "temps": "01:13:24",
-                "corredorId": "laia-vila-morales"
+                "temps": "01:13:24"
               }
             ]
           },

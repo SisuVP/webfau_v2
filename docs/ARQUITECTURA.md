@@ -27,7 +27,7 @@ Editors → Sanity (producció)
       npm run build (Astro)
         ├─ queries GROQ (src/lib/sanity.ts, useCdn: false)
         ├─ Sportmaniacs API / snapshots JSON → src/lib/resultats-edicio.ts
-        ├─ src/data/palmares.json → validació i rànquing (src/lib/palmares.ts)
+        ├─ src/data/palmares.json i src/data/ranking.json → validació (src/lib/palmares.ts)
         ├─ GPX de Sanity → perfil SVG i traça del mapa (src/lib/perfil.ts)
         └─ imatges de Sanity optimitzades en build (sharp)
               │
@@ -50,7 +50,7 @@ Conseqüències pràctiques:
 | `/recorregut/[slug]/` | `src/pages/recorregut/[slug].astro` | Fitxa tècnica, perfil SVG i mapa propi des del GPX, avituallaments, talls |
 | `/pagina/[slug]/` | `src/pages/pagina/[slug].astro` | Pàgines lliures de Sanity (portable text + embed opcional; excepte `inscripcions` i `palmares`) |
 | `/palmares/` | `src/pages/palmares.astro` | Palmarès històric de podis per edició i distància (dades literals de `src/data/palmares.json`) |
-| `/ranking/` | `src/pages/ranking.astro` | Rànquing de podis top 20 M/F calculat a partir del palmarès |
+| `/ranking/` | `src/pages/ranking.astro` | Rànquing de podis top 20 M/F (dades literals de `src/data/ranking.json`) |
 | `/inscripcions/` | `src/pages/inscripcions.astro` | Estat d'inscripcions, dates, preus de referència, enllaç directe a CronoCheck i formulari directe només quan està obert |
 | `/resultats/` | `src/pages/resultats/index.astro` | Índex d'edicions amb enllaços (sense taules) |
 | `/resultats/[any]/` | `src/pages/resultats/[any].astro` | Classificacions d'una edició per distància i categoria |
@@ -104,12 +104,12 @@ El mode es pot forçar amb `resultatsMode` (`auto` | `json` | `api` | `iframe`).
 
 ### Palmarès i rànquing de podis
 
-- La font és `src/data/palmares.json`, transcrit literalment dels PDF de `docs/` (2008–2026). No surt de Sanity: el document `pagina/palmares` queda com a llegat i deixa de generar ruta.
+- La font és `src/data/palmares.json` per a `/palmares/` i `src/data/ranking.json` per a `/ranking/`, transcrits literalment dels PDF de `docs/` (2008–2026). No surt de Sanity: el document `pagina/palmares` queda com a llegat i deixa de generar ruta.
 - `/palmares/` mostra l'índex d'anys i les taules de podis absoluts M/F per edició i distància, amb les excepcions tal com figuren als PDF (2017 amb 8 i 14 km sense dades, 2020 amb podi virtual i Volta a l’Arnera provisional, 2021 amb temps pendents).
-- `/ranking/` mostra el top 20 M/F calculat a partir de les mateixes dades: agrupa per `corredorId`, exclou les proves amb `comptaRanking: false`, ordena per total de podis, primers llocs, segons llocs i col·lació catalana, i marca els podis virtuals amb `2020*`.
-- `src/lib/palmares.ts` valida la integritat de les dades i que el rànquing calculat fins a `finsA` (2026) coincideix amb `src/data/ranking-referencia.json`, transcrit del PDF. Si no coincideix, el build falla.
-- `scripts/palmares-edicio.mjs` (`npm run palmares:edicio <any>`) proposa un esborrany d'entrada per a una edició futura a partir dels resultats, només per stdout i sense escriure a Sanity ni al JSON.
-- Els noms, accents i noms de distància no es corregeixen ni s'unifiquen visiblement; els `corredorId`/mapa `corredors` només serveixen per agrupar variants internament.
+- `/ranking/` mostra el top 20 M/F directament des de `src/data/ranking.json`, transcrit del PDF de rànquing (inclou el detall `any · distància · posició`, el marcatge `2020*` i les notes d'exclusió). No hi ha cap càlcul de rànquing al build.
+- `src/lib/palmares.ts` només valida l'estructura de les dades de palmarès i rànquing (`validaPalmares()` i `validaRanking()`); si són invàlides, el build falla.
+- `scripts/palmares-edicio.mjs` (`npm run palmares:edicio <any>`) proposa un esborrany d'entrada per a una edició futura a partir dels resultats, només per stdout i sense escriure a Sanity ni al JSON. Si hi ha un PDF nou de rànquing, el top 20 s'actualitza manualment a `src/data/ranking.json`.
+- Els noms, accents i noms de distància no es corregeixen ni s'unifiquen visiblement.
 - `/pagina/palmares/` fa un redirect 301 a `/palmares/`; el document de Sanity no s'esborra.
 
 ### Inscripcions

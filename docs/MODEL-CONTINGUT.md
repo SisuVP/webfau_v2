@@ -144,15 +144,14 @@ Com editar-les:
 
 ## Palmarès i rànquing de podis
 
-Les pàgines `/palmares/` i `/ranking/` no surten de Sanity: es generen en build a partir de:
+Les pàgines `/palmares/` i `/ranking/` no surten de Sanity: es generen en build a partir de dos fitxers transcrits literalment dels PDF de `docs/`, que són la font definitiva. Els noms, accents, noms de distància i temps no es corregeixen ni s'unifiquen visiblement, i no hi ha cap càlcul de rànquing al build.
 
-- `src/data/palmares.json` — transcripció literal dels PDF `docs/Palmares_Cursa_del_Fau_2008-2026.pdf` i `docs/Ranking_Podis_Cursa_del_Fau_2008-2026.pdf`, que són la font definitiva. Els noms, accents, noms de distància i temps no es corregeixen ni s'unifiquen visiblement.
-  - `corredors`: mapa intern `id → nom` (el nom del PDF de rànquing) per agrupar variants d'un mateix corredor sense canviar el text del palmarès.
-  - `edicions`: `any`, `roma` i `proves`. Cada prova té `id`, `etiqueta` (distància o títol especial com `Podi publicat` o `Volta a l’Arnera`), `tipus` (`oficial`, `virtual`, `provisional`, `sense-dades`), `nota`, `comptaRanking` i `podis` M/F amb `pos`, `corredorId`, `nom` (literal) i `temps` (`null` si no n'hi ha).
-  - Excepcions transcrites: 2017 amb 8 i 14 km `sense-dades`; 2020 amb el podi virtual (compta al rànquing i es marca `2020*`) i la Volta a l’Arnera provisional (no compta); 2021 amb temps `null`.
-- `src/data/ranking-referencia.json` — top 20 M/F transcrit del PDF de rànquing amb `finsA: 2026`. `validaPalmares()` (`src/lib/palmares.ts`) comprova al build la integritat de les dades i que el rànquing calculat fins a `finsA` coincideix amb aquesta referència.
+- `src/data/palmares.json` — podis de 2008–2026 transcrits del PDF de palmarès.
+  - `edicions`: `any`, `roma` i `proves`. Cada prova té `id`, `etiqueta` (distància o títol especial com `Podi publicat` o `Volta a l’Arnera`), `tipus` (`oficial`, `virtual`, `provisional`, `sense-dades`), `nota`, `comptaRanking` (metadada informativa del PDF) i `podis` M/F amb `pos`, `nom` (literal) i `temps` (`null` si no n'hi ha).
+  - Excepcions transcrites: 2017 amb 8 i 14 km `sense-dades`; 2020 amb el podi virtual (marcat `2020*` al rànquing) i la Volta a l’Arnera provisional; 2021 amb temps `null`.
+- `src/data/ranking.json` — top 20 M/F transcrit del PDF de rànquing: `masculi` i `femeni`, amb `posicio`, `nom`, `podis` i `detall` (`any · distància · posició`). Inclou el marcatge `2020*` i les exclusions que ja figuren al PDF.
 
-El rànquing es calcula a partir dels mateixos podis: agrupa per `corredorId`, exclou les proves amb `comptaRanking: false`, ordena per total de podis, primers llocs, segons llocs i nom, i en mostra les 20 primeres files per gènere. El document `pagina/palmares` de Sanity queda com a llegat: no genera ruta i `/pagina/palmares/` redirigeix 301 a `/palmares/`.
+`src/lib/palmares.ts` només carrega i valida l'estructura d'aquests dos fitxers (`validaPalmares()` i `validaRanking()`); `/palmares/` i `/ranking/` mostren directament aquestes dades. El document `pagina/palmares` de Sanity queda com a llegat: no genera ruta i `/pagina/palmares/` redirigeix 301 a `/palmares/`.
 
 ## Camps candidats (no existeixen encara)
 

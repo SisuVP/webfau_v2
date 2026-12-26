@@ -183,7 +183,7 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 - [ ] **29. Contingut que ajuda a convertir**
   - Info pràctica a la home (data, hora, lloc, pàrquing, recollida de dorsals).
   - FAQ, “Què inclou la inscripció”, calendari `.ics` / Google Calendar, pàgina d'Inscrits, Samarreta, Documents i Voluntaris/Col·labora.
-  - Palmarès estructurat com a dades en lloc de PortableText lliure. *(Fet el 26/12/2026: `src/data/palmares.json`, `/palmares/` i `/ranking/`, validació contra la referència del PDF.)*
+  - Palmarès estructurat com a dades en lloc de PortableText lliure. *(Fet el 26/12/2026: `src/data/palmares.json` i `src/data/ranking.json` transcrits literalment dels PDF, `/palmares/` i `/ranking/`.)*
 
 - [ ] **30. Cicle de vida de l'edició**
   - A Sanity ja hi ha l'edició 2027 com a `propera`, però la 2026 continua `actual`; la web encara mostra la cursa de 2026.

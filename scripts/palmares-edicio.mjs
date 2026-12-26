@@ -119,7 +119,6 @@ for (const [clau, d] of distancies) {
     for (const fila of files.slice(0, 3)) {
       podis[genere].push({
         pos: podis[genere].length + 1,
-        corredorId: slug(fila.nom),
         nom: fila.nom,
         temps: TEMPS_RE.test(fila.temps ?? '') ? fila.temps : null,
       });

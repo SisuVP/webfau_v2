@@ -2,10 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { calculaRanking, type FilaRanking } from '../lib/palmares';
+import { carregaRanking, type FilaRanking } from '../lib/palmares';
 
-const masculi = calculaRanking('M');
-const femeni = calculaRanking('F');
+const { masculi, femeni } = carregaRanking();
 
 const seccions: { id: string; titol: string; files: FilaRanking[] }[] = [
   { id: 'podis-masculins', titol: 'Podis masculins', files: masculi },

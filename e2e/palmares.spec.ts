@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-// Palmarès i rànquing de podis: dades literals dels PDF, top 20 calculat,
+// Palmarès i rànquing de podis: dades literals dels PDF, top 20,
 // navegació, accessibilitat bàsica, sense JS i compatibilitat d'URL.
 
 test('palmarès: edicions, excepcions i temps literals', async ({ page }) => {

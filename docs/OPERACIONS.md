@@ -139,7 +139,7 @@ Referència del build de desembre de 2026: índex 12 KB; edicions de 319 a 387 K
 
 ## Palmarès i rànquing de podis
 
-Les dades són a `src/data/palmares.json` (transcripció literal dels PDF de `docs/`) i el rànquing es calcula a `src/lib/palmares.ts`. Per afegir una edició nova:
+Les dades són a `src/data/palmares.json` (podis per edició, transcrits dels PDF de `docs/`) i `src/data/ranking.json` (top 20 M/F transcrit del PDF de rànquing). No hi ha càlcul de rànquing: cada fitxer és la font de veritat del seu contingut i `src/lib/palmares.ts` només en valida l'estructura. Per afegir una edició nova:
 
 1. Generar un esborrany a partir dels resultats publicats (només imprimeix JSON, no escriu res):
 
@@ -147,10 +147,10 @@ Les dades són a `src/data/palmares.json` (transcripció literal dels PDF de `do
    npm run palmares:edicio 2026
    ```
 
-2. Revisar l'esborrany: noms i distàncies literals, `corredorId` (afegir les variants al mapa `corredors` si cal), posicions i temps. Si hi ha un PDF definitiu nou, transcriure'n els valors literals.
-3. Afegir l'entrada a `edicions` de `src/data/palmares.json`. El rànquing es recalcula sol.
-4. Si es vol validar el rànquing fins a la nova edició, actualitzar `src/data/ranking-referencia.json` i el camp `finsA` amb el top 20 del PDF nou; si no, la referència històrica (fins a 2026) continua validant sense bloquejar l'edició nova.
-5. Executar `npm run check`, `npm run build` (valida dades i referència) i `npm run test:e2e`.
+2. Revisar l'esborrany: noms i distàncies literals, posicions i temps. Si hi ha un PDF definitiu nou, transcriure'n els valors literals.
+3. Afegir l'entrada a `edicions` de `src/data/palmares.json`.
+4. Si hi ha un PDF nou de rànquing, actualitzar `src/data/ranking.json` amb el top 20 transcrit literalment (noms, total i detall). Si el rànquing no canvia, es pot deixar com està.
+5. Executar `npm run check`, `npm run build` (valida l'estructura de les dades) i `npm run test:e2e`.
 
 No s'ha d'escriure res a Sanity. El document antic `pagina/palmares` queda com a llegat: no genera ruta i `/pagina/palmares/` fa un redirect 301 a `/palmares/` des de `public/_redirects`. No cal esborrar el document; si mai es vol retirar, cal confirmació i exportació prèvia del dataset.
 

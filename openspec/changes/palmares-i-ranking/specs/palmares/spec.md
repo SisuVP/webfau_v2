@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Permet consultar el palmarès històric de podis de la Cursa del Fau i el rànquing de podis calculat a partir d'unes dades estructurades, amb pàgines estàtiques, accessibles i enllaçables.
+Permet consultar el palmarès històric de podis de la Cursa del Fau i el rànquing de podis transcrit directament dels PDF de referència, amb pàgines estàtiques, accessibles i enllaçables.
 
 ## ADDED Requirements
 
@@ -48,27 +48,27 @@ Hi SHALL haver una pàgina estàtica `/ranking/` amb barra final que mostri el t
 - **WHEN** el detall d'un corredor inclou un podi de 2020
 - **THEN** el detall mostra `2020*` sense distància i la pàgina inclou la nota que explica l'asterisc
 
-### Requirement: Criteri de recompte i desempat
+### Requirement: Rànquing literal del PDF
 
-El rànquing SHALL calcular-se a partir de les mateixes dades que el palmarès. El recompte SHALL excloure la classificació provisional de la Volta a l'Arnera i els podis pendents dels 8 i 14 km del 2017. L'ordre SHALL ser per total de podis descendent, primers llocs descendents, segons llocs descendents i ordre alfabètic, i SHALL limitar-se a les 20 primeres posicions de cada gènere.
+El rànquing SHALL mostrar-se directament a partir de les dades transcrites del PDF de rànquing (`src/data/ranking.json`), sense recalcular-lo al build a partir del palmarès. El recompte, l'ordre, el desempat, el marcatge `2020*` i les exclusions del PDF SHALL ser els que figuren al fitxer transcrit.
 
 #### Scenario: Coincidència amb el PDF
 
-- **WHEN** es calcula el rànquing amb les dades del palmarès
-- **THEN** el top 20 masculí i el top 20 femení coincideixen en integrants, recomptes, ordre i detall amb els PDF de referència
+- **WHEN** es comparen les files de `/ranking/` amb el PDF de rànquing
+- **THEN** coincideixen en posicions, noms, totals i detall de cada podi, incloses les notes d'exclusió i el marcatge `2020*`
 
-#### Scenario: Exclusions i desempat
+#### Scenario: Sense càlcul automàtic
 
-- **WHEN** un podi és provisional de la Volta a l'Arnera o pendent del 2017
-- **THEN** no compta per al rànquing; si dos corredors empaten, es desempata per primers llocs, segons llocs i ordre alfabètic
+- **WHEN** s'afegeix una edició nova només a `palmares.json`
+- **THEN** el rànquing no es recalcula sol; continua mostrant exactament el contingut de `ranking.json` fins que s'actualitzi aquest fitxer
 
 ### Requirement: Validació de dades i build
 
-El build SHALL fallar amb un missatge clar si les dades estructurades són incoherents o si el rànquing calculat amb el període cobert per la referència dels PDF no hi coincideix. Les pàgines `/palmares/` i `/ranking/` SHALL generar-se estàticament sense dependre de cap servei extern en temps de visita.
+El build SHALL fallar amb un missatge clar si les dades estructurades de palmarès o rànquing són incoherents o incompletes. Les pàgines `/palmares/` i `/ranking/` SHALL generar-se estàticament sense dependre de cap servei extern en temps de visita.
 
 #### Scenario: Dades incoherents
 
-- **WHEN** el build detecta una edició, posició, corredor o referència de rànquing invàlida
+- **WHEN** el build detecta una edició, posició, corredor, detall o fitxer de rànquing invàlid
 - **THEN** el build falla indicant l'error i no publica una pàgina amb dades trencades
 
 #### Scenario: Build correcte
@@ -106,14 +106,19 @@ Les taules de palmarès i rànquing SHALL ser taules HTML semàntiques amb títo
 
 ### Requirement: Alta d'edicions futures
 
-Afegir una edició nova a la font de dades estructurada amb el mateix format SHALL ser suficient perquè aparegui a `/palmares/` i perquè el rànquing es recalculi en el següent build. El script d'ajuda per preparar una edició a partir dels resultats SHALL ser només de consulta i no SHALL escriure a Sanity ni modificar dades sense una acció explícita.
+Afegir una edició nova a `src/data/palmares.json` amb el mateix format SHALL ser suficient perquè aparegui a `/palmares/`. Per actualitzar `/ranking/`, caldrà transcriure el top 20 nou a `src/data/ranking.json`. El script d'ajuda per preparar una edició a partir dels resultats SHALL ser només de consulta i no SHALL escriure a Sanity ni modificar fitxers de dades.
 
-#### Scenario: Nova edició
+#### Scenario: Nova edició al palmarès
 
-- **WHEN** s'afegeix una edició nova vàlida a la font de dades i es fa el build
-- **THEN** la pàgina de palmarès inclou la nova edició i el rànquing reflecteix els seus podis
+- **WHEN** s'afegeix una edició nova vàlida a `src/data/palmares.json` i es fa el build
+- **THEN** la pàgina de palmarès inclou la nova edició, mentre que `/ranking/` continua mostrant el contingut de `ranking.json`
+
+#### Scenario: Actualització manual del rànquing
+
+- **WHEN** s'actualitza el top 20 de `src/data/ranking.json` amb dades literals del PDF nou
+- **THEN** `/ranking/` mostra les noves files en el següent build sense cap càlcul addicional
 
 #### Scenario: Script d'ajuda
 
 - **WHEN** s'executa el script per a una edició amb resultats publicats
-- **THEN** proposa l'entrada estructurada amb els primers llocs de cada distància sense escriure a Sanity ni sobreescriure el fitxer sense confirmació
+- **THEN** proposa l'entrada estructurada amb els primers llocs de cada distància sense escriure a Sanity ni sobreescriure cap fitxer
