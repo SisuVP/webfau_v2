@@ -13,6 +13,11 @@ test('índex de resultats enllaça a cada edició sense taules', async ({ page }
   );
   // L'índex no ha de contenir cap classificació
   await expect(page.locator('table')).toHaveCount(0);
+
+  // Text introductori amb espais correctes entre text i enllaços
+  const intro = page.locator('main p').filter({ hasText: /També pots consultar/ });
+  await expect(intro).toContainText('i el rànquing de podis.');
+  await expect(intro).not.toContainText('elrànquing');
 });
 
 test('cursor coherent: controls amb mà i any actual amb fletxa', async ({ page }) => {
@@ -137,4 +142,8 @@ test('edició sense classificacions en línia no mostra taules', async ({ page }
   await page.goto('/resultats/2021/');
   await expect(page.getByRole('heading', { name: /resultats 2021/i })).toBeVisible();
   await expect(page.locator('table')).toHaveCount(0);
+
+  // Espai correcte entre el text i l'enllaç a les fotos
+  await expect(page.locator('main')).toContainText(/Pots consultar les fotos de l'edició\./);
+  await expect(page.locator('main')).not.toContainText("consultar lesfotos");
 });
