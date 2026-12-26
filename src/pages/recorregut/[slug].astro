@@ -236,7 +236,7 @@ const jsonLdRec = {
         <h2 class="font-display text-xl font-bold uppercase tracking-wide">Temps de tall</h2>
         <ul class="mt-4 space-y-2 text-sm">
           {(r.talls ?? []).map((t) => (
-            <li class="flex items-center gap-2"><Icona nom="crono" class="h-4 w-4 shrink-0" /> <span><strong>{t.punt}</strong>{t.horaLimit ? ` — límit ${t.horaLimit}` : ''}</span></li>
+            <li class="flex items-center gap-2"><Icona nom="crono" class="h-4 w-4 shrink-0" /> <span><strong>{t.punt}</strong>{t.horaLimit ? `, límit ${t.horaLimit}` : ''}</span></li>
           ))}
         </ul>
       </section>

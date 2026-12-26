@@ -247,21 +247,17 @@ const multi = taules.length > 1;
                 </button>
               </div>
 
-              <p class="px-4 pb-3 text-xs text-stone-500">
-                Dades de {t.fontNom} ·{' '}
-                {t.font === 'json' ? `snapshot del ${t.dataRef}` : `directe del ${t.dataRef}`}
+              <p class="flex flex-wrap items-center gap-x-2 gap-y-1 px-4 pb-3 text-xs text-stone-500">
+                <span>Dades de {t.fontNom}</span>
                 {t.enllac && (
-                  <>
-                    {' '}·{' '}
-                    <a
-                      href={t.enllac}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="font-semibold text-fau-600 underline"
-                    >
-                      Classificació completa
-                    </a>
-                  </>
+                  <a
+                    href={t.enllac}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-fau-600 underline"
+                  >
+                    Classificació completa
+                  </a>
                 )}
               </p>
             </section>
@@ -309,11 +305,9 @@ const multi = taules.length > 1;
 
     </div>
 
-    <p class="mt-6 text-sm text-stone-600">
+    <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600">
       <a href="/palmares/" class="font-semibold text-fau-600 underline">Palmarès històric</a>
-      {' '}·{' '}
       <a href="/ranking/" class="font-semibold text-fau-600 underline">Rànquing de podis</a>
-      {' '}·{' '}
       <a href="/resultats/" class="font-semibold text-fau-600 underline">Totes les edicions</a>
     </p>
   </main>
