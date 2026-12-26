@@ -45,7 +45,7 @@ import PaginaLegal from '../components/PaginaLegal.astro';
         </tr>
         <tr>
           <td><strong>CronoCheck</strong></td>
-          <td>En obrir la pàgina d'inscripcions (el formulari s'hi incrusta directament)</td>
+          <td>Només quan les inscripcions estan obertes: el formulari s'incrusta directament a la pàgina d'inscripcions. Si no ho estan, només hi ha un enllaç extern i no es carrega res de CronoCheck</td>
           <td>Pot instal·lar cookies pròpies necessàries per al formulari i la sessió d'inscripció</td>
           <td>Tramitar la inscripció a la cursa</td>
         </tr>
@@ -79,8 +79,9 @@ import PaginaLegal from '../components/PaginaLegal.astro';
   <p>
     Els serveis de tercers només es carreguen quan són necessaris per al contingut que has demanat o
     després d'una acció teva (clicar una façana o un enllaç). L'excepció és el formulari de CronoCheck:
-    en visitar la pàgina d'inscripcions el formulari és el contingut principal i es carrega directament,
-    perquè és el servei que has sol·licitat.
+    quan les inscripcions estan obertes, en visitar la pàgina d'inscripcions el formulari és el
+    contingut principal i es carrega directament, perquè és el servei que has sol·licitat. Quan les
+    inscripcions no estan obertes, no s'incrusta cap formulari ni es carrega cap recurs de CronoCheck.
   </p>
 
   <h2>Com gestionar les cookies</h2>

@@ -20,7 +20,7 @@ import PaginaLegal from '../components/PaginaLegal.astro';
       teva sol·licitud. La base jurídica és el teu consentiment i l'interès en respondre't. Es conserven
       durant el temps necessari per atendre la consulta.
     </li>
-    <li> <strong>Inscripcions a la cursa</strong>: les inscripcions es tramiten a través del formulari de <strong>CronoCheck</strong> incrustat a la pàgina d'inscripcions. Les dades necessàries per a la
+    <li> <strong>Inscripcions a la cursa</strong>: les inscripcions es tramiten a través del formulari de <strong>CronoCheck</strong>, que s'incrusta a la pàgina d'inscripcions quan el període d'inscripció està obert; quan no ho està, només s'ofereix un enllaç extern. Les dades necessàries per a la
       inscripció (identificació, contacte, distància, dades de participació, i les que exigeixi
       l'assegurança o la normativa esportiva) es tracten per gestionar la teva participació, l'assignació
       de dorsal, els avituallaments, la classificació i les comunicacions necessàries de la prova. La
@@ -55,12 +55,13 @@ import PaginaLegal from '../components/PaginaLegal.astro';
     <li> <strong>Cloudflare Pages i Cloudflare Web Analytics</strong> — allotjament, CDN, seguretat i
       analítica agregada sense cookies. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Política de privacitat de Cloudflare</a>.
     </li>
-    <li> <strong>CronoCheck</strong> — formulari d'inscripció incrustat a la pàgina d'inscripcions; en
-      obrir la pàgina es carrega el seu servei i pot instal·lar cookies pròpies per al funcionament del
-      formulari. <a href="https://cronocheck.com/" target="_blank" rel="noopener noreferrer">cronocheck.com</a>.
+    <li> <strong>CronoCheck</strong> — formulari d'inscripció que s'incrusta directament a la pàgina
+      d'inscripcions quan les inscripcions estan obertes; en aquest cas es carrega el seu servei i pot
+      instal·lar cookies pròpies per al funcionament del formulari. Quan les inscripcions estan
+      tancades o encara no s'han obert, no es carrega cap contingut de CronoCheck. <a href="https://cronocheck.com/" target="_blank" rel="noopener noreferrer">cronocheck.com</a>.
     </li>
-    <li> <strong>Sportmaniacs</strong> — classificacions: enllaços externs i, en edicions antigues, una
-      façana opcional que només carrega l'iframe si l'usuari prem el botó. <a href="https://sportmaniacs.com/" target="_blank" rel="noopener noreferrer">sportmaniacs.com</a>.
+    <li> <strong>Sportmaniacs</strong> — classificacions: enllaços externs i, en edicions amb iframe de
+      resultats, una façana opcional que només carrega l'iframe si l'usuari prem el botó. <a href="https://sportmaniacs.com/" target="_blank" rel="noopener noreferrer">sportmaniacs.com</a>.
     </li>
     <li> <strong>Google Maps</strong> — el mapa de Localitzacions és propi (Leaflet + ICGC); Google Maps
       només s'enllaça o, si no es pot generar el mapa propi, es mostra amb una façana que cal clicar. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de privacitat de Google</a>.
