@@ -30,7 +30,7 @@ const anys = edicions.map((e) => e.any).join(' ');
             <a
               href={`/imatges/${e.any}/`}
               data-astro-prefetch
-              class={`group flex h-full flex-col rounded-lg border p-6 shadow-sm transition hover:border-fau-500 hover:shadow ${
+              class={`flex h-full flex-col rounded-lg border p-6 shadow-sm transition hover:border-fau-500 hover:shadow ${
                 e.estat === 'actual' ? 'border-fau-500 bg-orange-50' : 'border-stone-200 bg-white'
               }`}
             >
@@ -47,7 +47,6 @@ const anys = edicions.map((e) => e.any).join(' ');
               </span>
               <span class="mt-4 flex items-center gap-1.5 text-sm font-semibold text-fau-600">
                 Veure fotografies
-                <span aria-hidden="true" class="transition group-hover:translate-x-0.5">→</span>
               </span>
             </a>
           </li>

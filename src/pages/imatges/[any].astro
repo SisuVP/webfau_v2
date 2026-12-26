@@ -68,7 +68,7 @@ const galeries = edicio.galeries;
             rel="noopener noreferrer"
             title={`${g.titol} — Edició ${any}`}
             aria-label={`${g.titol} — Edició ${any}`}
-            class="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fau-600"
+            class="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fau-600"
           >
             {g.portadaUrl && (
               <Imatge
@@ -79,7 +79,7 @@ const galeries = edicio.galeries;
                 quality={65}
                 loading={gIdx === 0 ? 'eager' : 'lazy'}
                 fetchpriority={gIdx === 0 ? 'high' : undefined}
-                class="h-48 w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                class="h-48 w-full object-cover"
               />
             )}
             <p class="p-4 text-center text-sm font-semibold">{g.titol}</p>

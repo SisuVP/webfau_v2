@@ -9,7 +9,7 @@ Regles del projecte quan s'apliqui la skill unslop-ui.
 - Els logos de patrocinadors, institucions i col·laboradors, i les icones funcionals del mapa i dels enllaços externs.
 - Els textos legals (privacitat, cookies, avís legal) i el contingut editorial provinent de Sanity.
 - L'etiqueta «Preu de referència» sota el preu: indica que l'import és orientatiu.
-- Les fletxes dels controls de navegació (paginació, mapa) i els separadors de ruta.
+- Les fletxes dels enllaços de tornada («← Inici») i dels controls del mapa.
 
 ## Off
 
