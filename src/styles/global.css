@@ -64,18 +64,17 @@
   );
 }
 
-/* En mòbil, la foto s'enfoca cap al Fau i la part de sota es deixa més
-   lluminosa perquè l'ermita es vegi bé sota les targetes de distàncies. */
+/* En mòbil, la foto es mostra com una banda panoràmica a dalt del hero,
+   amb l'ermita del Fau visible i la resta del text sobre fons fosc. */
 @media (max-width: 767px) {
   .hero-overlay {
     background: linear-gradient(
       180deg,
-      rgb(11 16 14 / 62%) 0%,
-      rgb(11 16 14 / 36%) 32%,
-      rgb(11 16 14 / 28%) 52%,
-      rgb(11 16 14 / 42%) 72%,
-      rgb(11 16 14 / 32%) 86%,
-      rgb(11 16 14 / 65%) 100%
+      rgb(11 16 14 / 18%) 0px,
+      rgb(11 16 14 / 10%) 110px,
+      rgb(11 16 14 / 8%) 150px,
+      rgb(11 16 14 / 90%) 210px,
+      rgb(11 16 14 / 92%) 100%
     );
   }
 }
