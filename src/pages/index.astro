@@ -104,6 +104,27 @@ const inscripcions = estatInscripcions(
 const ctaInscripcions = inscripcions.estat === 'oberta' ? "Inscriu-t'hi" : "Informació d'inscripcions";
 const ogImage = edicio?.cartellUrl ?? heroFons;
 
+const objectiuCompteEnrere = edicio?.data ? `${edicio.data}T07:30:00+02:00` : '';
+let compteEnrere = '';
+if (objectiuCompteEnrere) {
+  const objectiu = new Date(objectiuCompteEnrere);
+  const ara = new Date();
+  const diff = objectiu.getTime() - ara.getTime();
+  if (diff > 0) {
+    const fmtDia = new Intl.DateTimeFormat('ca-ES', {
+      timeZone: 'Europe/Madrid',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    });
+    if (fmtDia.format(ara) === fmtDia.format(objectiu)) {
+      compteEnrere = 'És avui!';
+    } else {
+      const dies = Math.ceil(diff / 86400000);
+      compteEnrere = dies === 1 ? 'Falta 1 dia' : `Falten ${dies} dies`;
+    }
+  }
+}
 const SITE = siteUrl(Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -180,9 +201,20 @@ const jsonLd = {
       )}
       <div class="absolute inset-0 bg-gradient-to-b from-night-950/60 via-night-950/30 to-night-950"></div>
       <div class="relative mx-auto max-w-6xl px-4 pb-12 pt-24 text-center md:pb-28 md:pt-40">
-        <p class="inline-block max-w-full rounded-full border border-fau-400/40 bg-fau-500/15 px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em] text-fau-400 sm:px-4 sm:text-sm sm:tracking-[0.2em]">
-          {numEdicio} edició, {dataFormatejada}
-        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <p class="inline-block max-w-full rounded-full border border-fau-400/40 bg-fau-500/15 px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em] text-fau-400 sm:px-4 sm:text-sm sm:tracking-[0.2em]">
+            {numEdicio} edició, {dataFormatejada}
+          </p>
+          {compteEnrere && (
+            <p
+              data-compte-enrere
+              data-objectiu={objectiuCompteEnrere}
+              class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-display text-xs font-semibold uppercase tracking-[0.15em] text-stone-100 sm:px-4 sm:text-sm sm:tracking-[0.2em]"
+            >
+              <span data-compte-text>{compteEnrere}</span>
+            </p>
+          )}
+        </div>
         <h1 class="font-display mx-auto mt-4 max-w-4xl text-balance text-[2.6rem] font-bold leading-[1] text-white sm:text-6xl md:mt-6 md:text-8xl md:leading-[0.95]">
           Més que una<br />cursa de muntanya
         </h1>
@@ -215,6 +247,36 @@ const jsonLd = {
             const passat = Date.now() >= Date.parse(llindar);
             wrap.querySelector('[data-cta-pre]')?.classList.toggle('hidden', passat);
             wrap.querySelector('[data-cta-post]')?.classList.toggle('hidden', !passat);
+          }
+        </script>
+        <script>
+          const compte = document.querySelector<HTMLElement>('[data-compte-enrere]');
+          const compteText = compte?.querySelector<HTMLElement>('[data-compte-text]');
+          const objectiu = compte?.dataset.objectiu ? new Date(compte.dataset.objectiu) : null;
+          if (compte && compteText && objectiu && !Number.isNaN(objectiu.getTime())) {
+            const fmtDia = new Intl.DateTimeFormat('ca-ES', {
+              timeZone: 'Europe/Madrid',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit',
+            });
+            const actualitza = () => {
+              const ara = new Date();
+              const diff = objectiu.getTime() - ara.getTime();
+              if (diff <= 0) {
+                compte.hidden = true;
+                return;
+              }
+              compte.hidden = false;
+              if (fmtDia.format(ara) === fmtDia.format(objectiu)) {
+                compteText.textContent = 'És avui!';
+                return;
+              }
+              const dies = Math.ceil(diff / 86400000);
+              compteText.textContent = dies === 1 ? 'Falta 1 dia' : `Falten ${dies} dies`;
+            };
+            actualitza();
+            window.setInterval(actualitza, 60000);
           }
         </script>
         {recorreguts.length > 0 && (
