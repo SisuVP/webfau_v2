@@ -86,8 +86,10 @@ test('menú d’escriptori: desplegables de Recorreguts i La Cursa', async ({ pa
   );
   await expect(nav.getByRole('link', { name: 'El Fau', exact: true })).toHaveAttribute('href', '/pagina/el-fau/');
   await expect(nav.getByRole('link', { name: 'Maçanet de Cabrenys', exact: true })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Preguntes freqüents', exact: true })).toHaveAttribute('href', '/faqs/');
+  await expect(nav.getByRole('link', { name: 'Voluntaris', exact: true })).toHaveAttribute('href', '/voluntaris/');
   await expect(nav.getByRole('link', { name: 'Contacte', exact: true })).toHaveAttribute('href', '/pagina/contacte/');
-  await expect(nav.locator('[data-dropdown]').nth(1).getByRole('link')).toHaveCount(4);
+  await expect(nav.locator('[data-dropdown]').nth(1).getByRole('link')).toHaveCount(6);
 });
 
 test('el peu de pàgina separa La cursa, Territori i Contacte', async ({ page }) => {
@@ -104,6 +106,8 @@ test('el peu de pàgina separa La cursa, Territori i Contacte', async ({ page })
     'href',
     /^\/imatges\/\d{4}\/$/,
   );
+  await expect(laCursa.getByRole('link', { name: 'Preguntes freqüents', exact: true })).toHaveAttribute('href', '/faqs/');
+  await expect(laCursa.getByRole('link', { name: 'Voluntaris', exact: true })).toHaveAttribute('href', '/voluntaris/');
 
   const territori = footer.getByRole('navigation', { name: 'Territori' });
   await expect(territori.getByRole('link')).toHaveCount(3);

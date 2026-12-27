@@ -49,4 +49,5 @@ export const queries = {
   paginaSlugs: `*[_type == "pagina" && defined(slug.current)]{"slug": slug.current}`,
   paginaBySlug: `*[_type == "pagina" && slug.current == $slug][0]{titol, cos, embedUrl}`,
   paginesMenu: `*[_type == "pagina" && defined(slug.current) && mostraAlMenu == true] | order(ordre asc){titol, "slug": slug.current}`,
+  faqs: `*[_type == "faq"] | order(ordre asc, pregunta asc){pregunta, resposta}`,
 };

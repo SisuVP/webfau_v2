@@ -73,6 +73,14 @@ test('estat de les inscripcions segons dates, zona horària i config', () => {
   expect(
     estatInscripcions({ inscripcionsUrl: URL_CRONO }, new Date('2026-12-17T12:00:00Z')).estat,
   ).toBe('desconegut');
+
+  // Amb data d'inici futura però encara sense URL, ja s'anuncia com a propera
+  const datesSenseUrl = estatInscripcions(
+    { data: '2027-08-08', inscripcionsInici: '2027-03-01T00:00:00+01:00' },
+    new Date('2026-12-27T12:00:00Z'),
+  );
+  expect(datesSenseUrl.estat).toBe('propera');
+  expect(datesSenseUrl.url).toBeNull();
   expect(
     estatInscripcions({ inscripcionsUrl: 'http://cronocheck.com/form', inscripcionsInici: '2026-01-01T00:00:00Z' })
       .url,
@@ -87,6 +95,7 @@ test('format de dates de cursa i inscripcions', () => {
   expect(formataDataCursa('2027-08-08')).toMatch(/8.*agost.*2027/i);
   expect(formataDataCursa(null)).toBe('');
   expect(formataDataHora(new Date('2026-01-10T09:00:00Z'))).toMatch(/2026/);
+  expect(formataDataHora(new Date('2027-03-01T00:00:00+01:00'))).toBe('1 de març del 2027');
   expect(formataDataHora(null)).toBe('');
 });
 
@@ -94,7 +103,7 @@ test('pàgina d’inscripcions: estat coherent, formulari només si està oberta
   page,
 }) => {
   await page.goto('/inscripcions/');
-  await expect(page.getByRole('heading', { name: /^Inscripcions/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Inscripcions/, level: 1 })).toBeVisible();
 
   const panell = page.locator('[data-estat]');
   await expect(panell).toBeVisible();

@@ -36,18 +36,18 @@ const resum = (e: (typeof edicions)[number]) => {
       <p class="mt-8 text-stone-600">Encara no hi ha cap edició amb classificacions publicades.</p>
     ) : (
       <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-        {edicions.map((e) => (
+        {edicions.map((e, i) => (
           <li>
             <a
               href={`/resultats/${e.any}/`}
               data-astro-prefetch
               class={`flex h-full flex-col rounded-lg border p-6 shadow-sm transition hover:border-fau-500 hover:shadow ${
-                e.estat === 'actual' ? 'border-fau-500 bg-orange-50' : 'border-stone-200 bg-white'
+                i === 0 ? 'border-fau-500 bg-orange-50' : 'border-stone-200 bg-white'
               }`}
             >
               <span class="flex flex-wrap items-center gap-3">
                 <span class="font-display text-2xl font-bold">Edició {e.any}</span>
-                {e.estat === 'actual' && (
+                {i === 0 && (
                   <span class="rounded-full bg-fau-500 px-3 py-1 text-xs font-bold uppercase tracking-widest text-night-950">
                     Darrera edició
                   </span>

@@ -5,12 +5,13 @@ Projecte `e497m7tn`, dataset `production`, API version `2026-01-01`.
 **Font de veritat dels schemas:** `studio/schemas/`.
 `sanity/schemas/index.ts` és una còpia antiga (contracte inicial) que **no s'usa** ni té tots els camps actuals; no editar-la pensant que canvia l'Studio.
 
-Quatre tipus de document:
+Cinc tipus de document:
 
 1. `edicio`
 2. `recorregut`
 3. `pagina`
 4. `sponsor`
+5. `faq`
 
 ---
 
@@ -93,6 +94,25 @@ A **Localitzacions**, el mapa propi tradueix els noms dels placemarks del Google
 
 ---
 
+## `faq` — `studio/schemas/faq.ts`
+
+Preguntes freqüents de `/faqs/`. Cada document és una pregunta; es mostren ordenades per `ordre` i generen el JSON-LD `FAQPage`.
+
+| Camp | Tipus | Ús a la web |
+| :-- | :-- | :-- |
+| `pregunta` | string (obligatori) | Títol del desplegable |
+| `resposta` | array de `block` | Cos de la resposta (Portable Text) i text del JSON-LD |
+| `ordre` | number | Ordre de les preguntes (menor a major) |
+
+## Pàgines pròpies
+
+A més de `/pagina/[slug]/`, hi ha rutes pròpies que no generen duplicat a `/pagina/...`:
+
+- `/inscripcions/` — estat i formulari; el document `pagina` amb slug `inscripcions` només és el text introductori.
+- `/palmares/` i `/ranking/` — generades des de `src/data/`.
+- `/faqs/` — preguntes freqüents des dels documents `faq`.
+- `/voluntaris/` — el document `pagina` amb slug `voluntaris` s'edita a Sanity però té ruta pròpia; `/pagina/voluntaris/` fa redirect 301.
+
 ## `sponsor` — `studio/schemas/sponsor.ts`
 
 | Camp | Tipus | Ús a la web |
@@ -121,6 +141,7 @@ Totes les consultes són a `src/lib/sanity.ts` (`queries`):
 - `paginaSlugs` — slugs de pàgines.
 - `paginaBySlug` — detall d'una pàgina.
 - `paginesMenu` — pàgines marcades per al menú/footer.
+- `faqs` — preguntes freqüents ordenades per `ordre`.
 
 ## Pàgines legals
 
@@ -134,13 +155,13 @@ Les pàgines **Avís legal** (`/avis-legal/`), **Política de privacitat** (`/pr
 Com editar-les:
 
 1. El text és dins de cada pàgina `.astro`; els elements habituals són `<h2>`, `<p>`, `<ul>`, `<a href="...">`, i a Cookies una `<table>` dins d'un `<div class="overflow-x-auto">`.
-2. **Mentre no les revisi l'organització** han de mantenir l'avís d'esborrany de `PaginaLegal.astro`. Quan estiguin validades, es pot substituir per la data de darrera actualització. Les dades identificatives del Club Excursionista Maçanetenc (CIF G17822032, C/ Rectoria 16, 17720 Maçanet de Cabrenys) i el correu `info@clubexcursionistamassanetenc.cat` ja són a Avís legal i Privacitat; si canvien, cal actualitzar-les totes dues pàgines.
+2. Les pàgines legals es van revisar el desembre de 2026 i ja no porten l'avís d'esborrany; mostren la data «Darrera actualització: desembre de 2026» des de `PaginaLegal.astro`. Si es tornen a modificar de fons, cal actualitzar la data. Les dades identificatives del Club Excursionista Maçanetenc (CIF G17822032, C/ Rectoria 16, 17720 Maçanet de Cabrenys) i el correu `info@clubexcursionistamassanetenc.cat` ja són a Avís legal i Privacitat; si canvien, cal actualitzar-les totes dues pàgines.
 3. Si s'afegeix o es canvia un servei de tercers (script, imatge, iframe, analítica, xarxa social), cal actualitzar:
    - la pàgina de **Privacitat** (responsable, finalitat, base jurídica, destinatari i enllaç a la seva política);
    - la pàgina de **Cookies** (taula de serveis, si instal·len cookies o emmagatzematge i quan es carreguen);
    - la CSP de `public/_headers` i, si és un iframe, `DOMINIS_IFRAME_PERMESOS` a `src/lib/seguretat.ts` (vegeu `docs/OPERACIONS.md`);
    - el footer només si cal afegir un enllaç legal nou (la barra inferior enllaça les tres pàgines legals a través de `Footer.astro`).
-4. Les pàgines legals les enllaça el footer de totes les pàgines (`<nav aria-label="Legal">`), i hi ha tests a `e2e/legal.spec.ts` que comproven les URL, els títols, l'avís d'esborrany i que les polítiques esmentin els tercers.
+4. Les pàgines legals les enllaça el footer de totes les pàgines (`<nav aria-label="Legal">`), i hi ha tests a `e2e/legal.spec.ts` que comproven les URL, els títols, la data d'actualització (i que no queda cap avís d'esborrany) i que les polítiques esmentin els tercers.
 
 ## Palmarès i rànquing de podis
 

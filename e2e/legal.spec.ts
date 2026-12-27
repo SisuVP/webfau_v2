@@ -23,7 +23,8 @@ test('pàgines legals amb URL pròpia i enllaçades des del footer de totes les 
     await enllac.click();
     await expect(page).toHaveURL(new RegExp(`${p.ruta.replace(/\//g, '\\/')}$`));
     await expect(page.getByRole('heading', { name: p.titol, level: 1 })).toBeVisible();
-    await expect(page.getByText(/Esborrany\./).first()).toBeVisible();
+    await expect(page.getByText(/Esborrany\./)).toHaveCount(0);
+    await expect(page.getByText(/Darrera actualització: desembre de 2026/i)).toBeVisible();
     await expect(page.locator('footer').getByRole('navigation', { name: 'Legal' }).getByRole('link')).toHaveCount(3);
   }
 });

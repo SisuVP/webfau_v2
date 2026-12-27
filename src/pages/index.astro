@@ -79,11 +79,11 @@ function teaser(blocks: Blocs = [], maxChars = 300) {
 const programaTeaser = teaser(edicio?.programa ?? []);
 const reglamentTeaser = teaser(edicio?.reglament ?? []);
 
-const anyEdicio = edicio?.any ?? 2026;
+const anyEdicio = edicio?.any ?? new Date().getFullYear();
 const numEdicio = `${anyEdicio - 2007}a`;
 const dataFormatejada = edicio?.data
   ? new Date(edicio.data + 'T00:00:00').toLocaleDateString('ca-ES', { day: 'numeric', month: 'long', year: 'numeric' })
-  : '9 d’agost de 2026';
+  : 'Data per confirmar';
 const heroFons = edicio?.heroFonsUrl ?? recorreguts.find((r) => r.imatgeUrl)?.imatgeUrl;
 
 // La cursa es considera acabada el mateix dia a les 12:00 del migdia.
@@ -277,7 +277,7 @@ const jsonLd = {
 
     <section id="programa" class="mx-auto max-w-6xl px-4 py-10">
       <div class="rounded-lg border border-white/10 bg-night-900 p-8 text-stone-100">
-        <h2 class="font-display text-3xl font-bold md:text-4xl">Programa {edicio?.any ?? 2026}</h2>
+        <h2 class="font-display text-3xl font-bold md:text-4xl">Programa {anyEdicio}</h2>
         {programaTeaser.length ? (
           <>
             <div class="richtext richtext-dark mt-2 text-sm text-stone-200">

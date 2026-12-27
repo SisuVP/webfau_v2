@@ -13,9 +13,10 @@ import { carregaPuntsMyMaps } from '../../lib/localitzacions';
 export async function getStaticPaths() {
   try {
     const slugs = await sanity.fetch<{ slug: string }[]>(queries.paginaSlugs);
-    // Inscripcions té pàgina pròpia (/inscripcions/) i Palmarès també (/palmares/); les rutes antigues fan redirect 301.
+    // Inscripcions té pàgina pròpia (/inscripcions/), Palmarès també (/palmares/) i
+    // Voluntaris (/voluntaris/); les rutes antigues fan redirect 301.
     return slugs
-      .filter((s) => s.slug !== 'inscripcions' && s.slug !== 'palmares')
+      .filter((s) => s.slug !== 'inscripcions' && s.slug !== 'palmares' && s.slug !== 'voluntaris')
       .map((s) => ({ params: { slug: s.slug } }));
   } catch {
     return [];
@@ -54,7 +55,7 @@ const descripcions: Record<string, string> = {
   'el-fau':
     "L'ermita del Fau i els corriols de Maçanet de Cabrenys: el territori on es corre la Cursa del Fau.",
   inscripcions:
-    'Inscripcions a la Cursa del Fau 2026: preus, terminis, què inclou la inscripció i formulari oficial a CronoCheck.',
+    'Inscripcions a la Cursa del Fau: preus, terminis, què inclou la inscripció i formulari oficial a CronoCheck.',
   localitzacions:
     'Com arribar a la Cursa del Fau: camp de futbol de Maçanet de Cabrenys, aparcaments i punts de referència.',
   'macanet-de-cabrenys':

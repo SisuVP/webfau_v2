@@ -7,10 +7,14 @@ import { carregaPaginesMenu, carregaRecorregutsMenu } from '../lib/navegacio';
 const enllacos = await enllacosEdicioActual();
 const [pagines, recorreguts] = await Promise.all([carregaPaginesMenu(), carregaRecorregutsMenu()]);
 
-// Desplegable «La Cursa»: pàgines del territori + Contacte (sempre al final).
+// Desplegable «La Cursa»: pàgines del territori, FAQ, Voluntaris i Contacte (sempre al final).
 const laCursa = [
-  ...pagines.filter((p) => p.slug !== 'contacte'),
-  { titol: 'Contacte', slug: 'contacte' },
+  ...pagines
+    .filter((p) => p.slug !== 'contacte')
+    .map((p) => ({ titol: p.titol, href: `/pagina/${p.slug}/` })),
+  { titol: 'Preguntes freqüents', href: '/faqs/' },
+  { titol: 'Voluntaris', href: '/voluntaris/' },
+  { titol: 'Contacte', href: '/pagina/contacte/' },
 ];
 
 const links = [
@@ -72,7 +76,7 @@ const chevron =
           <ul class={desplegableLlista}>
             {laCursa.map((p) => (
               <li>
-                <a href={`/pagina/${p.slug}/`} class={desplegableEnllac}>
+                <a href={p.href} class={desplegableEnllac}>
                   {p.titol}
                 </a>
               </li>
@@ -118,7 +122,7 @@ const chevron =
       <ul class="space-y-0.5">
         {laCursa.map((p) => (
           <li>
-            <a href={`/pagina/${p.slug}/`} class="font-display block rounded-lg px-3 py-2.5 text-base font-semibold uppercase tracking-wide text-stone-200 transition hover:bg-white/5 hover:text-fau-400">
+            <a href={p.href} class="font-display block rounded-lg px-3 py-2.5 text-base font-semibold uppercase tracking-wide text-stone-200 transition hover:bg-white/5 hover:text-fau-400">
               {p.titol}
             </a>
           </li>

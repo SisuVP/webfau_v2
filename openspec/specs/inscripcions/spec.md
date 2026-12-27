@@ -20,6 +20,16 @@ El document `edicio` de Sanity SHALL permetre configurar la URL d'inscripcions, 
 - **WHEN** una edició no té dates ni URL d'inscripcions
 - **THEN** la web mostra l'estat `desconegut` amb un text informatiu i un enllaç de contacte, no inventa un estat obert o tancat i no carrega cap formulari
 
+#### Scenario: Data d'inici futura encara sense URL
+
+- **WHEN** una edició té una data d'inici d'inscripcions futura però encara no té URL del proveïdor
+- **THEN** la web mostra l'estat `propera` amb la data d'obertura, sense enllaç d'inscripció ni formulari
+
+#### Scenario: Data d'inici passada sense URL
+
+- **WHEN** la data d'inici ja ha passat i l'edició no té URL ni formulari
+- **THEN** la web mostra l'estat `desconegut`, no dona les inscripcions per obertes i no carrega cap formulari
+
 ### Requirement: Estat de les inscripcions derivat de les dates
 
 La web SHALL calcular l'estat de les inscripcions a partir de les dates configurades i de la data de la cursa amb els estats `cursa-passada`, `propera`, `oberta`, `tancada` o `desconegut`, i SHALL mostrar-lo amb el text i les dates corresponents. L'estat SHALL actualitzar-se sense canvis de codi mitjançant publicació o rebuild programat.

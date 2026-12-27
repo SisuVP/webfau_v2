@@ -127,7 +127,7 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
   - `script-src` estricte (`'self'` + beacon de Cloudflare, sense `unsafe-inline`): `vite.build.assetsInlineLimit: 0` fa que els scripts d'Astro surtin a fitxers externs; només queden blocs de dades JSON-LD/JSON. `style-src` admet `'unsafe-inline'` per Leaflet/atributs `style`.
   - Validat amb Report-Only primer i enforcing després (0 violacions de CSP i 0 errors de consola a totes les rutes). Allowlists documentades a `docs/ARQUITECTURA.md` i procediment a `docs/OPERACIONS.md`. Pendents opcionals: `Cross-Origin-Opener-Policy`/`Cross-Origin-Resource-Policy` (no aplicats per no arriscar iframes).
 
-- [x] **19. Pàgines legals i privacitat** — **Fet (17/12/2026), text esborrany pendent de revisió de l'organització**
+- [x] **19. Pàgines legals i privacitat** — **Fet (17/12/2026); textos validats per l'organització el 27/12/2026 i sense avís d'esborrany**
   - Publicades `/avis-legal/`, `/privacitat/` i `/cookies/` (estàtiques, `PaginaLegal.astro`), enllaçades a la barra legal del footer de totes les pàgines.
   - Privacitat i Cookies identifiquen els tercers (Cloudflare, CronoCheck, Sportmaniacs, Google Maps, Wikiloc, ICGC, Sanity, Facebook/Instagram), finalitats, base jurídica, drets i gestió de cookies. Dades identificatives del Club Excursionista Maçanetenc (CIF G17822032) i correu `info@clubexcursionistamassanetenc.cat` posades; queda pendent la revisió legal del text per treure l'avís d'esborrany.
 
@@ -182,12 +182,11 @@ La base tècnica és sòlida: Astro estàtic, Sanity com a CMS, Cloudflare Pages
 
 - [ ] **29. Contingut que ajuda a convertir**
   - Info pràctica a la home (data, hora, lloc, pàrquing, recollida de dorsals).
-  - FAQ, “Què inclou la inscripció”, calendari `.ics` / Google Calendar, pàgina d'Inscrits, Samarreta, Documents i Voluntaris/Col·labora.
+  - FAQ, “Què inclou la inscripció”, calendari `.ics` / Google Calendar, pàgina d'Inscrits, Samarreta i Documents pendents. *(Fet el 27/12/2026: `/faqs/` amb 15 preguntes a Sanity i JSON-LD `FAQPage`, i `/voluntaris/`.)*
   - Palmarès estructurat com a dades en lloc de PortableText lliure. *(Fet el 26/12/2026: `src/data/palmares.json` i `src/data/ranking.json` transcrits literalment dels PDF, `/palmares/` i `/ranking/`.)*
 
-- [ ] **30. Cicle de vida de l'edició**
-  - A Sanity ja hi ha l'edició 2027 com a `propera`, però la 2026 continua `actual`; la web encara mostra la cursa de 2026.
-  - Cal un protocol clar per tancar l'any i activar la següent edició.
+- [x] **30. Cicle de vida de l'edició** — **Fet (27/12/2026)**
+  - Protocol documentat a `docs/OPERACIONS.md`. A Sanity, la 2027 ha passat a `actual` amb `inscripcionsInici` l'1/3/2027 i la 2026 a `historica`; la web ja mostra la cursa de 2027.
 
 ---
 

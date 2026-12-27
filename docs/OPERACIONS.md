@@ -33,6 +33,8 @@ npm run deploy
 
 Cal confirmació abans de desplegar canvis de schema, perquè afecten els editors immediatament.
 
+> **Pendent de desplegar (27/12/2026):** el schema `faq` (preguntes freqüents de `/faqs/`) ja és al repo i el contingut (15 preguntes) i la pàgina de voluntaris són a Sanity, però l'Studio publicat encara no inclou el tipus `faq` fins que es faci `npm run deploy` a `studio/` amb confirmació.
+
 ### Rebuild automàtic en publicar a Sanity
 
 1. Cloudflare Pages → Settings → Builds → **Build hooks** → build hook `main` (URL secreta).
@@ -128,7 +130,8 @@ Referència del build de desembre de 2026: índex 12 KB; edicions de 319 a 387 K
 ### Inscripcions (CronoCheck)
 
 - Els camps `inscripcionsUrl`, `inscripcionsInici`, `inscripcionsFi` i `inscripcionsEmbedUrl` (opcional) es configuren a l'edició `actual` de Sanity. Les URL han de ser `https` i el domini de l'iframe ha de ser a l'allowlist (CronoCheck).
-- Estats calculats en build: `cursa-passada` (si la data de la cursa ja ha passat), `propera` (abans d'inici), `tancada` (després de fi), `oberta` (dins del període) o `desconegut` (sense configurar). El formulari només es carrega a `/inscripcions/` quan l'estat és `oberta`; la home i les fitxes de recorregut adapten el CTA.
+- Estats calculats en build: `cursa-passada` (si la data de la cursa ja ha passat), `propera` (abans d'inici, també amb la data d'inici configurada i encara sense URL), `tancada` (després de fi), `oberta` (dins del període) o `desconegut` (sense configurar). El formulari només es carrega a `/inscripcions/` quan l'estat és `oberta`; la home i les fitxes de recorregut adapten el CTA.
+- Estat el 27/12/2026: edició **2027 actual** (`data: 2027-08-08`, `inscripcionsInici: 2027-03-01T00:00:00+01:00`, encara sense URL ni programa/reglament) i edició **2026 historica**. Quan Davi confirmi la URL de CronoCheck i el tancament d'inscripcions, cal omplir `inscripcionsUrl` i `inscripcionsFi` a la 2027.
 - El rebuild programat als límits d'inici/fi s'ha de configurar a Cloudflare (cron o build hook); mentrestant, cada publicació a Sanity o un rebuild manual actualitza l'estat.
 
 ### Vista prèvia d'una edició propera

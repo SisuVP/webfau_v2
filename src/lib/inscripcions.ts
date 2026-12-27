@@ -56,21 +56,35 @@ export function estatInscripcions(
   if (dataCursa && ara.getTime() >= dataCursa.getTime()) {
     return { estat: 'cursa-passada', ...base };
   }
+  // Si la data d'inici és futura, ja podem anunciar quan s'obriran les
+  // inscripcions encara que l'URL del proveïdor no estigui configurada.
+  if (inici && ara.getTime() < inici.getTime()) return { estat: 'propera', ...base };
   // Sense URL ni formulari no inventem cap estat obert o tancat.
   if (!url && !embedUrl) return { estat: 'desconegut', ...base };
-  if (inici && ara.getTime() < inici.getTime()) return { estat: 'propera', ...base };
   if (fi && ara.getTime() > fi.getTime()) return { estat: 'tancada', ...base };
   // Amb data d'inici i (opcionalment) de fi dins del període.
   if (inici && ara.getTime() >= inici.getTime()) return { estat: 'oberta', ...base };
   return { estat: 'desconegut', ...base };
 }
 
-const fmtDataHora = new Intl.DateTimeFormat('ca-ES', {
+const fmtDiaMesAny = new Intl.DateTimeFormat('ca-ES', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
+  timeZone: 'Europe/Madrid',
+});
+
+const fmtHoraMinut = new Intl.DateTimeFormat('ca-ES', {
   hour: '2-digit',
   minute: '2-digit',
+  hourCycle: 'h23',
+  timeZone: 'Europe/Madrid',
+});
+
+const fmtDataHora = new Intl.DateTimeFormat('ca-ES', {
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
   timeZone: 'Europe/Madrid',
 });
 
@@ -82,7 +96,12 @@ const fmtDataCursa = new Intl.DateTimeFormat('ca-ES', {
 });
 
 export function formataDataHora(data: Date | null): string {
-  return data ? fmtDataHora.format(data) : '';
+  if (!data) return '';
+  // Si l'hora és exactament mitjanit (data sense hora concreta), mostrem
+  // només el dia perquè el missatge quedi net ("1 de març de 2027").
+  return fmtHoraMinut.format(data) === '00:00'
+    ? fmtDiaMesAny.format(data)
+    : `${fmtDiaMesAny.format(data)}, a les ${fmtDataHora.format(data)}`;
 }
 
 export function formataDataCursa(data?: string | null): string {

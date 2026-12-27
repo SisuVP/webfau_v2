@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PortableText from '../components/PortableText.astro';
+import Icona from '../components/Icona.astro';
+import { sanity, queries, type Blocs } from '../lib/sanity';
+
+let pagina: { titol?: string; cos?: Blocs } | null = null;
+try {
+  pagina = await sanity.fetch<{ titol?: string; cos?: Blocs } | null>(queries.paginaBySlug, {
+    slug: 'voluntaris',
+  });
+} catch (err) {
+  console.warn('[voluntaris] No s’ha pogut carregar la pàgina de Sanity:', err instanceof Error ? err.message : err);
+}
+const titol = pagina?.titol ?? 'Voluntaris';
+const cos = pagina?.cos ?? [];
+---
+
+<Layout
+  title={`${titol} — Cursa del Fau`}
+  description="Voluntariat a la Cursa del Fau: suma’t a l’organització per fer possible la cursa a Maçanet de Cabrenys. T’expliquem com col·laborar."
+>
+  <Header />
+  <div class="bg-stone-100 pt-24 text-stone-900">
+    <main id="contingut" tabindex="-1" class="mx-auto max-w-3xl px-4 py-10">
+      <p><a href="/" class="text-sm font-semibold text-fau-600 underline">← Inici</a></p>
+      <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">{titol}</h1>
+      <div class="mt-6 rounded-lg border border-stone-200 bg-white p-8">
+        {cos.length > 0 ? (
+          <PortableText value={cos} desplacamentEncapcalaments={-1} />
+        ) : (
+          <p class="text-sm text-stone-600">
+            Aviat publicarem tota la informació per col·laborar com a voluntari o voluntària a la Cursa del Fau.
+            Mentrestant, pots escriure’ns a <a href="mailto:info.cursadelfau@gmail.com" class="font-semibold text-fau-600 underline hover:text-fau-400">info.cursadelfau@gmail.com</a>.
+          </p>
+        )}
+      </div>
+
+      <section class="mt-6 rounded-lg bg-night-900 p-6 text-stone-100">
+        <h2 class="font-display text-xl font-bold uppercase tracking-wide">Vols donar un cop de mà?</h2>
+        <p class="mt-2 text-sm leading-relaxed text-stone-300">
+          Escriu-nos explicant el teu nom, un telèfon de contacte i quina disponibilitat tens. Ens posarem
+          en contacte amb tu per explicar-te les tasques i organitzar els torns.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a
+            href="mailto:info.cursadelfau@gmail.com?subject=Voluntariat%20Cursa%20del%20Fau"
+            class="font-display inline-flex items-center gap-2 rounded-full bg-fau-500 px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-night-950 transition hover:bg-fau-400"
+          >
+            Escriu-nos
+            <Icona nom="extern" class="h-4 w-4" />
+          </a>
+          <a
+            href="/pagina/contacte/"
+            class="font-display inline-block rounded-full border border-white/30 px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition hover:border-fau-400 hover:text-fau-400"
+          >
+            Més formes de contacte
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <Footer />
+</Layout>

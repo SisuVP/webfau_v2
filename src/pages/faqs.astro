@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PortableText from '../components/PortableText.astro';
+import { sanity, queries, type Blocs } from '../lib/sanity';
+
+type Faq = { pregunta: string; resposta?: Blocs };
+
+let faqs: Faq[] = [];
+try {
+  faqs = ((await sanity.fetch<Faq[]>(queries.faqs)) ?? []).filter((f) => f && f.pregunta);
+} catch (err) {
+  console.warn('[faqs] No s’han pogut carregar les preguntes de Sanity:', err instanceof Error ? err.message : err);
+}
+
+function textPla(blocks: Blocs = []): string {
+  return blocks
+    .map((b) => {
+      if (!b || b._type !== 'block') return '';
+      const children = (b as { children?: { text?: string }[] }).children ?? [];
+      return children.map((c) => (typeof c.text === 'string' ? c.text : '')).join('');
+    })
+    .filter(Boolean)
+    .join(' ');
+}
+
+const jsonLd = faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.pregunta,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: textPla(f.resposta),
+        },
+      })),
+    }
+  : undefined;
+---
+
+<Layout
+  title="Preguntes freqüents — Cursa del Fau"
+  description="Respostes a les preguntes més habituals sobre la Cursa del Fau: inscripcions, recorreguts, dorsals, material, avituallaments, menors i voluntariat."
+  jsonLd={jsonLd}
+>
+  <Header />
+  <div class="bg-stone-100 pt-24 text-stone-900">
+    <main id="contingut" tabindex="-1" class="mx-auto max-w-3xl px-4 py-10">
+      <p><a href="/" class="text-sm font-semibold text-fau-600 underline">← Inici</a></p>
+      <h1 class="font-display mt-2 text-4xl font-bold md:text-5xl">Preguntes freqüents</h1>
+      <p class="mt-3 text-stone-600">
+        Les respostes a les preguntes més habituals sobre la cursa. Si no hi trobes la teva, escriu-nos
+        a <a href="mailto:info.cursadelfau@gmail.com" class="font-semibold text-fau-600 underline hover:text-fau-400">info.cursadelfau@gmail.com</a>.
+      </p>
+
+      {faqs.length === 0 ? (
+        <p class="mt-8 rounded-lg border border-stone-200 bg-white p-6 text-sm text-stone-600">
+          Aviat publicarem les preguntes freqüents de la Cursa del Fau. Mentrestant, pots consultar el{' '}
+          <a href="/reglament/" class="font-semibold text-fau-600 underline hover:text-fau-400">reglament</a>
+          {' '}o escriure’ns.
+        </p>
+      ) : (
+        <div class="mt-8 space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-lg border border-stone-200 bg-white shadow-sm open:shadow-md">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-lg font-semibold text-night-950 transition hover:text-fau-600 [&::-webkit-details-marker]:hidden">
+                <span>{faq.pregunta}</span>
+                <svg class="h-4 w-4 shrink-0 text-stone-500 transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <div class="border-t border-stone-200 px-5 py-4 text-sm leading-relaxed text-stone-700">
+                <PortableText value={faq.resposta ?? []} desplacamentEncapcalaments={-1} />
+              </div>
+            </details>
+          ))}
+        </div>
+      )}
+
+      <div class="mt-8 rounded-lg border border-stone-200 bg-white p-6 text-sm leading-relaxed text-stone-700">
+        <p>
+          Tens més dubtes? Consulta el <a href="/reglament/" class="font-semibold text-fau-600 underline hover:text-fau-400">reglament</a>,
+          la pàgina d’<a href="/inscripcions/" class="font-semibold text-fau-600 underline hover:text-fau-400">inscripcions</a>
+          {' '}o <a href="/pagina/contacte/" class="font-semibold text-fau-600 underline hover:text-fau-400">contacta amb nosaltres</a>.
+        </p>
+      </div>
+    </main>
+  </div>
+  <Footer />
+</Layout>
